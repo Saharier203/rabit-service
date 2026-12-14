@@ -5,7 +5,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import {
-  Building2,
   CalendarCheck,
   Home,
   Info,
@@ -27,7 +26,6 @@ export function Header() {
   const navItems = [
     { href: "/", label: t.nav.home, icon: Home },
     { href: "/services", label: t.nav.services, icon: Wrench },
-    { href: "/solutions", label: t.nav.solutions, icon: Building2 },
     { href: "/team", label: t.nav.team, icon: Users },
     { href: "/about", label: t.nav.about, icon: Info },
     { href: "/track-booking", label: t.nav.trackBooking, icon: SearchCheck },
@@ -63,7 +61,7 @@ export function Header() {
   return (
     <>
       {/* Top announcement bar */}
-      <div className="bg-[#0E1428] px-4 py-1.5 text-center text-xs font-medium text-white/90 dark:bg-[#090812]">
+      <div className="bg-[#0E1428] px-4 py-1.5 text-center text-xs font-medium text-white/90 dark:bg-[#070709]">
         <p className="mx-auto max-w-7xl truncate">
           {SITE_CONFIG.isDemo
             ? pick(SITE_CONFIG.demoNotice)

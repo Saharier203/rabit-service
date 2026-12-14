@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { CalendarCheck, Clock, Facebook, Instagram, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { SERVICE_CATEGORIES, SERVICES } from "@/config/services";
 import { SITE_CONFIG } from "@/config/site";
 import { useI18n } from "@/lib/i18n/context";
@@ -13,10 +13,24 @@ export function Footer() {
 
   return (
     <>
-      <footer className="border-t border-[var(--border-color)] bg-[#0E1428] text-slate-200 dark:bg-[#090812]">
-        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+      <footer className="relative overflow-hidden border-t border-[var(--border-color)] bg-[#090D1C] text-slate-200">
+        {/* Background Photo + High-Contrast Dark Overlay */}
+        <Image
+          src="/images/service-electrical-plumbing.jpg"
+          alt=""
+          fill
+          sizes="100vw"
+          className="pointer-events-none object-cover opacity-20"
+          aria-hidden="true"
+        />
+        <div
+          className="pointer-events-none absolute inset-0 bg-linear-to-b from-[#090D1C]/88 via-[#0B1024]/92 to-[#070A16]/96"
+          aria-hidden="true"
+        />
+
+        <div className="relative z-10 mx-auto max-w-7xl px-4 pt-12 pb-24 sm:px-6 md:pb-12 lg:px-8">
           <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            {/* Brand */}
+            {/* Brand + Social Icons */}
             <div className="space-y-4">
               <div className="flex items-center gap-2.5">
                 <Image
@@ -28,17 +42,37 @@ export function Footer() {
                 />
                 <div>
                   <span className="font-display block text-lg font-bold text-white">Rabbit</span>
-                  <span className="block text-[10px] font-semibold tracking-[0.2em] text-slate-400 uppercase">
+                  <span className="block text-[10px] font-semibold tracking-[0.2em] text-slate-300 uppercase">
                     SERVICE
                   </span>
                 </div>
               </div>
               <p className="text-sm leading-relaxed text-slate-300">
                 {pick({
-                  bn: "বাসা, অফিস ও নতুন নির্মিত প্রপার্টির মেরামত, রক্ষণাবেক্ষণ, ইন্সটলেশন ও সম্পূর্ণ প্রপার্টি সলিউশন। আপনার প্রয়োজনে, আমরা হাজির।",
+                  bn: "বাসা, অফিস ও নতুন নির্মিত প্রপার্টির মেরামত, রক্ষণাবেক্ষণ, ইন্সটলেশন ও সম্পূর্ণ প্রপার্টি সলিউশন।",
                   en: "Complete home maintenance, repairs, installations, and property solutions for residential, commercial, and new construction properties.",
                 })}
               </p>
+              <div className="flex items-center gap-2.5 pt-1">
+                <a
+                  href="https://facebook.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Rabbit Service Facebook"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-slate-200 transition-colors hover:border-[#5B14E6] hover:bg-[#5B14E6] hover:text-white"
+                >
+                  <Facebook className="h-4 w-4" aria-hidden="true" />
+                </a>
+                <a
+                  href="https://instagram.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Rabbit Service Instagram"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-slate-200 transition-colors hover:border-[#5B14E6] hover:bg-[#5B14E6] hover:text-white"
+                >
+                  <Instagram className="h-4 w-4" aria-hidden="true" />
+                </a>
+              </div>
             </div>
 
             {/* Services */}
@@ -77,8 +111,8 @@ export function Footer() {
               </h3>
               <ul className="space-y-2 text-sm text-slate-300">
                 <li>
-                  <Link href="/solutions" className="transition-colors hover:text-violet-300">
-                    {t.nav.solutions}
+                  <Link href="/services" className="transition-colors hover:text-violet-300">
+                    {t.nav.services}
                   </Link>
                 </li>
                 <li>
@@ -109,7 +143,7 @@ export function Footer() {
               </ul>
             </div>
 
-            {/* Contact (Demo) */}
+            {/* Contact */}
             <div>
               <h3 className="font-display mb-3 text-sm font-semibold text-white">
                 {t.footer.contactHeading}
@@ -139,18 +173,18 @@ export function Footer() {
             </div>
           </div>
 
-          <div className="mt-10 border-t border-slate-800 pt-6 text-center text-xs text-slate-400">
+          <div className="mt-10 border-t border-white/10 pt-6 text-center text-xs text-slate-400">
             <p>{t.footer.copyright}</p>
           </div>
         </div>
       </footer>
 
       {/* Two Sticky Floating Action Buttons: Call on Top, WhatsApp Below */}
-      <div className="fixed right-5 bottom-5 z-40 flex flex-col items-center gap-3">
+      <div className="fixed right-4 bottom-20 z-40 flex flex-col items-center gap-2.5 md:right-5 md:bottom-5 md:gap-3">
         <a
           href={SITE_CONFIG.contact.phoneHref}
           aria-label={SITE_CONFIG.isDemo ? "Call Rabbit Service (Demo)" : "Call Rabbit Service"}
-          className="group inline-flex h-12 w-12 items-center justify-center rounded-full border border-white/25 bg-linear-to-b from-[#7C3AED] to-[#5B14E6] text-white shadow-[0_0_0_4px_rgba(91,20,230,0.16),0_10px_24px_-4px_rgba(91,20,230,0.55)] transition-transform duration-300 hover:-translate-y-1"
+          className="group inline-flex h-12 w-12 items-center justify-center rounded-full border border-white/25 bg-[#5B14E6] bg-linear-to-b from-[#7C3AED] to-[#5B14E6] text-white shadow-[0_0_0_4px_rgba(91,20,230,0.16),0_10px_24px_-4px_rgba(91,20,230,0.55)] transition-transform duration-300 hover:-translate-y-1"
         >
           <Phone
             className="h-5 w-5 transition-transform duration-300 group-hover:rotate-12 group-hover:scale-110"
@@ -162,13 +196,30 @@ export function Footer() {
           target="_blank"
           rel="noopener noreferrer"
           aria-label={SITE_CONFIG.isDemo ? "WhatsApp Support (Demo)" : "WhatsApp Support"}
-          className="group inline-flex h-12 w-12 items-center justify-center rounded-full border border-white/25 bg-linear-to-b from-emerald-500 to-emerald-600 text-white shadow-[0_0_0_4px_rgba(16,185,129,0.16),0_10px_24px_-4px_rgba(5,150,105,0.5)] transition-transform duration-300 hover:-translate-y-1"
+          className="group inline-flex h-12 w-12 items-center justify-center rounded-full border border-white/25 bg-emerald-600 bg-linear-to-b from-emerald-500 to-emerald-600 text-white shadow-[0_0_0_4px_rgba(16,185,129,0.16),0_10px_24px_-4px_rgba(5,150,105,0.5)] transition-transform duration-300 hover:-translate-y-1"
         >
           <MessageCircle
             className="h-6 w-6 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:scale-110"
             aria-hidden="true"
           />
         </a>
+      </div>
+
+      {/* Mobile Sticky Bottom Booking Bar */}
+      <div className="fixed right-0 bottom-0 left-0 z-40 border-t border-[var(--border-color)] bg-[var(--bg-surface)]/95 px-4 py-2.5 backdrop-blur-md md:hidden">
+        <div className="mx-auto flex max-w-md items-center gap-2.5">
+          <a
+            href={SITE_CONFIG.contact.phoneHref}
+            className="rabbit-btn-outline !rounded-xl !px-3.5 !py-2.5 text-xs"
+          >
+            <Phone className="rabbit-btn-icon h-4 w-4 text-[#5B14E6] dark:text-violet-400" aria-hidden="true" />
+            <span>{t.common.callNow}</span>
+          </a>
+          <Link href="/booking" className="rabbit-btn flex-1 !rounded-xl !py-2.5 text-xs">
+            <CalendarCheck className="rabbit-btn-icon h-4 w-4" aria-hidden="true" />
+            <span>{t.home.heroCtaPrimary}</span>
+          </Link>
+        </div>
       </div>
     </>
   );

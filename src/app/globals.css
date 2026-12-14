@@ -16,14 +16,14 @@
 }
 
 .dark {
-  --bg-page: #0c0b16;
-  --bg-surface: #151326;
-  --bg-subtle: #1e1a36;
-  --bg-warm: #1a1729;
-  --bg-navy: #090812;
-  --text-primary: #f3f2fa;
-  --text-muted: #a6a3c0;
-  --border-color: #2b2747;
+  --bg-page: #0a0a0c;
+  --bg-surface: #121215;
+  --bg-subtle: #1a1a20;
+  --bg-warm: #141418;
+  --bg-navy: #070709;
+  --text-primary: #f5f5f7;
+  --text-muted: #a1a1aa;
+  --border-color: #27272d;
   --brand-primary: #7c3aed;
   --brand-primary-hover: #6d28d9;
 }
@@ -175,13 +175,13 @@ body {
 }
 
 .dark .faq-prm {
-  --faq-primary: #f3f2fa;
+  --faq-primary: #f5f5f7;
   --faq-accent: #a78bfa;
   --faq-accent-2: #7c3aed;
-  --faq-card: #151326;
-  --faq-soft: #221d3d;
-  --faq-text: #b8b5d4;
-  --faq-border: #2b2747;
+  --faq-card: #121215;
+  --faq-soft: #1c1c22;
+  --faq-text: #b4b4bd;
+  --faq-border: #27272d;
 }
 
 .faq-prm-item {
@@ -216,7 +216,7 @@ body {
 }
 
 .dark .faq-prm-item.is-open {
-  background: linear-gradient(180deg, #1d1936 0%, #151326 65%);
+  background: linear-gradient(180deg, #18181d 0%, #121215 65%);
   border-color: rgba(167, 139, 250, 0.45);
 }
 

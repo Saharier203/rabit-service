@@ -73,7 +73,7 @@ export function AdminShell({
   };
 
   return (
-    <div className="min-h-screen bg-[#EEF0FA] p-2 sm:p-4 dark:bg-[#090812]">
+    <div className="min-h-screen bg-[#EEF0FA] p-2 sm:p-4 dark:bg-[#070709]">
       {/* Outer Pillio-inspired App Frame */}
       <div className="mx-auto flex min-h-[calc(100vh-2rem)] max-w-[1440px] overflow-hidden rounded-3xl border border-[var(--border-color)] bg-[var(--bg-page)] shadow-xl">
         {/* Desktop Sidebar */}

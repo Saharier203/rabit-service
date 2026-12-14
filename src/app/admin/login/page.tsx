@@ -51,7 +51,7 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-[#FAF3E8] px-4 py-12 dark:bg-[#0C0B16]">
+    <div className="flex min-h-screen flex-col items-center justify-center bg-[#FAF3E8] px-4 py-12 dark:bg-[#0a0a0c]">
       <div className="w-full max-w-md rounded-3xl border border-[var(--border-color)] bg-[var(--bg-surface)] p-7 shadow-xl sm:p-9">
         {/* Brand */}
         <div className="flex items-center justify-center gap-2.5">
