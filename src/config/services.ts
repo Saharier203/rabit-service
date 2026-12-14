@@ -1,0 +1,659 @@
+import type { ServiceCategory, ServiceItem } from "@/types/booking";
+
+export const SERVICE_CATEGORIES: ServiceCategory[] = [
+  {
+    id: "home-repair-care",
+    code: "01",
+    title: {
+      bn: "হোম রিপেয়ার ও কেয়ার",
+      en: "Home Repair & Care",
+    },
+    subtitle: {
+      bn: "নির্ভরযোগ্য মেরামত ও মানসম্মত কারিগরি সেবা।",
+      en: "Reliable Repairs. Quality Workmanship.",
+    },
+    description: {
+      bn: "বাসা ও অফিসের দৈনন্দিন ইলেকট্রিক্যাল, এসি, ফ্রিজ, গ্যাস স্টোভ, লক, গ্লাস এবং প্লাম্বিং মেরামত।",
+      en: "Everyday AC, refrigerator, electrical, gas stove, lock, glass, plumbing, and water purifier repairs.",
+    },
+    iconName: "Wrench",
+  },
+  {
+    id: "property-maintenance-support",
+    code: "02",
+    title: {
+      bn: "প্রপার্টি মেইনটেন্যান্স ও সাপোর্ট",
+      en: "Property Maintenance & Support",
+    },
+    subtitle: {
+      bn: "আপনার প্রপার্টি সচল, পরিচ্ছন্ন ও সুসজ্জিত রাখুন।",
+      en: "Keeping Your Property Functional, Clean & Well-Maintained.",
+    },
+    description: {
+      bn: "আবাসিক ও কমার্শিয়াল ক্লিনিং, শিফটিং, ইন্টেরিয়র রেনোভেশন, পেইন্টিং ও নিয়মিত মেইনটেন্যান্স।",
+      en: "Residential & commercial cleaning, relocation, renovation, painting, and routine property support.",
+    },
+    iconName: "Building2",
+  },
+  {
+    id: "new-construction-installation",
+    code: "03",
+    title: {
+      bn: "নিউ কনস্ট্রাকশন ও ইন্সটলেশন",
+      en: "New Construction & Installation",
+    },
+    subtitle: {
+      bn: "পেশাদার ইন্সটলেশন ও সম্পূর্ণ প্রপার্টি সলিউশন।",
+      en: "Professional Installation. Complete Property Solutions.",
+    },
+    description: {
+      bn: "নতুন ভবনের ইলেকট্রিক্যাল ও প্লাম্বিং লাইন, থাই অ্যালুমিনিয়াম, এসএস, গ্লাস এবং ইন্টেরিয়র ফিনিশিং।",
+      en: "Complete electrical wiring, plumbing setup, SS & Thai aluminium, glass fitting, and interior finishing.",
+    },
+    iconName: "HardHat",
+  },
+];
+
+export const SERVICES: ServiceItem[] = [
+  // Category 01: Home Repair & Care (9 services)
+  {
+    slug: "ac-servicing-repair",
+    categoryId: "home-repair-care",
+    title: {
+      bn: "এয়ার কন্ডিশনিং (AC) সার্ভিসিং ও রিপেয়ার",
+      en: "Air Conditioning (AC) Servicing & Repair",
+    },
+    shortDescription: {
+      bn: "বাসা ও অফিসের এসির ইন্সটলেশন ও রিমুভাল, জেনারেল সার্ভিসিং ও ক্লিনিং, গ্যাস রিফিলিং ও কুলিং সমস্যার সমাধান।",
+      en: "AC installation & removal, general servicing & cleaning, gas refilling, leakage repair, and cooling diagnosis.",
+    },
+    propertyTypes: ["residential", "commercial", "new-construction"],
+    tasks: [
+      { bn: "এসি ইন্সটলেশন ও রিমুভাল", en: "AC Installation & Removal" },
+      { bn: "জেনারেল সার্ভিসিং ও ক্লিনিং", en: "General Servicing & Cleaning" },
+      { bn: "গ্যাস রিফিলিং ও লিকেজ মেরামত", en: "Gas Refilling & Leakage Repair" },
+      { bn: "কুলিং সমস্যা ও ফল্ট ডায়াগনোসিস", en: "Cooling Problems & Fault Diagnosis" },
+      { bn: "এসি ইলেকট্রিক্যাল ও কম্পোনেন্ট মেরামত", en: "AC Electrical & Component Repair" },
+    ],
+    demoStartingPriceBdt: "৳৭০০",
+    demoDuration: { bn: "১–৩ ঘণ্টা", en: "1–3 hrs" },
+    iconName: "Snowflake",
+    popular: true,
+  },
+  {
+    slug: "refrigerator-freezer-repair",
+    categoryId: "home-repair-care",
+    title: {
+      bn: "রেফ্রিজারেটর ও ফ্রিজার রিপেয়ার",
+      en: "Refrigerator & Freezer Repair",
+    },
+    shortDescription: {
+      bn: "সকল ব্র্যান্ডের ফ্রিজ ও ডিপ ফ্রিজারের সার্ভিসিং, কুলিং সমস্যা, গ্যাস রিফিলিং এবং কম্প্রেসার মেরামত।",
+      en: "Refrigerator & deep freezer servicing, cooling issues, gas refilling, and compressor fault repair.",
+    },
+    propertyTypes: ["residential", "commercial"],
+    tasks: [
+      { bn: "রেফ্রিজারেটর ও ডিপ ফ্রিজার সার্ভিসিং", en: "Refrigerator & Deep Freezer Servicing" },
+      { bn: "কুলিং ও তাপমাত্রার সমস্যা", en: "Cooling & Temperature Problems" },
+      { bn: "গ্যাস রিফিলিং ও লিকেজ মেরামত", en: "Gas Refilling & Leakage Repair" },
+      { bn: "কম্প্রেসার ও ইলেকট্রিক্যাল ফল্ট মেরামত", en: "Compressor & Electrical Fault Repair" },
+      { bn: "জেনারেল মেইনটেন্যান্স", en: "General Maintenance" },
+    ],
+    demoStartingPriceBdt: "৳৬০০",
+    demoDuration: { bn: "১–২ ঘণ্টা", en: "1–2 hrs" },
+    iconName: "ThermometerSnowflake",
+    popular: true,
+  },
+  {
+    slug: "electrical-servicing",
+    categoryId: "home-repair-care",
+    title: {
+      bn: "ইলেকট্রিক্যাল সার্ভিসিং",
+      en: "Electrical Servicing",
+    },
+    shortDescription: {
+      bn: "ইলেকট্রিক্যাল লাইন ও ওয়্যারিং মেরামত, সুইচ, সকেট, সার্কিট ব্রেকার ও শর্ট সার্কিট সমাধান।",
+      en: "Electrical line & wiring repair, switch/socket/MCB installation, and short-circuit fault diagnosis.",
+    },
+    propertyTypes: ["residential", "commercial"],
+    tasks: [
+      { bn: "ইলেকট্রিক্যাল লাইন ও ওয়্যারিং মেরামত", en: "Electrical Line & Wiring Repair" },
+      { bn: "সুইচ, সকেট ও সার্কিট ব্রেকার ইন্সটলেশন", en: "Switch, Socket & Circuit Breaker Installation" },
+      { bn: "লাইট, ফ্যান ও ইলেকট্রিক্যাল ফিক্সচার ইন্সটলেশন", en: "Light, Fan & Electrical Fixture Installation" },
+      { bn: "শর্ট সার্কিট ও পাওয়ার ফল্ট ডায়াগনোসিস", en: "Short Circuit & Power Fault Diagnosis" },
+      { bn: "ডিস্ট্রিবিউশন বোর্ড (DB) ও MCB মেরামত", en: "Distribution Board (DB) & MCB Repair" },
+    ],
+    demoStartingPriceBdt: "৳৩৫০",
+    demoDuration: { bn: "১–২ ঘণ্টা", en: "1–2 hrs" },
+    iconName: "Zap",
+    popular: true,
+  },
+  {
+    slug: "gas-stove-servicing",
+    categoryId: "home-repair-care",
+    title: {
+      bn: "গ্যাস স্টোভ সার্ভিসিং",
+      en: "Gas Stove Servicing",
+    },
+    shortDescription: {
+      bn: "গ্যাস স্টোভ ও বার্নার ক্লিনিং, ইগনিশন ও নব মেরামত, গ্যাস লিকেজ চেক ও রেগুলেটর পরিবর্তন।",
+      en: "Gas stove & burner cleaning, ignition & knob repair, gas leakage inspection, and regulator replacement.",
+    },
+    propertyTypes: ["residential", "commercial"],
+    tasks: [
+      { bn: "গ্যাস স্টোভ ও বার্নার ক্লিনিং", en: "Gas Stove & Burner Cleaning" },
+      { bn: "বার্নার, ইগনিশন ও নব মেরামত", en: "Burner, Ignition & Knob Repair" },
+      { bn: "গ্যাস লিকেজ পরিদর্শন", en: "Gas Leakage Inspection" },
+      { bn: "গ্যাস পাইপ ও রেগুলেটর প্রতিস্থাপন", en: "Gas Pipe & Regulator Replacement" },
+      { bn: "স্টোভ ইন্সটলেশন ও মেইনটেন্যান্স", en: "Stove Installation & Maintenance" },
+    ],
+    demoStartingPriceBdt: "৳৪০০",
+    demoDuration: { bn: "৪৫–৯০ মিনিট", en: "45–90 min" },
+    iconName: "Flame",
+  },
+  {
+    slug: "door-lock-repair-unlocking",
+    categoryId: "home-repair-care",
+    title: {
+      bn: "ডোর লক রিপেয়ার, রিপ্লেসমেন্ট ও আনলকিং",
+      en: "Door Lock Repair, Replacement & Unlocking",
+    },
+    shortDescription: {
+      bn: "দরজার লক মেরামত ও পরিবর্তন, নতুন লক ইন্সটলেশন, চাবি ও জরুরি ডোর আনলকিং সেবা।",
+      en: "Door lock repair & replacement, new lock installation, key mechanism repair, and emergency unlocking.",
+    },
+    propertyTypes: ["residential", "commercial", "new-construction"],
+    tasks: [
+      { bn: "ডোর লক মেরামত ও প্রতিস্থাপন", en: "Door Lock Repair & Replacement" },
+      { bn: "নতুন লক ইন্সটলেশন", en: "Lock Installation" },
+      { bn: "চাবি ও লক মেকানিজম মেরামত", en: "Key & Lock Mechanism Repair" },
+      { bn: "জরুরি ডোর আনলকিং", en: "Emergency Door Unlocking" },
+    ],
+    demoStartingPriceBdt: "৳৪৫০",
+    demoDuration: { bn: "১–২ ঘণ্টা", en: "1–2 hrs" },
+    iconName: "KeyRound",
+  },
+  {
+    slug: "glass-installation-repair",
+    categoryId: "home-repair-care",
+    title: {
+      bn: "গ্লাস ইন্সটলেশন ও রিপেয়ার",
+      en: "Glass Installation & Repair",
+    },
+    shortDescription: {
+      bn: "গ্লাস ডোর ও জানালার ইন্সটলেশন, স্লাইডিং ও উইন্ডো লক মেরামত, ভাঙা গ্লাস পরিবর্তন ও পার্টিশন।",
+      en: "Glass door & window installation, window/sliding lock repair, broken glass replacement, and partitions.",
+    },
+    propertyTypes: ["residential", "commercial", "new-construction"],
+    tasks: [
+      { bn: "গ্লাস ডোর ও জানালা ইন্সটলেশন", en: "Glass Door & Window Installation" },
+      { bn: "উইন্ডো ও স্লাইডিং লক মেরামত", en: "Window & Sliding Lock Repair" },
+      { bn: "ভাঙা গ্লাস প্রতিস্থাপন", en: "Broken Glass Replacement" },
+      { bn: "গ্লাস পার্টিশন ইন্সটলেশন", en: "Glass Partition Installation" },
+      { bn: "গ্লাস ফিটিং ও অ্যাডজাস্টমেন্ট", en: "Glass Fitting & Adjustment" },
+    ],
+    demoStartingPriceBdt: "৳৬০০",
+    demoDuration: { bn: "২–৫ ঘণ্টা", en: "2–5 hrs" },
+    iconName: "Layers",
+  },
+  {
+    slug: "plumbing-water-line-repair",
+    categoryId: "home-repair-care",
+    title: {
+      bn: "প্লাম্বিং ও ওয়াটার লাইন রিপেয়ার",
+      en: "Plumbing & Water Line Repair",
+    },
+    shortDescription: {
+      bn: "পানির পাইপ লিকেজ মেরামত, ট্যাপ ও ভালভ পরিবর্তন, পানির চাপ ও ড্রেনেজ সমস্যার সমাধান।",
+      en: "Water pipe leakage repair, tap/valve repair, water pressure & drainage fixes for kitchen & bathroom.",
+    },
+    propertyTypes: ["residential", "commercial"],
+    tasks: [
+      { bn: "ওয়াটার পাইপ লিকেজ মেরামত", en: "Water Pipe Leakage Repair" },
+      { bn: "ওয়াটার লাইন ইন্সটলেশন ও প্রতিস্থাপন", en: "Water Line Installation & Replacement" },
+      { bn: "ট্যাপ, ভালভ ও পাইপ মেরামত", en: "Tap, Valve & Pipe Repair" },
+      { bn: "পানির প্রেশার ও ড্রেনেজ সমস্যা সমাধান", en: "Water Pressure & Drainage Problems" },
+      { bn: "বাথরুম ও কিচেন প্লাম্বিং", en: "Bathroom & Kitchen Plumbing" },
+    ],
+    demoStartingPriceBdt: "৳৪০০",
+    demoDuration: { bn: "১–৩ ঘণ্টা", en: "1–3 hrs" },
+    iconName: "Droplets",
+    popular: true,
+  },
+  {
+    slug: "sanitary-fittings-repair",
+    categoryId: "home-repair-care",
+    title: {
+      bn: "স্যানিটারি ফিটিংস ইন্সটলেশন ও রিপেয়ার",
+      en: "Sanitary Fittings Installation & Repair",
+    },
+    shortDescription: {
+      bn: "বেসিন, কমোড, শাওয়ার ও ফ্ল্যাশ সিস্টেম ইন্সটলেশন, মিক্সার ট্যাপ এবং ড্রেনেজ ব্লকেজ মেরামত।",
+      en: "Basin, commode, shower & flush system installation, mixer taps, and pipe blockage repair.",
+    },
+    propertyTypes: ["residential", "commercial", "new-construction"],
+    tasks: [
+      { bn: "বেসিন ইন্সটলেশন ও প্রতিস্থাপন", en: "Basin Installation & Replacement" },
+      { bn: "কমোড ও টয়লেট মেরামত/ইন্সটলেশন", en: "Commode & Toilet Repair, Installation" },
+      { bn: "শাওয়ার ও মিক্সার ট্যাপ ইন্সটলেশন", en: "Shower & Mixer Tap Installation" },
+      { bn: "পাইপ লিকেজ, ব্লকেজ ও ফ্ল্যাশ সিস্টেম মেরামত", en: "Leakage, Blockage & Flush System Repair" },
+    ],
+    demoStartingPriceBdt: "৳৫০০",
+    demoDuration: { bn: "১–৪ ঘণ্টা", en: "1–4 hrs" },
+    iconName: "Bath",
+  },
+  {
+    slug: "water-purifier-servicing",
+    categoryId: "home-repair-care",
+    title: {
+      bn: "ওয়াটার পিউরিফায়ার ইন্সটলেশন, সার্ভিসিং ও মেইনটেন্যান্স",
+      en: "Water Purifier Installation, Servicing & Maintenance",
+    },
+    shortDescription: {
+      bn: "ওয়াটার পিউরিফায়ার ইন্সটলেশন, ফিল্টার ও কার্ট্রিজ পরিবর্তন, লিকেজ ও পানির প্রবাহ পরীক্ষা।",
+      en: "Purifier installation, filter & cartridge replacement, leakage inspection, and regular servicing.",
+    },
+    propertyTypes: ["residential", "commercial"],
+    tasks: [
+      { bn: "ওয়াটার পিউরিফায়ার ইন্সটলেশন", en: "Water Purifier Installation" },
+      { bn: "ফিল্টার ও কার্ট্রিজ প্রতিস্থাপন", en: "Filter & Cartridge Replacement" },
+      { bn: "পানি লিকেজ ও প্রবাহ পরীক্ষা", en: "Leakage & Water Flow Inspection" },
+      { bn: "নিয়মিত সার্ভিসিং ও মেইনটেন্যান্স", en: "Regular Servicing & Maintenance" },
+    ],
+    demoStartingPriceBdt: "৳৪৫০",
+    demoDuration: { bn: "১–১.৫ ঘণ্টা", en: "1–1.5 hrs" },
+    iconName: "GlassWater",
+  },
+
+  // Category 02: Property Maintenance & Support (5 services)
+  {
+    slug: "residential-commercial-cleaning",
+    categoryId: "property-maintenance-support",
+    title: {
+      bn: "রেসিডেনশিয়াল ও কমার্শিয়াল ক্লিনিং",
+      en: "Residential & Commercial Cleaning",
+    },
+    shortDescription: {
+      bn: "সম্পূর্ণ বাসা ও অফিস ক্লিনিং, কিচেন ও বাথরুম ডিপ ক্লিনিং, ফ্লোর, সোফা ও কার্পেট পরিষ্কার।",
+      en: "Complete home & office cleaning, kitchen & bathroom deep cleaning, sofa, carpet, and move-in cleaning.",
+    },
+    propertyTypes: ["residential", "commercial"],
+    tasks: [
+      { bn: "সম্পূর্ণ হোম ও অফিস ক্লিনিং", en: "Complete Home & Office Cleaning" },
+      { bn: "কিচেন ও বাথরুম ডিপ ক্লিনিং", en: "Kitchen & Bathroom Deep Cleaning" },
+      { bn: "ফ্লোর, দেয়াল ও জানালা পরিষ্কার", en: "Floor, Wall & Window Cleaning" },
+      { bn: "সোফা ও কার্পেট ক্লিনিং", en: "Sofa & Carpet Cleaning" },
+      { bn: "মুভ-ইন ও মুভ-আউট ক্লিনিং", en: "Move-in & Move-out Cleaning" },
+    ],
+    demoStartingPriceBdt: "৳২,০০০",
+    demoDuration: { bn: "৪–৮ ঘণ্টা", en: "4–8 hrs" },
+    iconName: "Sparkles",
+    popular: true,
+  },
+  {
+    slug: "home-office-relocation",
+    categoryId: "property-maintenance-support",
+    title: {
+      bn: "হোম ও অফিস রিলোকেশন সার্ভিস",
+      en: "Home & Office Relocation Services",
+    },
+    shortDescription: {
+      bn: "বাসা ও অফিস শিফটিং, আসবাবপত্র ও ইকুইপমেন্ট মুভিং, প্যাকিং, লোডিং ও নিরাপদ পরিবহন সহায়তা।",
+      en: "Household & office shifting, furniture moving, packing/unpacking, loading/unloading, and transport support.",
+    },
+    propertyTypes: ["residential", "commercial"],
+    tasks: [
+      { bn: "বাসা ও অফিস শিফটিং", en: "Household & Office Shifting" },
+      { bn: "ফার্নিচার ও ইকুইপমেন্ট মুভিং", en: "Furniture & Equipment Moving" },
+      { bn: "প্যাকিং ও আনপ্যাকিং সহায়তা", en: "Packing & Unpacking Assistance" },
+      { bn: "লোডিং, আনলোডিং ও পরিবহন সাপোর্ট", en: "Loading, Unloading & Transportation Support" },
+    ],
+    demoStartingPriceBdt: "৳৪,০০০",
+    demoDuration: { bn: "৪–৮ ঘণ্টা", en: "4–8 hrs" },
+    iconName: "Truck",
+  },
+  {
+    slug: "interior-decoration-renovation",
+    categoryId: "property-maintenance-support",
+    title: {
+      bn: "ইন্টেরিয়র ডেকোরেশন ও রেনোভেশন",
+      en: "Interior Decoration & Renovation",
+    },
+    shortDescription: {
+      bn: "বাসা ও অফিসের ইন্টেরিয়র ডেকোরেশন, রুম রেনোভেশন, ফলস সিলিং ও কিচেন-বাথরুম সংস্কার।",
+      en: "Home & office interior decoration, room renovation, false ceiling, wall design, and kitchen/bath remodeling.",
+    },
+    propertyTypes: ["residential", "commercial"],
+    tasks: [
+      { bn: "হোম ও অফিস ইন্টেরিয়র ডেকোরেশন", en: "Home & Office Interior Decoration" },
+      { bn: "রুম ও স্পেস রেনোভেশন", en: "Room & Space Renovation" },
+      { bn: "ফলস সিলিং ইন্সটলেশন ও মেরামত", en: "False Ceiling Installation & Repair" },
+      { bn: "দেয়াল ডিজাইন ও ডেকোরেটিভ ফিনিশিং", en: "Wall Design & Decorative Finishing" },
+      { bn: "কিচেন ও বাথরুম রেনোভেশন", en: "Kitchen & Bathroom Renovation" },
+    ],
+    demoStartingPriceBdt: "৳৬০০",
+    demoDuration: { bn: "প্রজেক্ট অনুযায়ী", en: "Project-based" },
+    iconName: "PaintRoller",
+  },
+  {
+    slug: "interior-exterior-wall-painting",
+    categoryId: "property-maintenance-support",
+    title: {
+      bn: "ইন্টেরিয়র ও এক্সটেরিয়র ওয়াল পেইন্টিং",
+      en: "Interior & Exterior Wall Painting",
+    },
+    shortDescription: {
+      bn: "নতুন দেয়াল রং, রিপেইন্টিং, ওয়াল পুটি ও সারফেস প্রিপারেশন, ক্র্যাক ফিলিং এবং ডেকোরেটিভ ফিনিশিং।",
+      en: "New wall painting, repainting, wall putty & surface preparation, crack filling, and decorative finishes.",
+    },
+    propertyTypes: ["residential", "commercial"],
+    tasks: [
+      { bn: "নতুন দেয়াল পেইন্টিং ও রিপেইন্টিং", en: "New Wall Painting & Repainting" },
+      { bn: "ওয়াল পুটি ও সারফেস প্রিপারেশন", en: "Wall Putty & Surface Preparation" },
+      { bn: "ক্র্যাক ফিলিং ও সারফেস মেরামত", en: "Crack Filling & Surface Repair" },
+      { bn: "ডেকোরেটিভ ওয়াল ফিনিশিং", en: "Decorative Wall Finishing" },
+    ],
+    demoStartingPriceBdt: "৳২,৮০০",
+    demoDuration: { bn: "১–৪ দিন", en: "1–4 days" },
+    iconName: "Paintbrush",
+    popular: true,
+  },
+  {
+    slug: "general-repairs-property-maintenance",
+    categoryId: "property-maintenance-support",
+    title: {
+      bn: "জেনারেল রিপেয়ার ও প্রপার্টি মেইনটেন্যান্স",
+      en: "General Repairs & Property Maintenance",
+    },
+    shortDescription: {
+      bn: "দরজা, জানালা ও ফার্নিচার মেরামত, মাইনর বিল্ডিং মেইনটেন্যান্স, সিলিং ও ফিক্সচার প্রতিস্থাপন।",
+      en: "Doors, windows & furniture repair, minor structural maintenance, ceiling repair, and routine upkeep.",
+    },
+    propertyTypes: ["residential", "commercial"],
+    tasks: [
+      { bn: "দরজা, জানালা ও ফার্নিচার মেরামত", en: "Doors, Windows & Furniture Repair" },
+      { bn: "মাইনর বিল্ডিং ও স্ট্রাকচারাল মেইনটেন্যান্স", en: "Minor Building & Structural Maintenance" },
+      { bn: "সিলিং ও দেয়াল মেরামত", en: "Ceiling & Wall Repair" },
+      { bn: "ফিক্সচার প্রতিস্থাপন ও রুটিন মেইনটেন্যান্স", en: "Fixture Replacement & Routine Maintenance" },
+    ],
+    demoStartingPriceBdt: "৳৫০০",
+    demoDuration: { bn: "১–৪ ঘণ্টা", en: "1–4 hrs" },
+    iconName: "Hammer",
+  },
+
+  // Category 03: New Construction & Installation (7 services)
+  {
+    slug: "electrical-wiring-line-installation",
+    categoryId: "new-construction-installation",
+    title: {
+      bn: "ইলেকট্রিক্যাল ওয়্যারিং ও লাইন ইন্সটলেশন",
+      en: "Electrical Wiring & Line Installation",
+    },
+    shortDescription: {
+      bn: "নতুন ভবনের সম্পূর্ণ ইলেকট্রিক্যাল ওয়্যারিং, মেইন পাওয়ার লাইন, ডিবি ও এমসিবি সেটআপ এবং ফিক্সচার।",
+      en: "Complete building wiring, main power line installation, DB & MCB setup, switches, sockets, and lighting.",
+    },
+    propertyTypes: ["new-construction", "commercial", "residential"],
+    tasks: [
+      { bn: "সম্পূর্ণ বিল্ডিং ইলেকট্রিক্যাল ওয়্যারিং", en: "Complete Building Electrical Wiring" },
+      { bn: "মেইন পাওয়ার লাইন ইন্সটলেশন", en: "Main Power Line Installation" },
+      { bn: "ডিস্ট্রিবিউশন বোর্ড (DB) ও MCB সেটআপ", en: "Distribution Board (DB) & MCB Setup" },
+      { bn: "সুইচ, সকেট, লাইট ও ফ্যান ইন্সটলেশন", en: "Switch, Socket, Light & Fan Installation" },
+    ],
+    demoStartingPriceBdt: "৳৬০০",
+    demoDuration: { bn: "কাজের পরিধি অনুযায়ী", en: "Scope-based" },
+    iconName: "Cable",
+  },
+  {
+    slug: "plumbing-water-supply-installation",
+    categoryId: "new-construction-installation",
+    title: {
+      bn: "প্লাম্বিং ও ওয়াটার সাপ্লাই লাইন ইন্সটলেশন",
+      en: "Plumbing & Water Supply Line Installation",
+    },
+    shortDescription: {
+      bn: "সম্পূর্ণ ওয়াটার সাপ্লাই লাইন সেটআপ, বাথরুম ও কিচেন প্লাম্বিং, ড্রেনেজ ও ওয়াটার ট্যাংক পাম্প সংযোগ।",
+      en: "Complete water supply line setup, bathroom & kitchen plumbing, drainage, and tank & pump connection.",
+    },
+    propertyTypes: ["new-construction", "commercial"],
+    tasks: [
+      { bn: "সম্পূর্ণ ওয়াটার সাপ্লাই লাইন সেটআপ", en: "Complete Water Supply Line Setup" },
+      { bn: "বাথরুম ও কিচেন প্লাম্বিং ইন্সটলেশন", en: "Bathroom & Kitchen Plumbing Installation" },
+      { bn: "ড্রেনেজ ও ওয়েস্টওয়াটার লাইন ইন্সটলেশন", en: "Drainage & Wastewater Line Installation" },
+      { bn: "ওয়াটার ট্যাংক, পাম্প ও স্যানিটারি পাইপলাইন", en: "Water Tank, Pump & Sanitary Pipeline" },
+    ],
+    demoStartingPriceBdt: "৳৪,০০০",
+    demoDuration: { bn: "প্রজেক্ট অনুযায়ী", en: "Project-based" },
+    iconName: "Pipette",
+  },
+  {
+    slug: "ss-thai-aluminium-works",
+    categoryId: "new-construction-installation",
+    title: {
+      bn: "স্টেইনলেস স্টিল (SS) ও থাই অ্যালুমিনিয়াম ওয়ার্কস",
+      en: "Stainless Steel (SS) & Thai Aluminium Works",
+    },
+    shortDescription: {
+      bn: "থাই অ্যালুমিনিয়াম জানালা ও দরজা ইন্সটলেশন, ফ্রেম ও পার্টিশন, স্টেইনলেস স্টিল (SS) ফ্যাব্রিকেশন।",
+      en: "Thai aluminium window & door installation, frames & partitions, and stainless steel (SS) fabrication.",
+    },
+    propertyTypes: ["new-construction", "commercial", "residential"],
+    tasks: [
+      { bn: "থাই অ্যালুমিনিয়াম জানালা ও দরজা ইন্সটলেশন", en: "Thai Aluminium Window & Door Installation" },
+      { bn: "অ্যালুমিনিয়াম ফ্রেম ও পার্টিশন ইন্সটলেশন", en: "Aluminium Frame & Partition Installation" },
+      { bn: "স্টেইনলেস স্টিল (SS) ফ্যাব্রিকেশন ও ফিটিং", en: "Stainless Steel (SS) Fabrication & Fitting" },
+      { bn: "অ্যালুমিনিয়াম ও এসএস মেরামত ও প্রতিস্থাপন", en: "Aluminium & SS Repair and Replacement" },
+    ],
+    demoStartingPriceBdt: "৳৬০০",
+    demoDuration: { bn: "২–৭ দিন", en: "2–7 days" },
+    iconName: "Grid3x3",
+  },
+  {
+    slug: "glass-installation-fitting",
+    categoryId: "new-construction-installation",
+    title: {
+      bn: "গ্লাস ইন্সটলেশন ও ফিটিং",
+      en: "Glass Installation & Fitting",
+    },
+    shortDescription: {
+      bn: "গ্লাস ডোর ও জানালা ইন্সটলেশন, গ্লাস পার্টিশন, শাওয়ার গ্লাস এবং কাস্টম গ্লাস ফিটিং ও ফিনিশিং।",
+      en: "Glass door & window installation, glass partitions, shower glass, and custom glass fitting & finishing.",
+    },
+    propertyTypes: ["new-construction", "commercial", "residential"],
+    tasks: [
+      { bn: "গ্লাস ডোর ও জানালা ইন্সটলেশন", en: "Glass Door & Window Installation" },
+      { bn: "গ্লাস পার্টিশন ও শাওয়ার গ্লাস ইন্সটলেশন", en: "Glass Partition & Shower Glass Installation" },
+      { bn: "গ্লাস ফিটিং ও ফিনিশিং", en: "Glass Fitting & Finishing" },
+      { bn: "কাস্টম গ্লাস ইন্সটলেশন", en: "Custom Glass Installation" },
+    ],
+    demoStartingPriceBdt: "৳১,৫০০",
+    demoDuration: { bn: "১–৩ দিন", en: "1–3 days" },
+    iconName: "AppWindow",
+  },
+  {
+    slug: "new-construction-painting",
+    categoryId: "new-construction-installation",
+    title: {
+      bn: "নতুন ভবনের ইন্টেরিয়র ও এক্সটেরিয়র পেইন্টিং",
+      en: "Interior & Exterior Painting",
+    },
+    shortDescription: {
+      bn: "নতুন ভবনের সম্পূর্ণ পেইন্টিং, ইন্টেরিয়র ও এক্সটেরিয়র ওয়াল ফিনিশিং, পুটি, প্রাইমার ও টাচ-আপ।",
+      en: "New building painting, interior & exterior wall finishing, putty, primer, and final touch-ups.",
+    },
+    propertyTypes: ["new-construction", "commercial", "residential"],
+    tasks: [
+      { bn: "নতুন বিল্ডিং পেইন্টিং", en: "New Building Painting" },
+      { bn: "ইন্টেরিয়র ও এক্সটেরিয়র দেয়াল ফিনিশিং", en: "Interior & Exterior Wall Finishing" },
+      { bn: "পুটি, প্রাইমার ও পেইন্ট অ্যাপ্লিকেশন", en: "Putty, Primer & Paint Application" },
+      { bn: "ফাইনাল পেইন্টিং ও টাচ-আপ", en: "Final Painting & Touch-ups" },
+    ],
+    demoStartingPriceBdt: "৳২৫,০০০",
+    demoDuration: { bn: "প্রজেক্টের পরিধি অনুযায়ী", en: "Project-based" },
+    iconName: "Palette",
+  },
+  {
+    slug: "interior-decoration-finishing",
+    categoryId: "new-construction-installation",
+    title: {
+      bn: "ইন্টেরিয়র ডেকোরেশন ও ফিনিশিং",
+      en: "Interior Decoration & Finishing",
+    },
+    shortDescription: {
+      bn: "বাসা ও অফিসের ইন্টেরিয়র কাজ, ফলস সিলিং ডিজাইন, দেয়াল ও সিলিং ফিনিশিং এবং ডেকোরেটিভ ফিটিংস।",
+      en: "Residential & commercial interior work, false ceiling design, wall/ceiling finishing, and decorative fittings.",
+    },
+    propertyTypes: ["new-construction", "commercial", "residential"],
+    tasks: [
+      { bn: "রেসিডেনশিয়াল ও কমার্শিয়াল ইন্টেরিয়র কাজ", en: "Residential & Commercial Interior Work" },
+      { bn: "ফলস সিলিং ডিজাইন ও ইন্সটলেশন", en: "False Ceiling Design & Installation" },
+      { bn: "দেয়াল, সিলিং, কিচেন ও বাথরুম ফিনিশিং", en: "Wall, Ceiling, Kitchen & Bathroom Finishing" },
+      { bn: "ইন্টেরিয়র ফিক্সচার ও ডেকোরেটিভ ফিটিংস", en: "Interior Fixtures & Decorative Fittings" },
+    ],
+    demoStartingPriceBdt: "৳৮০,০০০",
+    demoDuration: { bn: "বাজেট অনুযায়ী", en: "Budget-based" },
+    iconName: "Sofa",
+  },
+  {
+    slug: "other-construction-technical-services",
+    categoryId: "new-construction-installation",
+    title: {
+      bn: "অন্যান্য কনস্ট্রাকশন-রিলেটেড টেকনিক্যাল সার্ভিস",
+      en: "Other Construction-Related Technical Services",
+    },
+    shortDescription: {
+      bn: "বিল্ডিং মেইনটেন্যান্স ও মেরামত, রেনোভেশন ও ফিনিশিং সাপোর্ট, অতিরিক্ত ইলেকট্রিক্যাল ও প্লাম্বিং কাজ।",
+      en: "Building maintenance & repair, renovation finishing support, extra electrical/plumbing, and custom solutions.",
+    },
+    propertyTypes: ["new-construction", "commercial"],
+    tasks: [
+      { bn: "বিল্ডিং মেইনটেন্যান্স ও মেরামত", en: "Building Maintenance & Repair" },
+      { bn: "রেনোভেশন ও ফিনিশিং সাপোর্ট", en: "Renovation & Finishing Support" },
+      { bn: "অতিরিক্ত ইলেকট্রিক্যাল ও প্লাম্বিং কাজ", en: "Additional Electrical & Plumbing Works" },
+      { bn: "কাস্টমাইজড কনস্ট্রাকশন-রিলেটেড সলিউশন", en: "Customized Construction-Related Solutions" },
+    ],
+    demoStartingPriceBdt: "৳৬০০",
+    demoDuration: { bn: "কাজের ধরন অনুযায়ী", en: "Scope-based" },
+    iconName: "Settings2",
+  },
+];
+
+export const DEMO_TEAM_MEMBERS = [
+  {
+    id: "RS-101",
+    name: { bn: "মো. সোহেল রানা", en: "Md. Sohel Rana" },
+    role: { bn: "সিনিয়র ইলেকট্রিক্যাল টেকনিশিয়ান", en: "Senior Electrical Technician" },
+    bio: {
+      bn: "বাসা ও নতুন নির্মিত ভবনের ইলেকট্রিক্যাল ওয়্যারিং, ডিবি বক্স এবং ফল্ট ডায়াগনোসিসে অভিজ্ঞ (নমুনা প্রোফাইল)।",
+      en: "Experienced in residential and new construction wiring, DB setup, and fault diagnosis (Demo Profile).",
+    },
+    joinedDate: { bn: "১৫ মার্চ, ২০২৪", en: "15 Mar, 2024" },
+    demoJobsCount: 142,
+    skills: [
+      { bn: "ইলেকট্রিক্যাল", en: "Electrical" },
+      { bn: "ওয়্যারিং", en: "Wiring" },
+      { bn: "ফল্ট রিপেয়ার", en: "Fault Repair" },
+      { bn: "ইন্সটলেশন", en: "Installation" },
+    ],
+    experienceYears: 8,
+    areas: { bn: "রামপুরা, বনশ্রী, বাড্ডা, খিলগাঁও", en: "Rampura, Banasree, Badda, Khilgaon" },
+  },
+  {
+    id: "RS-102",
+    name: { bn: "আব্দুল করিম", en: "Abdul Karim" },
+    role: { bn: "প্লাম্বিং ও স্যানিটারি বিশেষজ্ঞ", en: "Plumbing & Sanitary Specialist" },
+    bio: {
+      bn: "ওয়াটার লাইন লিকেজ মেরামত, স্যানিটারি ফিটিংস এবং বাথরুম-কিচেন প্লাম্বিং কাজে দক্ষ (নমুনা প্রোফাইল)।",
+      en: "Specialist in water line leakage repair, sanitary fittings, and bathroom/kitchen plumbing (Demo Profile).",
+    },
+    joinedDate: { bn: "১০ জানুয়ারি, ২০২৪", en: "10 Jan, 2024" },
+    demoJobsCount: 168,
+    skills: [
+      { bn: "প্লাম্বিং", en: "Plumbing" },
+      { bn: "স্যানিটারি", en: "Sanitary" },
+      { bn: "ওয়াটার লাইন", en: "Water Line" },
+    ],
+    experienceYears: 10,
+    areas: { bn: "বাড্ডা, গুলশান, রামপুরা, বনশ্রী", en: "Badda, Gulshan, Rampura, Banasree" },
+  },
+  {
+    id: "RS-103",
+    name: { bn: "রুবেল হোসেন", en: "Rubel Hossain" },
+    role: { bn: "এসি ও রেফ্রিজারেশন টেকনিশিয়ান", en: "AC & Refrigeration Technician" },
+    bio: {
+      bn: "স্প্লিট এসি সার্ভিসিং, গ্যাস রিফিলিং এবং রেফ্রিজারেটর কুলিং সমস্যা সমাধানে অভিজ্ঞ (নমুনা প্রোফাইল)।",
+      en: "Experienced in split AC servicing, gas refilling, and refrigerator cooling repairs (Demo Profile).",
+    },
+    joinedDate: { bn: "২২ ফেব্রুয়ারি, ২০২৪", en: "22 Feb, 2024" },
+    demoJobsCount: 129,
+    skills: [
+      { bn: "এসি সার্ভিস", en: "AC Service" },
+      { bn: "এসি ইন্সটলেশন", en: "AC Installation" },
+      { bn: "রেফ্রিজারেটর", en: "Refrigerator" },
+    ],
+    experienceYears: 7,
+    areas: { bn: "মিরপুর, উত্তরা, মোহাম্মদপুর, ধানমন্ডি", en: "Mirpur, Uttara, Mohammadpur, Dhanmondi" },
+  },
+  {
+    id: "RS-104",
+    name: { bn: "সাইফুল ইসলাম", en: "Saiful Islam" },
+    role: { bn: "পেইন্টিং ও ইন্টেরিয়র লিড", en: "Painting & Interior Lead" },
+    bio: {
+      bn: "ইন্টেরিয়র ও এক্সটেরিয়র ওয়াল পেইন্টিং, ফলস সিলিং এবং রেনোভেশন ফিনিশিংয়ে অভিজ্ঞ (নমুনা প্রোফাইল)।",
+      en: "Specialist in interior/exterior painting, false ceiling, and renovation finishing (Demo Profile).",
+    },
+    joinedDate: { bn: "০৫ এপ্রিল, ২০২৪", en: "05 Apr, 2024" },
+    demoJobsCount: 94,
+    skills: [
+      { bn: "রং ও পেইন্টিং", en: "Painting" },
+      { bn: "ইন্টেরিয়র", en: "Interior" },
+      { bn: "রেনোভেশন", en: "Renovation" },
+    ],
+    experienceYears: 11,
+    areas: { bn: "ধানমন্ডি, মোহাম্মদপুর, মতিঝিল, গুলশান", en: "Dhanmondi, Mohammadpur, Motijheel, Gulshan" },
+  },
+  {
+    id: "RS-105",
+    name: { bn: "তানভীর আহমেদ", en: "Tanvir Ahmed" },
+    role: { bn: "থাই অ্যালুমিনিয়াম ও গ্লাস টেকনিশিয়ান", en: "Thai Aluminium & Glass Technician" },
+    bio: {
+      bn: "থাই অ্যালুমিনিয়াম জানালা-দরজা, গ্লাস পার্টিশন এবং এসএস ফ্যাব্রিকেশন কাজে দক্ষ (নমুনা প্রোফাইল)।",
+      en: "Skilled in Thai aluminium doors/windows, glass partitions, and SS fabrication (Demo Profile).",
+    },
+    joinedDate: { bn: "১২ মে, ২০২৪", en: "12 May, 2024" },
+    demoJobsCount: 115,
+    skills: [
+      { bn: "থাই অ্যালুমিনিয়াম", en: "Thai Aluminium" },
+      { bn: "গ্লাস", en: "Glass" },
+      { bn: "এসএস ওয়ার্কস", en: "SS Works" },
+    ],
+    experienceYears: 9,
+    areas: { bn: "উত্তরা, গুলশান, মিরপুর, বাড্ডা", en: "Uttara, Gulshan, Mirpur, Badda" },
+  },
+  {
+    id: "RS-106",
+    name: { bn: "মো. জসিম উদ্দিন", en: "Md. Jasim Uddin" },
+    role: { bn: "হ্যান্ডিম্যান ও জেনারেল মেইনটেন্যান্স", en: "Handyman & General Maintenance" },
+    bio: {
+      bn: "দরজার লক মেরামত, ফার্নিচার ফিক্সিং এবং প্রপার্টি রুটিন মেইনটেন্যান্সে অভিজ্ঞ (নমুনা প্রোফাইল)।",
+      en: "Experienced in door lock repair, furniture fixing, and routine property maintenance (Demo Profile).",
+    },
+    joinedDate: { bn: "১৮ জুন, ২০২৪", en: "18 Jun, 2024" },
+    demoJobsCount: 87,
+    skills: [
+      { bn: "হ্যান্ডিম্যান", en: "Handyman" },
+      { bn: "মেইনটেন্যান্স", en: "Maintenance" },
+      { bn: "ডোর লক", en: "Door Lock" },
+    ],
+    experienceYears: 6,
+    areas: { bn: "মতিঝিল, খিলগাঁও, রামপুরা, বনশ্রী", en: "Motijheel, Khilgaon, Rampura, Banasree" },
+  },
+];
+
+export function getServiceBySlug(slug: string): ServiceItem | undefined {
+  return SERVICES.find((s) => s.slug === slug);
+}
+
+export function getCategoryById(id: string): ServiceCategory | undefined {
+  return SERVICE_CATEGORIES.find((c) => c.id === id);
+}

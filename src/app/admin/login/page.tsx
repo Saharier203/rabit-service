@@ -1,0 +1,160 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { signIn } from "next-auth/react";
+import { useState } from "react";
+import { Lock, Mail, ShieldCheck } from "lucide-react";
+import { useI18n } from "@/lib/i18n/context";
+
+export default function AdminLoginPage() {
+  const router = useRouter();
+  const { locale, t } = useI18n();
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError(null);
+    setLoading(true);
+
+    try {
+      const res = await signIn("credentials", {
+        email: email.trim(),
+        password,
+        redirect: false,
+      });
+
+      if (!res || res.error) {
+        setError(
+          locale === "bn"
+            ? "ইমেইল বা পাসওয়ার্ড সঠিক নয়, অথবা অ্যাকাউন্ট অনুমোদিত নয়।"
+            : "Invalid credentials or unauthorized admin account."
+        );
+        return;
+      }
+
+      router.push("/admin");
+      router.refresh();
+    } catch {
+      setError(
+        locale === "bn"
+          ? "লগইন করতে সমস্যা হয়েছে। অনুগ্রহ করে পরে চেষ্টা করুন।"
+          : "Unable to sign in right now."
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div className="flex min-h-screen flex-col items-center justify-center bg-[#FAF3E8] px-4 py-12 dark:bg-[#0C0B16]">
+      <div className="w-full max-w-md rounded-3xl border border-[var(--border-color)] bg-[var(--bg-surface)] p-7 shadow-xl sm:p-9">
+        {/* Brand */}
+        <div className="flex items-center justify-center gap-2.5">
+          <Image
+            src="/images/logo-icon.jpeg"
+            alt="Rabbit Service"
+            width={40}
+            height={40}
+            className="h-10 w-10 rounded-xl object-cover shadow-xs"
+          />
+          <div className="leading-tight">
+            <span className="font-display block text-lg font-bold text-[var(--text-primary)]">
+              Rabbit
+            </span>
+            <span className="block text-[10px] font-semibold tracking-[0.2em] text-[var(--text-muted)] uppercase">
+              SERVICE
+            </span>
+          </div>
+        </div>
+
+        <div className="mt-5 text-center">
+          <h1 className="font-display text-2xl font-bold text-[var(--text-primary)]">
+            {t.admin.loginTitle}
+          </h1>
+          <p className="mt-1.5 text-xs text-[var(--text-muted)]">{t.admin.loginSubtitle}</p>
+        </div>
+
+        {error && (
+          <div
+            role="alert"
+            className="mt-5 rounded-xl border border-rose-300 bg-rose-50 px-4 py-3 text-xs text-rose-900 dark:border-rose-800 dark:bg-rose-950/50 dark:text-rose-200"
+          >
+            {error}
+          </div>
+        )}
+
+        <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+          <div>
+            <label
+              htmlFor="admin-email"
+              className="mb-1.5 block text-xs font-bold text-[var(--text-primary)]"
+            >
+              {t.admin.emailLabel}
+            </label>
+            <div className="relative">
+              <Mail
+                className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]"
+                aria-hidden="true"
+              />
+              <input
+                id="admin-email"
+                type="email"
+                required
+                autoComplete="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="admin@rabbitservice.bd"
+                className="w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-page)] py-3 pr-4 pl-10 text-sm text-[var(--text-primary)]"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label
+              htmlFor="admin-password"
+              className="mb-1.5 block text-xs font-bold text-[var(--text-primary)]"
+            >
+              {t.admin.passwordLabel}
+            </label>
+            <div className="relative">
+              <Lock
+                className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]"
+                aria-hidden="true"
+              />
+              <input
+                id="admin-password"
+                type="password"
+                required
+                autoComplete="current-password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="••••••••"
+                className="w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-page)] py-3 pr-4 pl-10 text-sm text-[var(--text-primary)]"
+              />
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            disabled={loading}
+            className="rabbit-btn w-full !py-3.5 text-sm disabled:opacity-60"
+          >
+            <ShieldCheck className="rabbit-btn-icon h-4 w-4" aria-hidden="true" />
+            <span>{loading ? t.admin.loggingIn : t.admin.loginButton}</span>
+          </button>
+        </form>
+
+        <div className="mt-6 text-center">
+          <Link href="/" className="text-xs font-medium text-[var(--text-muted)] hover:text-[#5B14E6]">
+            ← {t.nav.home}
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+}

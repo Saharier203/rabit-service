@@ -1,0 +1,64 @@
+import {
+  AppWindow,
+  Bath,
+  Building2,
+  Cable,
+  Droplets,
+  Flame,
+  GlassWater,
+  Grid3x3,
+  Hammer,
+  HardHat,
+  KeyRound,
+  Layers,
+  PaintRoller,
+  Paintbrush,
+  Palette,
+  Pipette,
+  Settings2,
+  Snowflake,
+  Sofa,
+  Sparkles,
+  ThermometerSnowflake,
+  Truck,
+  Wrench,
+  Zap,
+} from "lucide-react";
+
+const ICON_MAP = {
+  Snowflake,
+  ThermometerSnowflake,
+  Zap,
+  Flame,
+  KeyRound,
+  Layers,
+  Droplets,
+  Bath,
+  GlassWater,
+  Sparkles,
+  Truck,
+  PaintRoller,
+  Paintbrush,
+  Hammer,
+  Cable,
+  Pipette,
+  Grid3x3,
+  AppWindow,
+  Palette,
+  Sofa,
+  Settings2,
+  Wrench,
+  Building2,
+  HardHat,
+} as const;
+
+export function ServiceIcon({
+  name,
+  className = "h-5 w-5",
+}: {
+  name: string;
+  className?: string;
+}) {
+  const Icon = ICON_MAP[name as keyof typeof ICON_MAP] || Wrench;
+  return <Icon className={className} aria-hidden="true" />;
+}
