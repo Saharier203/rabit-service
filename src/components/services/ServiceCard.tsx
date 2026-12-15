@@ -8,7 +8,7 @@ import { SITE_CONFIG } from "@/config/site";
 import { useI18n } from "@/lib/i18n/context";
 import type { ServiceItem } from "@/types/booking";
 
-function getServiceImage(service: ServiceItem): string {
+function getServiceImageFallback(service: ServiceItem): string {
   if (service.categoryId === "property-maintenance-support") {
     return "/images/service-interior-renovation.jpg";
   }
@@ -29,6 +29,8 @@ function getServiceImage(service: ServiceItem): string {
 export function ServiceCard({ service }: { service: ServiceItem }) {
   const { t, pick } = useI18n();
   const [copied, setCopied] = useState(false);
+  const fallbackSrc = getServiceImageFallback(service);
+  const [imgSrc, setImgSrc] = useState(service.image || fallbackSrc);
 
   const handleShare = async (e: React.MouseEvent) => {
     e.preventDefault();
@@ -53,35 +55,40 @@ export function ServiceCard({ service }: { service: ServiceItem }) {
   return (
     <article className="group relative flex h-full flex-col justify-between overflow-hidden rounded-3xl border border-[var(--border-color)] bg-[var(--bg-surface)] shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#5B14E6]/45 hover:shadow-xl">
       <div>
-        {/* Edge-to-edge flush image (zero padding around image) */}
-        <div className="relative h-52 w-full overflow-hidden bg-[var(--bg-subtle)] sm:h-56">
+        {/* Edge-to-edge flush image */}
+        <div className="relative h-44 w-full overflow-hidden bg-[var(--bg-subtle)] sm:h-56">
           <Image
-            src={getServiceImage(service)}
+            src={imgSrc}
             alt={pick(service.title)}
             fill
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            sizes="(max-width: 640px) 85vw, (max-width: 1024px) 50vw, 33vw"
+            onError={() => {
+              if (imgSrc !== fallbackSrc) setImgSrc(fallbackSrc);
+            }}
             className="object-cover transition-transform duration-500 group-hover:scale-105"
           />
 
-          {/* Top-right 2 floating circular icons */}
-          <div className="relative z-10 flex flex-col items-end gap-2 p-3">
+          {/* Top-right floating circular icons (44x44px hit area on Share; Eye hidden on mobile) */}
+          <div className="relative z-10 flex flex-col items-end gap-1.5 p-2">
             <button
               type="button"
               onClick={handleShare}
               aria-label="Share service"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-slate-700 shadow-sm backdrop-blur-xs transition-transform hover:scale-105 hover:text-[#5B14E6] dark:bg-[#151326]/90 dark:text-slate-200"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full"
             >
-              {copied ? (
-                <Check className="h-4 w-4 text-emerald-600" aria-hidden="true" />
-              ) : (
-                <Share2 className="h-4 w-4" aria-hidden="true" />
-              )}
+              <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-slate-700 shadow-sm backdrop-blur-xs transition-transform hover:scale-105 hover:text-[#5B14E6] dark:bg-[#121215]/90 dark:text-slate-200">
+                {copied ? (
+                  <Check className="h-4 w-4 text-emerald-600" aria-hidden="true" />
+                ) : (
+                  <Share2 className="h-4 w-4" aria-hidden="true" />
+                )}
+              </span>
             </button>
 
             <Link
               href={`/services/${service.slug}`}
               aria-label={t.common.viewDetails}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-slate-700 shadow-sm backdrop-blur-xs transition-transform hover:scale-105 hover:text-[#5B14E6] dark:bg-[#151326]/90 dark:text-slate-200"
+              className="hidden h-9 w-9 items-center justify-center rounded-full bg-white/90 text-slate-700 shadow-sm backdrop-blur-xs transition-transform hover:scale-105 hover:text-[#5B14E6] sm:inline-flex dark:bg-[#121215]/90 dark:text-slate-200"
             >
               <Eye className="h-4 w-4" aria-hidden="true" />
             </Link>
@@ -109,16 +116,16 @@ export function ServiceCard({ service }: { service: ServiceItem }) {
       <div className="relative z-10 mt-4 flex items-center gap-2.5 px-4 pb-4 sm:px-5 sm:pb-5">
         <Link
           href={`/services/${service.slug}`}
-          className="rabbit-btn-outline !rounded-xl !px-3.5 !py-2.5 text-xs"
+          className="rabbit-btn-outline min-h-[44px] !rounded-xl !px-3.5 !py-2.5 text-sm sm:text-xs"
         >
-          <ArrowRight className="rabbit-btn-icon h-3.5 w-3.5" aria-hidden="true" />
+          <ArrowRight className="rabbit-btn-icon h-4 w-4 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
           <span>{t.common.viewDetails}</span>
         </Link>
         <Link
           href={`/booking?service=${service.slug}`}
-          className="rabbit-btn flex-1 !rounded-xl !px-3.5 !py-2.5 text-xs"
+          className="rabbit-btn min-h-[44px] flex-1 !rounded-xl !px-3.5 !py-2.5 text-sm sm:text-xs"
         >
-          <CalendarCheck className="rabbit-btn-icon h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+          <CalendarCheck className="rabbit-btn-icon h-4 w-4 shrink-0 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
           <span>{t.nav.bookNow}</span>
         </Link>
       </div>

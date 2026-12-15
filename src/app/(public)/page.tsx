@@ -7,6 +7,7 @@ import {
   Building2,
   CalendarCheck,
   CheckCircle2,
+  ChevronDown,
   ClipboardCheck,
   HardHat,
   Home,
@@ -24,14 +25,18 @@ import { QuickFilterBar } from "@/components/home/QuickFilterBar";
 import { ServiceCard } from "@/components/services/ServiceCard";
 import { FaqAccordion, type FaqItem } from "@/components/ui/FaqAccordion";
 import { RabbitButtonLink } from "@/components/ui/RabbitButton";
+import { SectionCta } from "@/components/ui/SectionCta";
 import { ServiceIcon } from "@/components/ui/ServiceIcon";
 import { SERVICE_CATEGORIES, SERVICES } from "@/config/services";
 import { SITE_CONFIG } from "@/config/site";
 import { useI18n } from "@/lib/i18n/context";
+import { toBnDigits } from "@/lib/numerals";
 
 export default function HomePage() {
-  const { t, pick } = useI18n();
+  const { locale, t, pick } = useI18n();
+  const fmtNum = (val: string | number) => (locale === "bn" ? toBnDigits(val) : String(val));
   const [discoveryTab, setDiscoveryTab] = useState<"categories" | "property">("categories");
+  const [openCatIndex, setOpenCatIndex] = useState<number | null>(null);
   const popularServices = SERVICES.filter((s) => s.popular).slice(0, 6);
 
   const faqs: FaqItem[] = [
@@ -126,31 +131,31 @@ export default function HomePage() {
   return (
     <div>
       {/* 1. Full-Bleed Background Hero Banner (No eyebrow badge, single background photo) */}
-      <section className="relative overflow-hidden bg-[#0E1428] py-16 text-white sm:py-24">
+      <section id="home-hero" className="relative overflow-hidden bg-[#0E1428] py-8 text-white sm:py-24">
         <Image
           src="/images/hero-ac-service.jpg"
           alt="Rabbit Service technician providing home maintenance"
           fill
           priority
           sizes="100vw"
-          className="object-cover object-center"
+          className="object-cover object-[78%_center] sm:object-center"
         />
         <div
-          className="absolute inset-0 bg-linear-to-r from-[#090D1E]/95 via-[#0E1428]/82 to-[#0E1428]/50"
+          className="absolute inset-0 bg-linear-to-b from-[#090D1E]/90 via-[#0E1428]/75 to-[#0E1428]/85 sm:bg-linear-to-r sm:from-[#090D1E]/95 sm:via-[#0E1428]/82 sm:to-[#0E1428]/50"
           aria-hidden="true"
         />
 
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
-            <h1 className="font-display text-3xl font-bold tracking-tight text-white sm:text-5xl sm:leading-[1.15]">
+            <h1 className="font-display text-3xl leading-tight font-bold tracking-tight text-white sm:text-5xl sm:leading-[1.15]">
               {t.home.heroTitle}
             </h1>
 
-            <p className="mt-4 text-base leading-relaxed text-slate-200 sm:text-lg">
+            <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-slate-200 sm:mt-4 sm:line-clamp-none sm:text-lg">
               {t.home.heroSubtitle}
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-4">
+            <div className="mt-5 flex flex-wrap items-center gap-3 sm:mt-8 sm:gap-4">
               <RabbitButtonLink href="/booking" icon={CalendarCheck}>
                 {t.home.heroCtaPrimary}
               </RabbitButtonLink>
@@ -164,21 +169,27 @@ export default function HomePage() {
               </RabbitButtonLink>
             </div>
 
-            <div className="mt-10 grid max-w-lg grid-cols-3 gap-6 border-t border-white/15 pt-6">
+            <div className="mt-10 hidden max-w-lg grid-cols-3 gap-6 border-t border-white/15 pt-6 sm:grid">
               <div>
-                <p className="font-display text-2xl font-bold text-violet-300">21+</p>
+                <p className="font-display text-2xl font-bold text-violet-300">
+                  {fmtNum("21+")}
+                </p>
                 <p className="text-xs text-slate-300">
                   {pick({ bn: "বিশেষায়িত সার্ভিস", en: "Core Services" })}
                 </p>
               </div>
               <div>
-                <p className="font-display text-2xl font-bold text-violet-300">5 Days</p>
+                <p className="font-display text-2xl font-bold text-violet-300">
+                  {locale === "bn" ? "৫ দিন" : "5 Days"}
+                </p>
                 <p className="text-xs text-slate-300">
                   {pick({ bn: "ফ্রি সার্ভিস গ্যারান্টি", en: "Service Guarantee" })}
                 </p>
               </div>
               <div>
-                <p className="font-display text-2xl font-bold text-violet-300">3</p>
+                <p className="font-display text-2xl font-bold text-violet-300">
+                  {fmtNum("3")}
+                </p>
                 <p className="text-xs text-slate-300">
                   {pick({ bn: "প্রপার্টি সেগমেন্ট", en: "Property Segments" })}
                 </p>
@@ -203,7 +214,7 @@ export default function HomePage() {
             </div>
             <div>
               <h2 className="text-sm font-bold text-[var(--text-primary)]">{t.home.trust1Title}</h2>
-              <p className="mt-1 text-xs text-[var(--text-muted)]">{t.home.trust1Desc}</p>
+              <p className="mt-1 text-sm leading-relaxed text-[var(--text-muted)] sm:text-xs">{t.home.trust1Desc}</p>
             </div>
           </div>
 
@@ -213,7 +224,7 @@ export default function HomePage() {
             </div>
             <div>
               <h2 className="text-sm font-bold text-[var(--text-primary)]">{t.home.trust2Title}</h2>
-              <p className="mt-1 text-xs text-[var(--text-muted)]">{t.home.trust2Desc}</p>
+              <p className="mt-1 text-sm leading-relaxed text-[var(--text-muted)] sm:text-xs">{t.home.trust2Desc}</p>
             </div>
           </div>
 
@@ -223,7 +234,7 @@ export default function HomePage() {
             </div>
             <div>
               <h2 className="text-sm font-bold text-[var(--text-primary)]">{t.home.trust3Title}</h2>
-              <p className="mt-1 text-xs text-[var(--text-muted)]">{t.home.trust3Desc}</p>
+              <p className="mt-1 text-sm leading-relaxed text-[var(--text-muted)] sm:text-xs">{t.home.trust3Desc}</p>
             </div>
           </div>
         </div>
@@ -300,133 +311,280 @@ export default function HomePage() {
           </div>
 
           {discoveryTab === "property" ? (
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-              {[
-                {
-                  type: "residential" as const,
-                  icon: Home,
-                  image: "/images/hero-ac-service.jpg",
-                  desc: {
-                    bn: "বাসা, ফ্ল্যাট ও ডুপ্লেক্স প্রপার্টির মেরামত ও রক্ষণাবেক্ষণ।",
-                    en: "Repairs, maintenance, and care for apartments and homes.",
+            <>
+              {/* Mobile compact property rows */}
+              <div className="space-y-3 md:hidden">
+                {[
+                  {
+                    type: "residential" as const,
+                    icon: Home,
+                    image: "/images/hero-ac-service.jpg",
+                    desc: {
+                      bn: "বাসা, ফ্ল্যাট ও ডুপ্লেক্স প্রপার্টির মেরামত ও রক্ষণাবেক্ষণ।",
+                      en: "Repairs, maintenance, and care for apartments and homes.",
+                    },
                   },
-                },
-                {
-                  type: "commercial" as const,
-                  icon: Building2,
-                  image: "/images/solutions-commercial.jpg",
-                  desc: {
-                    bn: "অফিস, শোরুম ও কমার্শিয়াল প্রতিষ্ঠানের সম্পূর্ণ টেকনিক্যাল সাপোর্ট।",
-                    en: "Full technical support for offices, shops, and commercial buildings.",
+                  {
+                    type: "commercial" as const,
+                    icon: Building2,
+                    image: "/images/solutions-commercial.jpg",
+                    desc: {
+                      bn: "অফিস, শোরুম ও কমার্শিয়াল প্রতিষ্ঠানের সম্পূর্ণ টেকনিক্যাল সাপোর্ট।",
+                      en: "Full technical support for offices, shops, and commercial buildings.",
+                    },
                   },
-                },
-                {
-                  type: "new-construction" as const,
-                  icon: HardHat,
-                  image: "/images/service-interior-renovation.jpg",
-                  desc: {
-                    bn: "নতুন ভবনের ইলেকট্রিক্যাল, প্লাম্বিং, গ্লাস, থাই ও ইন্টেরিয়র কাজ।",
-                    en: "Wiring, plumbing, SS/Thai aluminium, glass, and interior finishing.",
+                  {
+                    type: "new-construction" as const,
+                    icon: HardHat,
+                    image: "/images/service-interior-renovation.jpg",
+                    desc: {
+                      bn: "নতুন ভবনের ইলেকট্রিক্যাল, প্লাম্বিং, গ্লাস, থাই ও ইন্টেরিয়র কাজ।",
+                      en: "Wiring, plumbing, SS/Thai aluminium, glass, and interior finishing.",
+                    },
                   },
-                },
-              ].map((item) => {
-                const Icon = item.icon;
-                return (
-                  <div
-                    key={item.type}
-                    className="group overflow-hidden rounded-3xl border border-[var(--border-color)] bg-[var(--bg-surface)] shadow-xs transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
-                  >
-                    <div className="relative h-44 overflow-hidden">
-                      <Image
-                        src={item.image}
-                        alt={t.propertyTypes[item.type]}
-                        width={600}
-                        height={360}
-                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                      />
-                      <div className="absolute inset-0 bg-linear-to-t from-black/60 via-transparent to-transparent" />
-                      <span className="absolute bottom-3 left-4 inline-flex items-center gap-1.5 rounded-full bg-white/90 px-3 py-1 text-xs font-bold text-[#0E1428] backdrop-blur-xs">
-                        <Icon className="h-3.5 w-3.5 text-[#5B14E6]" aria-hidden="true" />
-                        {item.type.toUpperCase()}
-                      </span>
+                ].map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <div
+                      key={item.type}
+                      className="flex items-center gap-3.5 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-surface)] p-3 shadow-xs"
+                    >
+                      <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-xl">
+                        <Image
+                          src={item.image}
+                          alt={t.propertyTypes[item.type]}
+                          fill
+                          sizes="80px"
+                          className="object-cover"
+                        />
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center gap-1.5 text-xs font-bold text-[#5B14E6] dark:text-violet-300">
+                          <Icon className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span>{t.propertyTypes[item.type]}</span>
+                        </div>
+                        <p className="mt-1 line-clamp-2 text-xs text-[var(--text-muted)]">
+                          {pick(item.desc)}
+                        </p>
+                      </div>
+                      <RabbitButtonLink
+                        href={`/services?property=${item.type}`}
+                        icon={ArrowRight}
+                        variant="outline"
+                        className="min-h-[44px] shrink-0 !rounded-xl !px-3 !py-2 text-xs"
+                      >
+                        {pick({ bn: "দেখুন", en: "View" })}
+                      </RabbitButtonLink>
                     </div>
-                    <div className="p-5">
-                      <h3 className="font-display text-lg font-bold text-[var(--text-primary)]">
-                        {t.propertyTypes[item.type]}
-                      </h3>
-                      <p className="mt-1.5 text-sm text-[var(--text-muted)]">{pick(item.desc)}</p>
-                      <div className="mt-4">
+                  );
+                })}
+              </div>
+
+              {/* Desktop / Tablet 3-card grid */}
+              <div className="hidden gap-6 md:grid md:grid-cols-3">
+                {[
+                  {
+                    type: "residential" as const,
+                    icon: Home,
+                    image: "/images/hero-ac-service.jpg",
+                    desc: {
+                      bn: "বাসা, ফ্ল্যাট ও ডুপ্লেক্স প্রপার্টির মেরামত ও রক্ষণাবেক্ষণ।",
+                      en: "Repairs, maintenance, and care for apartments and homes.",
+                    },
+                  },
+                  {
+                    type: "commercial" as const,
+                    icon: Building2,
+                    image: "/images/solutions-commercial.jpg",
+                    desc: {
+                      bn: "অফিস, শোরুম ও কমার্শিয়াল প্রতিষ্ঠানের সম্পূর্ণ টেকনিক্যাল সাপোর্ট।",
+                      en: "Full technical support for offices, shops, and commercial buildings.",
+                    },
+                  },
+                  {
+                    type: "new-construction" as const,
+                    icon: HardHat,
+                    image: "/images/service-interior-renovation.jpg",
+                    desc: {
+                      bn: "নতুন ভবনের ইলেকট্রিক্যাল, প্লাম্বিং, গ্লাস, থাই ও ইন্টেরিয়র কাজ।",
+                      en: "Wiring, plumbing, SS/Thai aluminium, glass, and interior finishing.",
+                    },
+                  },
+                ].map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <div
+                      key={item.type}
+                      className="group overflow-hidden rounded-3xl border border-[var(--border-color)] bg-[var(--bg-surface)] shadow-xs transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
+                    >
+                      <div className="relative h-44 overflow-hidden">
+                        <Image
+                          src={item.image}
+                          alt={t.propertyTypes[item.type]}
+                          width={600}
+                          height={360}
+                          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        />
+                        <div className="absolute inset-0 bg-linear-to-t from-black/60 via-transparent to-transparent" />
+                        <span className="absolute bottom-3 left-4 inline-flex items-center gap-1.5 rounded-full bg-white/90 px-3 py-1 text-xs font-bold text-[#0E1428] backdrop-blur-xs">
+                          <Icon className="h-3.5 w-3.5 text-[#5B14E6]" aria-hidden="true" />
+                          {item.type.toUpperCase()}
+                        </span>
+                      </div>
+                      <div className="p-5">
+                        <h3 className="font-display text-lg font-bold text-[var(--text-primary)]">
+                          {t.propertyTypes[item.type]}
+                        </h3>
+                        <p className="mt-1.5 text-sm text-[var(--text-muted)]">{pick(item.desc)}</p>
+                        <div className="mt-4">
+                          <RabbitButtonLink
+                            href={`/services?property=${item.type}`}
+                            icon={ArrowRight}
+                            variant="outline"
+                            className="w-full !py-2 !text-xs"
+                          >
+                            {t.common.viewDetails}
+                          </RabbitButtonLink>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </>
+          ) : (
+            <>
+              {/* Mobile Accordion (< md) */}
+              <div className="space-y-3 md:hidden">
+                {SERVICE_CATEGORIES.map((cat, idx) => {
+                  const catServices = SERVICES.filter((s) => s.categoryId === cat.id);
+                  const isOpen = openCatIndex === idx;
+                  return (
+                    <div
+                      key={cat.id}
+                      className="overflow-hidden rounded-2xl border border-[var(--border-color)] bg-[var(--bg-surface)] shadow-xs"
+                    >
+                      <button
+                        type="button"
+                        onClick={() => setOpenCatIndex(isOpen ? null : idx)}
+                        aria-expanded={isOpen}
+                        className="flex min-h-[56px] w-full items-center justify-between gap-3 px-4 py-3 text-left"
+                      >
+                        <div className="flex min-w-0 items-center gap-3">
+                          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--bg-subtle)] text-[#5B14E6] dark:text-violet-300">
+                            <ServiceIcon name={cat.iconName} className="h-5 w-5" />
+                          </div>
+                          <span className="truncate font-display text-base font-bold text-[var(--text-primary)]">
+                            {pick(cat.title)}
+                          </span>
+                        </div>
+                        <div className="flex shrink-0 items-center gap-2">
+                          <span className="rounded-full bg-[#0E1428] px-2.5 py-0.5 text-xs font-semibold text-white">
+                            {fmtNum(catServices.length)}
+                          </span>
+                          <ChevronDown
+                            className={`h-4 w-4 text-[var(--text-muted)] transition-transform duration-300 ${
+                              isOpen ? "rotate-180 text-[#5B14E6]" : ""
+                            }`}
+                            aria-hidden="true"
+                          />
+                        </div>
+                      </button>
+
+                      <div
+                        className={`grid transition-[grid-template-rows] duration-300 ease-out motion-reduce:transition-none ${
+                          isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+                        }`}
+                      >
+                        <div className="overflow-hidden">
+                          <div className="border-t border-[var(--border-color)] px-4 pt-3 pb-4">
+                            <ul className="space-y-2 text-sm text-[var(--text-muted)]">
+                              {catServices.slice(0, 5).map((s) => (
+                                <li key={s.slug} className="flex items-center gap-2">
+                                  <CheckCircle2
+                                    className="h-4 w-4 shrink-0 text-[#5B14E6] dark:text-violet-400"
+                                    aria-hidden="true"
+                                  />
+                                  <span className="truncate">{pick(s.title)}</span>
+                                </li>
+                              ))}
+                            </ul>
+                            <div className="mt-4">
+                              <RabbitButtonLink
+                                href={`/services?category=${cat.id}`}
+                                icon={ArrowRight}
+                                className="min-h-[44px] w-full text-sm"
+                              >
+                                {t.common.viewDetails} ({fmtNum(catServices.length)})
+                              </RabbitButtonLink>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {/* Desktop / Tablet 3-card grid (>= md) */}
+              <div className="hidden gap-6 md:grid md:grid-cols-3">
+                {SERVICE_CATEGORIES.map((cat) => {
+                  const catServices = SERVICES.filter((s) => s.categoryId === cat.id);
+                  return (
+                    <div
+                      key={cat.id}
+                      className="flex flex-col justify-between rounded-3xl border border-[var(--border-color)] bg-[var(--bg-surface)] p-6 shadow-xs"
+                    >
+                      <div>
+                        <div className="flex items-center justify-between">
+                          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--bg-subtle)] text-[#5B14E6] dark:text-violet-300">
+                            <ServiceIcon name={cat.iconName} className="h-5 w-5" />
+                          </div>
+                          <span className="rounded-full bg-[#0E1428] px-3 py-1 text-xs font-semibold text-white">
+                            {fmtNum(cat.code)}
+                          </span>
+                        </div>
+                        <h3 className="font-display mt-4 text-xl font-bold text-[var(--text-primary)]">
+                          {pick(cat.title)}
+                        </h3>
+                        <p className="mt-1 text-xs font-medium text-[#5B14E6] dark:text-violet-300">
+                          {pick(cat.subtitle)}
+                        </p>
+                        <ul className="mt-4 space-y-2 text-sm text-[var(--text-muted)]">
+                          {catServices.slice(0, 5).map((s) => (
+                            <li key={s.slug} className="flex items-center gap-2">
+                              <CheckCircle2
+                                className="h-4 w-4 shrink-0 text-[#5B14E6] dark:text-violet-400"
+                                aria-hidden="true"
+                              />
+                              <span className="truncate">{pick(s.title)}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      <div className="mt-6">
                         <RabbitButtonLink
-                          href={`/services?property=${item.type}`}
+                          href={`/services?category=${cat.id}`}
                           icon={ArrowRight}
-                          variant="outline"
-                          className="w-full !py-2 !text-xs"
+                          className="w-full !text-xs"
                         >
-                          {t.common.viewDetails}
+                          {t.common.viewDetails} ({fmtNum(catServices.length)})
                         </RabbitButtonLink>
                       </div>
                     </div>
-                  </div>
-                );
-              })}
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-              {SERVICE_CATEGORIES.map((cat) => {
-                const catServices = SERVICES.filter((s) => s.categoryId === cat.id);
-                return (
-                  <div
-                    key={cat.id}
-                    className="flex flex-col justify-between rounded-3xl border border-[var(--border-color)] bg-[var(--bg-surface)] p-6 shadow-xs"
-                  >
-                    <div>
-                      <div className="flex items-center justify-between">
-                        <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--bg-subtle)] text-[#5B14E6] dark:text-violet-300">
-                          <ServiceIcon name={cat.iconName} className="h-5 w-5" />
-                        </div>
-                        <span className="rounded-full bg-[#0E1428] px-3 py-1 text-xs font-semibold text-white">
-                          {cat.code}
-                        </span>
-                      </div>
-                      <h3 className="font-display mt-4 text-xl font-bold text-[var(--text-primary)]">
-                        {pick(cat.title)}
-                      </h3>
-                      <p className="mt-1 text-xs font-medium text-[#5B14E6] dark:text-violet-300">
-                        {pick(cat.subtitle)}
-                      </p>
-                      <ul className="mt-4 space-y-2 text-sm text-[var(--text-muted)]">
-                        {catServices.slice(0, 5).map((s) => (
-                          <li key={s.slug} className="flex items-center gap-2">
-                            <CheckCircle2
-                              className="h-4 w-4 shrink-0 text-[#5B14E6] dark:text-violet-400"
-                              aria-hidden="true"
-                            />
-                            <span className="truncate">{pick(s.title)}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    <div className="mt-6">
-                      <RabbitButtonLink
-                        href={`/services?category=${cat.id}`}
-                        icon={ArrowRight}
-                        className="w-full !text-xs"
-                      >
-                        {t.common.viewDetails} ({catServices.length})
-                      </RabbitButtonLink>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
+                  );
+                })}
+              </div>
+            </>
           )}
         </div>
+        <SectionCta />
       </section>
 
-      {/* 8. How It Works */}
-      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-        <div className="mb-8 text-center">
+      {/* 8. How It Works (Compact 2x2 on mobile) */}
+      <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+        <div className="mb-6 text-center sm:mb-8">
           <p className="text-xs font-bold tracking-wider text-[#5B14E6] uppercase dark:text-violet-300">
             {t.servicesPage.workProcessTitle}
           </p>
@@ -438,26 +596,26 @@ export default function HomePage() {
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
           {howItWorks.map((item) => {
             const Icon = item.icon;
             return (
               <div
                 key={item.step}
-                className="rounded-3xl border border-[var(--border-color)] bg-[var(--bg-surface)] p-6 shadow-xs"
+                className="rounded-2xl border border-[var(--border-color)] bg-[var(--bg-surface)] p-3.5 shadow-xs sm:rounded-3xl sm:p-6"
               >
                 <div className="flex items-center justify-between">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#5B14E6]/10 text-[#5B14E6] dark:text-violet-300">
-                    <Icon className="h-5 w-5" aria-hidden="true" />
+                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#5B14E6]/10 text-[#5B14E6] sm:h-11 sm:w-11 sm:rounded-2xl dark:text-violet-300">
+                    <Icon className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
                   </div>
-                  <span className="font-display text-xl font-bold text-[#5B14E6]/35 dark:text-violet-400/40">
-                    {item.step}
+                  <span className="font-display text-base font-bold text-[#5B14E6]/40 sm:text-xl dark:text-violet-400/40">
+                    {fmtNum(item.step)}
                   </span>
                 </div>
-                <h3 className="font-display mt-4 text-base font-bold text-[var(--text-primary)]">
+                <h3 className="font-display mt-2.5 text-sm font-bold text-[var(--text-primary)] sm:mt-4 sm:text-base">
                   {pick(item.title)}
                 </h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-muted)]">
+                <p className="mt-1 line-clamp-2 text-sm leading-relaxed text-[var(--text-muted)] sm:mt-1.5 sm:line-clamp-none sm:text-xs">
                   {pick(item.desc)}
                 </p>
               </div>
@@ -468,6 +626,7 @@ export default function HomePage() {
 
       {/* 9. Home Team Section */}
       <HomeTeamSection />
+      <SectionCta />
 
       {/* 10. 5-Day Guarantee Spotlight */}
       <section className="mx-auto max-w-7xl px-4 pt-14 sm:px-6 lg:px-8">

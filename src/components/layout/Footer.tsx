@@ -2,14 +2,45 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 import { CalendarCheck, Clock, Facebook, Instagram, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { SERVICE_CATEGORIES, SERVICES } from "@/config/services";
 import { SITE_CONFIG } from "@/config/site";
 import { useI18n } from "@/lib/i18n/context";
 
 export function Footer() {
+  const pathname = usePathname();
   const { t, pick } = useI18n();
   const featuredServices = SERVICES.slice(0, 2);
+  const [showMobileBar, setShowMobileBar] = useState(pathname !== "/");
+
+  useEffect(() => {
+    if (pathname !== "/") {
+      setShowMobileBar(true);
+      return;
+    }
+
+    const hero = document.getElementById("home-hero");
+    if (!hero || typeof IntersectionObserver === "undefined") {
+      const onScroll = () => setShowMobileBar(window.scrollY > 360);
+      onScroll();
+      window.addEventListener("scroll", onScroll, { passive: true });
+      return () => window.removeEventListener("scroll", onScroll);
+    }
+
+    setShowMobileBar(false);
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]) {
+          setShowMobileBar(!entries[0].isIntersecting);
+        }
+      },
+      { threshold: 0.05 }
+    );
+    io.observe(hero);
+    return () => io.disconnect();
+  }, [pathname]);
 
   return (
     <>
@@ -135,11 +166,6 @@ export function Footer() {
                     {t.nav.about}
                   </Link>
                 </li>
-                <li>
-                  <Link href="/admin/login" className="transition-colors hover:text-violet-300">
-                    {t.nav.adminPanel}
-                  </Link>
-                </li>
               </ul>
             </div>
 
@@ -179,8 +205,8 @@ export function Footer() {
         </div>
       </footer>
 
-      {/* Two Sticky Floating Action Buttons: Call on Top, WhatsApp Below */}
-      <div className="fixed right-4 bottom-20 z-40 flex flex-col items-center gap-2.5 md:right-5 md:bottom-5 md:gap-3">
+      {/* Two Sticky Floating Action Buttons (Desktop/Tablet md+ only) */}
+      <div className="fixed right-5 bottom-5 z-40 hidden flex-col items-center gap-3 md:flex">
         <a
           href={SITE_CONFIG.contact.phoneHref}
           aria-label={SITE_CONFIG.isDemo ? "Call Rabbit Service (Demo)" : "Call Rabbit Service"}
@@ -205,19 +231,34 @@ export function Footer() {
         </a>
       </div>
 
-      {/* Mobile Sticky Bottom Booking Bar */}
-      <div className="fixed right-0 bottom-0 left-0 z-40 border-t border-[var(--border-color)] bg-[var(--bg-surface)]/95 px-4 py-2.5 backdrop-blur-md md:hidden">
-        <div className="mx-auto flex max-w-md items-center gap-2.5">
+      {/* Mobile Sticky Bottom 3-Button Bar: Call | WhatsApp | Book */}
+      <div
+        className={`fixed right-0 bottom-0 left-0 z-40 border-t border-[var(--border-color)] bg-[var(--bg-surface)]/95 px-3 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] backdrop-blur-md transition-all duration-300 ease-out motion-reduce:transition-none md:hidden ${
+          showMobileBar
+            ? "translate-y-0 opacity-100"
+            : "pointer-events-none translate-y-full opacity-0"
+        }`}
+      >
+        <div className="mx-auto flex max-w-md items-center gap-2">
           <a
             href={SITE_CONFIG.contact.phoneHref}
-            className="rabbit-btn-outline !rounded-xl !px-3.5 !py-2.5 text-xs"
+            className="rabbit-btn-outline min-h-[48px] flex-1 !rounded-xl !px-2.5 !py-2.5 text-sm"
           >
-            <Phone className="rabbit-btn-icon h-4 w-4 text-[#5B14E6] dark:text-violet-400" aria-hidden="true" />
+            <Phone className="rabbit-btn-icon h-4 w-4 shrink-0 text-[#5B14E6] dark:text-violet-400" aria-hidden="true" />
             <span>{t.common.callNow}</span>
           </a>
-          <Link href="/booking" className="rabbit-btn flex-1 !rounded-xl !py-2.5 text-xs">
-            <CalendarCheck className="rabbit-btn-icon h-4 w-4" aria-hidden="true" />
-            <span>{t.home.heroCtaPrimary}</span>
+          <a
+            href={SITE_CONFIG.contact.whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rabbit-btn-outline min-h-[48px] flex-1 !rounded-xl !px-2.5 !py-2.5 text-sm"
+          >
+            <MessageCircle className="rabbit-btn-icon h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />
+            <span>WhatsApp</span>
+          </a>
+          <Link href="/booking" className="rabbit-btn min-h-[48px] flex-[1.4] !rounded-xl !px-3 !py-2.5 text-sm">
+            <CalendarCheck className="rabbit-btn-icon h-4 w-4 shrink-0" aria-hidden="true" />
+            <span>{t.nav.bookNow}</span>
           </Link>
         </div>
       </div>

@@ -66,11 +66,19 @@ body {
   background-color: var(--bg-page);
   color: var(--text-primary);
   font-family: var(--font-hind-siliguri), var(--font-poppins), system-ui, sans-serif;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 .font-display {
   font-family: var(--font-bricolage), var(--font-hind-siliguri), var(--font-poppins), system-ui, sans-serif;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 :focus-visible {

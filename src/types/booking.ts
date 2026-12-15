@@ -17,6 +17,8 @@ export interface ServiceItem {
   slug: string;
   categoryId: ServiceCategoryId;
   title: LocalizedText;
+  chipLabel?: LocalizedText;
+  image?: string;
   shortDescription: LocalizedText;
   propertyTypes: PropertyType[];
   tasks: LocalizedText[];

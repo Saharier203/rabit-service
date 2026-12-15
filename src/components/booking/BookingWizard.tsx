@@ -37,6 +37,7 @@ function createIdempotencyKey(): string {
 export function BookingWizard() {
   const searchParams = useSearchParams();
   const initialSlug = searchParams.get("service") || "";
+  const initialArea = searchParams.get("area") || "";
   const preselected = getServiceBySlug(initialSlug);
 
   const { locale, t, pick } = useI18n();
@@ -55,6 +56,12 @@ export function BookingWizard() {
   const [propertyAddress, setPropertyAddress] = useState("");
   const [preferredSchedule, setPreferredSchedule] = useState("");
   const [issueDescription, setIssueDescription] = useState("");
+
+  useEffect(() => {
+    if (initialArea) {
+      setPropertyAddress((prev) => (prev.trim() === "" ? initialArea : prev));
+    }
+  }, [initialArea]);
 
   const [customerName, setCustomerName] = useState("");
   const [phone, setPhone] = useState("");

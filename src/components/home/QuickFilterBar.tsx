@@ -39,13 +39,13 @@ export function QuickFilterBar() {
   };
 
   return (
-    <section className="relative z-30 mx-auto -mt-8 max-w-6xl px-4 sm:px-6 lg:px-8">
+    <section className="relative z-30 mx-auto -mt-4 max-w-6xl px-4 sm:-mt-8 sm:px-6 lg:px-8">
       <form
         onSubmit={handleSubmit}
-        className="flex flex-col gap-3 rounded-2xl border border-[#5B14E6]/35 bg-[#0E1428] bg-linear-to-r from-[#0E1428] via-[#1B143D] to-[#2B1768] p-4 shadow-2xl sm:p-5 lg:flex-row lg:items-center"
+        className="flex flex-col gap-2.5 rounded-2xl border border-[#5B14E6]/35 bg-[#0E1428] bg-linear-to-r from-[#0E1428] via-[#1B143D] to-[#2B1768] p-3.5 shadow-2xl sm:gap-3 sm:p-5 lg:flex-row lg:items-center"
       >
         <div className="shrink-0 pr-2 text-white">
-          <p className="text-[11px] font-semibold tracking-wider text-violet-300 uppercase">
+          <p className="text-xs font-semibold tracking-wider text-violet-300 uppercase">
             {pick({ bn: "দ্রুত বুকিং", en: "Quick Booking" })}
           </p>
           <p className="font-display text-base font-bold sm:text-lg">
@@ -77,9 +77,13 @@ export function QuickFilterBar() {
 
         <button
           type="submit"
-          className="rabbit-btn shrink-0 !rounded-xl !px-6 !py-3 text-sm"
+          className="rabbit-btn min-h-[48px] shrink-0 !rounded-xl !px-6 !py-3 text-sm"
         >
-          <span>{pick({ bn: "মিস্ত্রি খুঁজুন", en: "Find Service" })}</span>
+          <span>
+            {serviceSlug
+              ? pick({ bn: "বুক করুন", en: "Book Now" })
+              : pick({ bn: "সার্ভিস খুঁজুন", en: "Find Service" })}
+          </span>
           <Search className="rabbit-btn-icon h-4 w-4" aria-hidden="true" />
         </button>
       </form>

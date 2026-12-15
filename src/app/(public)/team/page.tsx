@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, Info, MapPin, Search, UserRound } from "lucide-react";
+import { ArrowRight, MapPin, Search, UserRound } from "lucide-react";
 import { DEMO_TEAM_MEMBERS } from "@/config/services";
 import { SITE_CONFIG } from "@/config/site";
 import { useI18n } from "@/lib/i18n/context";
@@ -39,19 +39,6 @@ export default function TeamPage() {
           })}
         </h1>
       </div>
-
-      {/* Demo Notice */}
-      {SITE_CONFIG.isDemo && (
-        <div className="mb-8 flex items-start gap-3 rounded-2xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-200">
-          <Info className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
-          <p>
-            {pick({
-              bn: "ডেমো নোট: নিচের প্রোফাইলগুলো ওয়েবসাইট প্রদর্শনের জন্য নমুনা (Sample/Demo) ডেটা। অনুমোদিত টিম প্রোফাইল ও ছবি পাওয়ার পর এগুলো আপডেট করা হবে।",
-              en: "Demonstration Note: The technician profiles below are sample/demo data for layout preview and will be replaced with verified profiles and photos upon owner approval.",
-            })}
-          </p>
-        </div>
-      )}
 
       {/* Search */}
       <div className="relative mb-8 max-w-md">

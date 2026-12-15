@@ -59,10 +59,12 @@ export const SERVICES: ServiceItem[] = [
   {
     slug: "ac-servicing-repair",
     categoryId: "home-repair-care",
+    image: "/images/services/ac-servicing-repair.webp",
     title: {
       bn: "এয়ার কন্ডিশনিং (AC) সার্ভিসিং ও রিপেয়ার",
       en: "Air Conditioning (AC) Servicing & Repair",
     },
+    chipLabel: { bn: "এসি সার্ভিস", en: "AC Service" },
     shortDescription: {
       bn: "বাসা ও অফিসের এসির ইন্সটলেশন ও রিমুভাল, জেনারেল সার্ভিসিং ও ক্লিনিং, গ্যাস রিফিলিং ও কুলিং সমস্যার সমাধান।",
       en: "AC installation & removal, general servicing & cleaning, gas refilling, leakage repair, and cooling diagnosis.",
@@ -83,10 +85,12 @@ export const SERVICES: ServiceItem[] = [
   {
     slug: "refrigerator-freezer-repair",
     categoryId: "home-repair-care",
+    image: "/images/services/refrigerator-freezer-repair.webp",
     title: {
       bn: "রেফ্রিজারেটর ও ফ্রিজার রিপেয়ার",
       en: "Refrigerator & Freezer Repair",
     },
+    chipLabel: { bn: "ফ্রিজ রিপেয়ার", en: "Fridge Repair" },
     shortDescription: {
       bn: "সকল ব্র্যান্ডের ফ্রিজ ও ডিপ ফ্রিজারের সার্ভিসিং, কুলিং সমস্যা, গ্যাস রিফিলিং এবং কম্প্রেসার মেরামত।",
       en: "Refrigerator & deep freezer servicing, cooling issues, gas refilling, and compressor fault repair.",
@@ -107,10 +111,12 @@ export const SERVICES: ServiceItem[] = [
   {
     slug: "electrical-servicing",
     categoryId: "home-repair-care",
+    image: "/images/services/electrical-servicing.webp",
     title: {
       bn: "ইলেকট্রিক্যাল সার্ভিসিং",
       en: "Electrical Servicing",
     },
+    chipLabel: { bn: "ইলেকট্রিক্যাল", en: "Electrical" },
     shortDescription: {
       bn: "ইলেকট্রিক্যাল লাইন ও ওয়্যারিং মেরামত, সুইচ, সকেট, সার্কিট ব্রেকার ও শর্ট সার্কিট সমাধান।",
       en: "Electrical line & wiring repair, switch/socket/MCB installation, and short-circuit fault diagnosis.",
@@ -131,10 +137,12 @@ export const SERVICES: ServiceItem[] = [
   {
     slug: "gas-stove-servicing",
     categoryId: "home-repair-care",
+    image: "/images/services/gas-stove-servicing.webp",
     title: {
       bn: "গ্যাস স্টোভ সার্ভিসিং",
       en: "Gas Stove Servicing",
     },
+    chipLabel: { bn: "গ্যাস স্টোভ", en: "Gas Stove" },
     shortDescription: {
       bn: "গ্যাস স্টোভ ও বার্নার ক্লিনিং, ইগনিশন ও নব মেরামত, গ্যাস লিকেজ চেক ও রেগুলেটর পরিবর্তন।",
       en: "Gas stove & burner cleaning, ignition & knob repair, gas leakage inspection, and regulator replacement.",
@@ -154,10 +162,12 @@ export const SERVICES: ServiceItem[] = [
   {
     slug: "door-lock-repair-unlocking",
     categoryId: "home-repair-care",
+    image: "/images/services/door-lock-repair-unlocking.webp",
     title: {
       bn: "ডোর লক রিপেয়ার, রিপ্লেসমেন্ট ও আনলকিং",
       en: "Door Lock Repair, Replacement & Unlocking",
     },
+    chipLabel: { bn: "ডোর লক", en: "Door Lock" },
     shortDescription: {
       bn: "দরজার লক মেরামত ও পরিবর্তন, নতুন লক ইন্সটলেশন, চাবি ও জরুরি ডোর আনলকিং সেবা।",
       en: "Door lock repair & replacement, new lock installation, key mechanism repair, and emergency unlocking.",
@@ -176,10 +186,12 @@ export const SERVICES: ServiceItem[] = [
   {
     slug: "glass-installation-repair",
     categoryId: "home-repair-care",
+    image: "/images/services/glass-installation-repair.webp",
     title: {
       bn: "গ্লাস ইন্সটলেশন ও রিপেয়ার",
       en: "Glass Installation & Repair",
     },
+    chipLabel: { bn: "গ্লাস রিপেয়ার", en: "Glass Repair" },
     shortDescription: {
       bn: "গ্লাস ডোর ও জানালার ইন্সটলেশন, স্লাইডিং ও উইন্ডো লক মেরামত, ভাঙা গ্লাস পরিবর্তন ও পার্টিশন।",
       en: "Glass door & window installation, window/sliding lock repair, broken glass replacement, and partitions.",
@@ -199,10 +211,12 @@ export const SERVICES: ServiceItem[] = [
   {
     slug: "plumbing-water-line-repair",
     categoryId: "home-repair-care",
+    image: "/images/services/plumbing-water-line-repair.webp",
     title: {
       bn: "প্লাম্বিং ও ওয়াটার লাইন রিপেয়ার",
       en: "Plumbing & Water Line Repair",
     },
+    chipLabel: { bn: "প্লাম্বিং", en: "Plumbing" },
     shortDescription: {
       bn: "পানির পাইপ লিকেজ মেরামত, ট্যাপ ও ভালভ পরিবর্তন, পানির চাপ ও ড্রেনেজ সমস্যার সমাধান।",
       en: "Water pipe leakage repair, tap/valve repair, water pressure & drainage fixes for kitchen & bathroom.",
@@ -223,10 +237,12 @@ export const SERVICES: ServiceItem[] = [
   {
     slug: "sanitary-fittings-repair",
     categoryId: "home-repair-care",
+    image: "/images/services/sanitary-fittings-repair.webp",
     title: {
       bn: "স্যানিটারি ফিটিংস ইন্সটলেশন ও রিপেয়ার",
       en: "Sanitary Fittings Installation & Repair",
     },
+    chipLabel: { bn: "স্যানিটারি", en: "Sanitary" },
     shortDescription: {
       bn: "বেসিন, কমোড, শাওয়ার ও ফ্ল্যাশ সিস্টেম ইন্সটলেশন, মিক্সার ট্যাপ এবং ড্রেনেজ ব্লকেজ মেরামত।",
       en: "Basin, commode, shower & flush system installation, mixer taps, and pipe blockage repair.",
@@ -245,10 +261,12 @@ export const SERVICES: ServiceItem[] = [
   {
     slug: "water-purifier-servicing",
     categoryId: "home-repair-care",
+    image: "/images/services/water-purifier-servicing.webp",
     title: {
       bn: "ওয়াটার পিউরিফায়ার ইন্সটলেশন, সার্ভিসিং ও মেইনটেন্যান্স",
       en: "Water Purifier Installation, Servicing & Maintenance",
     },
+    chipLabel: { bn: "পিউরিফায়ার", en: "Purifier" },
     shortDescription: {
       bn: "ওয়াটার পিউরিফায়ার ইন্সটলেশন, ফিল্টার ও কার্ট্রিজ পরিবর্তন, লিকেজ ও পানির প্রবাহ পরীক্ষা।",
       en: "Purifier installation, filter & cartridge replacement, leakage inspection, and regular servicing.",
@@ -269,10 +287,12 @@ export const SERVICES: ServiceItem[] = [
   {
     slug: "residential-commercial-cleaning",
     categoryId: "property-maintenance-support",
+    image: "/images/services/residential-commercial-cleaning.webp",
     title: {
       bn: "রেসিডেনশিয়াল ও কমার্শিয়াল ক্লিনিং",
       en: "Residential & Commercial Cleaning",
     },
+    chipLabel: { bn: "ক্লিনিং", en: "Cleaning" },
     shortDescription: {
       bn: "সম্পূর্ণ বাসা ও অফিস ক্লিনিং, কিচেন ও বাথরুম ডিপ ক্লিনিং, ফ্লোর, সোফা ও কার্পেট পরিষ্কার।",
       en: "Complete home & office cleaning, kitchen & bathroom deep cleaning, sofa, carpet, and move-in cleaning.",
@@ -293,10 +313,12 @@ export const SERVICES: ServiceItem[] = [
   {
     slug: "home-office-relocation",
     categoryId: "property-maintenance-support",
+    image: "/images/services/home-office-relocation.webp",
     title: {
       bn: "হোম ও অফিস রিলোকেশন সার্ভিস",
       en: "Home & Office Relocation Services",
     },
+    chipLabel: { bn: "শিফটিং", en: "Relocation" },
     shortDescription: {
       bn: "বাসা ও অফিস শিফটিং, আসবাবপত্র ও ইকুইপমেন্ট মুভিং, প্যাকিং, লোডিং ও নিরাপদ পরিবহন সহায়তা।",
       en: "Household & office shifting, furniture moving, packing/unpacking, loading/unloading, and transport support.",
@@ -315,10 +337,12 @@ export const SERVICES: ServiceItem[] = [
   {
     slug: "interior-decoration-renovation",
     categoryId: "property-maintenance-support",
+    image: "/images/services/interior-decoration-renovation.webp",
     title: {
       bn: "ইন্টেরিয়র ডেকোরেশন ও রেনোভেশন",
       en: "Interior Decoration & Renovation",
     },
+    chipLabel: { bn: "ইন্টেরিয়র", en: "Interior" },
     shortDescription: {
       bn: "বাসা ও অফিসের ইন্টেরিয়র ডেকোরেশন, রুম রেনোভেশন, ফলস সিলিং ও কিচেন-বাথরুম সংস্কার।",
       en: "Home & office interior decoration, room renovation, false ceiling, wall design, and kitchen/bath remodeling.",
@@ -338,10 +362,12 @@ export const SERVICES: ServiceItem[] = [
   {
     slug: "interior-exterior-wall-painting",
     categoryId: "property-maintenance-support",
+    image: "/images/services/interior-exterior-wall-painting.webp",
     title: {
       bn: "ইন্টেরিয়র ও এক্সটেরিয়র ওয়াল পেইন্টিং",
       en: "Interior & Exterior Wall Painting",
     },
+    chipLabel: { bn: "পেইন্টিং", en: "Painting" },
     shortDescription: {
       bn: "নতুন দেয়াল রং, রিপেইন্টিং, ওয়াল পুটি ও সারফেস প্রিপারেশন, ক্র্যাক ফিলিং এবং ডেকোরেটিভ ফিনিশিং।",
       en: "New wall painting, repainting, wall putty & surface preparation, crack filling, and decorative finishes.",
@@ -361,10 +387,12 @@ export const SERVICES: ServiceItem[] = [
   {
     slug: "general-repairs-property-maintenance",
     categoryId: "property-maintenance-support",
+    image: "/images/services/general-repairs-property-maintenance.webp",
     title: {
       bn: "জেনারেল রিপেয়ার ও প্রপার্টি মেইনটেন্যান্স",
       en: "General Repairs & Property Maintenance",
     },
+    chipLabel: { bn: "হ্যান্ডিম্যান", en: "Handyman" },
     shortDescription: {
       bn: "দরজা, জানালা ও ফার্নিচার মেরামত, মাইনর বিল্ডিং মেইনটেন্যান্স, সিলিং ও ফিক্সচার প্রতিস্থাপন।",
       en: "Doors, windows & furniture repair, minor structural maintenance, ceiling repair, and routine upkeep.",
@@ -385,10 +413,12 @@ export const SERVICES: ServiceItem[] = [
   {
     slug: "electrical-wiring-line-installation",
     categoryId: "new-construction-installation",
+    image: "/images/services/electrical-wiring-line-installation.webp",
     title: {
       bn: "ইলেকট্রিক্যাল ওয়্যারিং ও লাইন ইন্সটলেশন",
       en: "Electrical Wiring & Line Installation",
     },
+    chipLabel: { bn: "নতুন ওয়্যারিং", en: "New Wiring" },
     shortDescription: {
       bn: "নতুন ভবনের সম্পূর্ণ ইলেকট্রিক্যাল ওয়্যারিং, মেইন পাওয়ার লাইন, ডিবি ও এমসিবি সেটআপ এবং ফিক্সচার।",
       en: "Complete building wiring, main power line installation, DB & MCB setup, switches, sockets, and lighting.",
@@ -407,10 +437,12 @@ export const SERVICES: ServiceItem[] = [
   {
     slug: "plumbing-water-supply-installation",
     categoryId: "new-construction-installation",
+    image: "/images/services/plumbing-water-supply-installation.webp",
     title: {
       bn: "প্লাম্বিং ও ওয়াটার সাপ্লাই লাইন ইন্সটলেশন",
       en: "Plumbing & Water Supply Line Installation",
     },
+    chipLabel: { bn: "প্লাম্বিং সেটআপ", en: "Plumbing Setup" },
     shortDescription: {
       bn: "সম্পূর্ণ ওয়াটার সাপ্লাই লাইন সেটআপ, বাথরুম ও কিচেন প্লাম্বিং, ড্রেনেজ ও ওয়াটার ট্যাংক পাম্প সংযোগ।",
       en: "Complete water supply line setup, bathroom & kitchen plumbing, drainage, and tank & pump connection.",
@@ -429,10 +461,12 @@ export const SERVICES: ServiceItem[] = [
   {
     slug: "ss-thai-aluminium-works",
     categoryId: "new-construction-installation",
+    image: "/images/services/ss-thai-aluminium-works.webp",
     title: {
       bn: "স্টেইনলেস স্টিল (SS) ও থাই অ্যালুমিনিয়াম ওয়ার্কস",
       en: "Stainless Steel (SS) & Thai Aluminium Works",
     },
+    chipLabel: { bn: "এসএস ও থাই", en: "SS & Thai" },
     shortDescription: {
       bn: "থাই অ্যালুমিনিয়াম জানালা ও দরজা ইন্সটলেশন, ফ্রেম ও পার্টিশন, স্টেইনলেস স্টিল (SS) ফ্যাব্রিকেশন।",
       en: "Thai aluminium window & door installation, frames & partitions, and stainless steel (SS) fabrication.",
@@ -451,10 +485,12 @@ export const SERVICES: ServiceItem[] = [
   {
     slug: "glass-installation-fitting",
     categoryId: "new-construction-installation",
+    image: "/images/services/glass-installation-fitting.webp",
     title: {
       bn: "গ্লাস ইন্সটলেশন ও ফিটিং",
       en: "Glass Installation & Fitting",
     },
+    chipLabel: { bn: "গ্লাস ফিটিং", en: "Glass Fitting" },
     shortDescription: {
       bn: "গ্লাস ডোর ও জানালা ইন্সটলেশন, গ্লাস পার্টিশন, শাওয়ার গ্লাস এবং কাস্টম গ্লাস ফিটিং ও ফিনিশিং।",
       en: "Glass door & window installation, glass partitions, shower glass, and custom glass fitting & finishing.",
@@ -473,10 +509,12 @@ export const SERVICES: ServiceItem[] = [
   {
     slug: "new-construction-painting",
     categoryId: "new-construction-installation",
+    image: "/images/services/new-construction-painting.webp",
     title: {
       bn: "নতুন ভবনের ইন্টেরিয়র ও এক্সটেরিয়র পেইন্টিং",
       en: "Interior & Exterior Painting",
     },
+    chipLabel: { bn: "ভবন পেইন্টিং", en: "Building Paint" },
     shortDescription: {
       bn: "নতুন ভবনের সম্পূর্ণ পেইন্টিং, ইন্টেরিয়র ও এক্সটেরিয়র ওয়াল ফিনিশিং, পুটি, প্রাইমার ও টাচ-আপ।",
       en: "New building painting, interior & exterior wall finishing, putty, primer, and final touch-ups.",
@@ -495,10 +533,12 @@ export const SERVICES: ServiceItem[] = [
   {
     slug: "interior-decoration-finishing",
     categoryId: "new-construction-installation",
+    image: "/images/services/interior-decoration-finishing.webp",
     title: {
       bn: "ইন্টেরিয়র ডেকোরেশন ও ফিনিশিং",
       en: "Interior Decoration & Finishing",
     },
+    chipLabel: { bn: "ফিনিশিং", en: "Finishing" },
     shortDescription: {
       bn: "বাসা ও অফিসের ইন্টেরিয়র কাজ, ফলস সিলিং ডিজাইন, দেয়াল ও সিলিং ফিনিশিং এবং ডেকোরেটিভ ফিটিংস।",
       en: "Residential & commercial interior work, false ceiling design, wall/ceiling finishing, and decorative fittings.",
@@ -517,10 +557,12 @@ export const SERVICES: ServiceItem[] = [
   {
     slug: "other-construction-technical-services",
     categoryId: "new-construction-installation",
+    image: "/images/services/other-construction-technical-services.webp",
     title: {
-      bn: "অন্যান্য কনস্ট্রাকশন-রিলেটেড টেকনিক্যাল সার্ভিস",
+      bn: "অন্যান্য কনস্ট্রাকশন-রিলেটেটেড টেকনিক্যাল সার্ভিস",
       en: "Other Construction-Related Technical Services",
     },
+    chipLabel: { bn: "কনস্ট্রাকশন", en: "Construction" },
     shortDescription: {
       bn: "বিল্ডিং মেইনটেন্যান্স ও মেরামত, রেনোভেশন ও ফিনিশিং সাপোর্ট, অতিরিক্ত ইলেকট্রিক্যাল ও প্লাম্বিং কাজ।",
       en: "Building maintenance & repair, renovation finishing support, extra electrical/plumbing, and custom solutions.",

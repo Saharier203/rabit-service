@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Hind_Siliguri, Poppins } from "next/font/google";
 import { I18nProvider } from "@/lib/i18n/context";
 import { ThemeProvider } from "@/lib/theme/context";
@@ -26,6 +26,12 @@ const bricolage = Bricolage_Grotesque({
 });
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://rabbit-services.vercel.app";
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

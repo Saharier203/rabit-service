@@ -20,7 +20,7 @@ import { useI18n } from "@/lib/i18n/context";
 
 export function Header() {
   const pathname = usePathname();
-  const { t, pick } = useI18n();
+  const { t } = useI18n();
   const [drawerOpen, setDrawerOpen] = useState(false);
 
   const navItems = [
@@ -60,15 +60,6 @@ export function Header() {
 
   return (
     <>
-      {/* Top announcement bar */}
-      <div className="bg-[#0E1428] px-4 py-1.5 text-center text-xs font-medium text-white/90 dark:bg-[#070709]">
-        <p className="mx-auto max-w-7xl truncate">
-          {SITE_CONFIG.isDemo
-            ? pick(SITE_CONFIG.demoNotice)
-            : `${pick(SITE_CONFIG.category)} | ${pick(SITE_CONFIG.guarantee.title)}`}
-        </p>
-      </div>
-
       <header className="sticky top-0 z-40 border-b border-[var(--border-color)] bg-[var(--bg-surface)]/90 backdrop-blur-lg">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
           {/* Brand Logo */}
@@ -158,7 +149,7 @@ export function Header() {
 
       {/* Mobile Right-Side Drawer with Slow, Smooth Slide Animation */}
       <div
-        className={`fixed inset-0 z-50 lg:hidden ${
+        className={`fixed inset-0 z-50 overflow-hidden lg:hidden ${
           drawerOpen ? "pointer-events-auto" : "pointer-events-none"
         }`}
         role="dialog"
