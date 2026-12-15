@@ -105,10 +105,18 @@ export function ServiceCard({ service }: { service: ServiceItem }) {
               {pick(service.title)}
             </Link>
           </h3>
-          <p className="mt-1 text-xs font-medium text-[var(--text-muted)]">
-            {t.common.startingFrom} {service.demoStartingPriceBdt}{" "}
-            {SITE_CONFIG.isDemo ? t.common.demoLabel : ""}
+          <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-[var(--text-muted)]">
+            {pick(service.shortDescription)}
           </p>
+          <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-xs font-medium text-[var(--text-muted)]">
+            <span className="font-semibold text-[#5B14E6] dark:text-violet-300">
+              {t.common.startingFrom} {service.demoStartingPriceBdt}{" "}
+              {SITE_CONFIG.isDemo ? t.common.demoLabel : ""}
+            </span>
+            <span className="rounded-full bg-[var(--bg-subtle)] px-2.5 py-0.5 text-[11px]">
+              {pick(service.demoDuration)}
+            </span>
+          </div>
         </div>
       </div>
 

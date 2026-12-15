@@ -297,7 +297,7 @@ export const SERVICES: ServiceItem[] = [
       bn: "সম্পূর্ণ বাসা ও অফিস ক্লিনিং, কিচেন ও বাথরুম ডিপ ক্লিনিং, ফ্লোর, সোফা ও কার্পেট পরিষ্কার।",
       en: "Complete home & office cleaning, kitchen & bathroom deep cleaning, sofa, carpet, and move-in cleaning.",
     },
-    propertyTypes: ["residential", "commercial"],
+    propertyTypes: ["residential", "commercial", "new-construction"],
     tasks: [
       { bn: "সম্পূর্ণ হোম ও অফিস ক্লিনিং", en: "Complete Home & Office Cleaning" },
       { bn: "কিচেন ও বাথরুম ডিপ ক্লিনিং", en: "Kitchen & Bathroom Deep Cleaning" },
@@ -347,7 +347,7 @@ export const SERVICES: ServiceItem[] = [
       bn: "বাসা ও অফিসের ইন্টেরিয়র ডেকোরেশন, রুম রেনোভেশন, ফলস সিলিং ও কিচেন-বাথরুম সংস্কার।",
       en: "Home & office interior decoration, room renovation, false ceiling, wall design, and kitchen/bath remodeling.",
     },
-    propertyTypes: ["residential", "commercial"],
+    propertyTypes: ["residential", "commercial", "new-construction"],
     tasks: [
       { bn: "হোম ও অফিস ইন্টেরিয়র ডেকোরেশন", en: "Home & Office Interior Decoration" },
       { bn: "রুম ও স্পেস রেনোভেশন", en: "Room & Space Renovation" },
@@ -372,7 +372,7 @@ export const SERVICES: ServiceItem[] = [
       bn: "নতুন দেয়াল রং, রিপেইন্টিং, ওয়াল পুটি ও সারফেস প্রিপারেশন, ক্র্যাক ফিলিং এবং ডেকোরেটিভ ফিনিশিং।",
       en: "New wall painting, repainting, wall putty & surface preparation, crack filling, and decorative finishes.",
     },
-    propertyTypes: ["residential", "commercial"],
+    propertyTypes: ["residential", "commercial", "new-construction"],
     tasks: [
       { bn: "নতুন দেয়াল পেইন্টিং ও রিপেইন্টিং", en: "New Wall Painting & Repainting" },
       { bn: "ওয়াল পুটি ও সারফেস প্রিপারেশন", en: "Wall Putty & Surface Preparation" },
@@ -397,7 +397,7 @@ export const SERVICES: ServiceItem[] = [
       bn: "দরজা, জানালা ও ফার্নিচার মেরামত, মাইনর বিল্ডিং মেইনটেন্যান্স, সিলিং ও ফিক্সচার প্রতিস্থাপন।",
       en: "Doors, windows & furniture repair, minor structural maintenance, ceiling repair, and routine upkeep.",
     },
-    propertyTypes: ["residential", "commercial"],
+    propertyTypes: ["residential", "commercial", "new-construction"],
     tasks: [
       { bn: "দরজা, জানালা ও ফার্নিচার মেরামত", en: "Doors, Windows & Furniture Repair" },
       { bn: "মাইনর বিল্ডিং ও স্ট্রাকচারাল মেইনটেন্যান্স", en: "Minor Building & Structural Maintenance" },

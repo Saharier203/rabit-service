@@ -1,6 +1,15 @@
 import crypto from "node:crypto";
 
 /**
+ * Hashes a plaintext password using scrypt into `scrypt:<saltHex>:<hashHex>`.
+ */
+export function hashPassword(password: string): string {
+  const salt = crypto.randomBytes(16);
+  const derived = crypto.scryptSync(password, salt, 64);
+  return `scrypt:${salt.toString("hex")}:${derived.toString("hex")}`;
+}
+
+/**
  * Verifies a plaintext password against a stored `scrypt:<saltHex>:<hashHex>` string.
  */
 export function verifyPassword(password: string, stored: string): boolean {

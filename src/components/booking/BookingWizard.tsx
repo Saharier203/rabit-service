@@ -2,31 +2,51 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowLeft,
   ArrowRight,
   Building2,
+  Calendar,
   CalendarCheck,
+  Check,
   CheckCircle2,
+  ChevronDown,
   Clock,
+  Copy,
   HardHat,
   Home,
+  Loader2,
   Mail,
   MapPin,
+  MessageCircle,
   Phone,
   SearchCheck,
   Send,
+  Share2,
   ShieldCheck,
 } from "lucide-react";
 import { TurnstileWidget } from "@/components/booking/TurnstileWidget";
 import { ServiceIcon } from "@/components/ui/ServiceIcon";
 import { getServiceBySlug, SERVICE_CATEGORIES, SERVICES } from "@/config/services";
 import { SITE_CONFIG } from "@/config/site";
-import { isValidBdPhone, normalizeBdPhone } from "@/lib/phone";
+import { toBnDigits } from "@/lib/numerals";
+import { isValidBdPhone, normalizeBdPhone, toEnglishDigits } from "@/lib/phone";
 import { useI18n } from "@/lib/i18n/context";
 import type { PropertyType, ServiceCategoryId } from "@/types/booking";
+
+const DRAFT_STORAGE_KEY = "rabbit_booking_draft_v1";
+
+type ScheduleSlotId = "asap" | "morning" | "afternoon" | "evening" | "night";
+
+const SCHEDULE_SLOTS: Array<{ id: ScheduleSlotId; label: { bn: string; en: string } }> = [
+  { id: "asap", label: { bn: "যত দ্রুত সম্ভব", en: "As soon as possible" } },
+  { id: "morning", label: { bn: "সকাল ৮–১২", en: "Morning 8–12" } },
+  { id: "afternoon", label: { bn: "দুপুর ১২–৪", en: "Afternoon 12–4" } },
+  { id: "evening", label: { bn: "বিকেল ৪–৮", en: "Evening 4–8" } },
+  { id: "night", label: { bn: "সন্ধ্যা ৮–১০", en: "Night 8–10" } },
+];
 
 function createIdempotencyKey(): string {
   return typeof crypto !== "undefined" && crypto.randomUUID
@@ -34,15 +54,77 @@ function createIdempotencyKey(): string {
     : `${Date.now()}-${Math.random().toString(36).slice(2)}`;
 }
 
+function getTodayIso(): string {
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, "0");
+  const d = String(now.getDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
+
+function formatScheduleDate(isoDate: string, locale: "bn" | "en"): string {
+  if (!isoDate) return "";
+  const [y, m, d] = isoDate.split("-").map(Number);
+  if (!y || !m || !d) return isoDate;
+  const dt = new Date(y, m - 1, d);
+  try {
+    const formatted = new Intl.DateTimeFormat(locale === "bn" ? "bn-BD" : "en-GB", {
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+    }).format(dt);
+    return locale === "bn" ? toBnDigits(formatted) : formatted;
+  } catch {
+    return isoDate;
+  }
+}
+
+function resolveInitialArea(rawArea: string): string {
+  const trimmed = rawArea.trim();
+  if (!trimmed) return "";
+  const lower = trimmed.toLowerCase();
+  const match = SITE_CONFIG.contact.coverageAreas.find(
+    (a) => a.en.toLowerCase() === lower || a.bn.toLowerCase() === lower
+  );
+  return match ? match.en : "other";
+}
+
+interface BookingDraft {
+  step?: 1 | 2 | 3;
+  propertyType?: PropertyType;
+  categoryId?: ServiceCategoryId;
+  serviceSlug?: string;
+  selectedArea?: string;
+  propertyAddress?: string;
+  scheduleDate?: string;
+  scheduleSlot?: ScheduleSlotId | "";
+  issueDescription?: string;
+  customerName?: string;
+  phone?: string;
+  email?: string;
+}
+
 export function BookingWizard() {
   const searchParams = useSearchParams();
   const initialSlug = searchParams.get("service") || "";
-  const initialArea = searchParams.get("area") || "";
+  const initialAreaParam = searchParams.get("area") || "";
   const preselected = getServiceBySlug(initialSlug);
 
   const { locale, t, pick } = useI18n();
-  const [step, setStep] = useState<1 | 2 | 3>(1);
+  const fmtNum = (val: string | number) => (locale === "bn" ? toBnDigits(val) : String(val));
 
+  const wizardRef = useRef<HTMLDivElement>(null);
+  const errorAlertRef = useRef<HTMLDivElement>(null);
+  const areaRef = useRef<HTMLDivElement>(null);
+  const addressRef = useRef<HTMLTextAreaElement>(null);
+  const scheduleDateRef = useRef<HTMLInputElement>(null);
+  const scheduleSlotRef = useRef<HTMLDivElement>(null);
+  const issueRef = useRef<HTMLTextAreaElement>(null);
+  const nameRef = useRef<HTMLInputElement>(null);
+  const phoneRef = useRef<HTMLInputElement>(null);
+  const emailRef = useRef<HTMLInputElement>(null);
+
+  const [step, setStep] = useState<1 | 2 | 3>(preselected ? 2 : 1);
   const [propertyType, setPropertyType] = useState<PropertyType>(
     preselected?.propertyTypes[0] || "residential"
   );
@@ -53,15 +135,16 @@ export function BookingWizard() {
     preselected?.slug || SERVICES[0].slug
   );
 
-  const [propertyAddress, setPropertyAddress] = useState("");
-  const [preferredSchedule, setPreferredSchedule] = useState("");
+  const [selectedArea, setSelectedArea] = useState<string>(() =>
+    resolveInitialArea(initialAreaParam)
+  );
+  const [propertyAddress, setPropertyAddress] = useState<string>(() => {
+    const resolved = resolveInitialArea(initialAreaParam);
+    return resolved === "other" ? initialAreaParam.trim() : "";
+  });
+  const [scheduleDate, setScheduleDate] = useState("");
+  const [scheduleSlot, setScheduleSlot] = useState<ScheduleSlotId | "">("");
   const [issueDescription, setIssueDescription] = useState("");
-
-  useEffect(() => {
-    if (initialArea) {
-      setPropertyAddress((prev) => (prev.trim() === "" ? initialArea : prev));
-    }
-  }, [initialArea]);
 
   const [customerName, setCustomerName] = useState("");
   const [phone, setPhone] = useState("");
@@ -70,18 +153,125 @@ export function BookingWizard() {
   const [turnstileToken, setTurnstileToken] = useState("");
 
   const [idempotencyKey, setIdempotencyKey] = useState("");
+  const [draftLoaded, setDraftLoaded] = useState(false);
+
+  const [summaryOpen, setSummaryOpen] = useState(false);
+  const [copiedId, setCopiedId] = useState(false);
+
+  const [submitting, setSubmitting] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
+  const [createdBooking, setCreatedBooking] = useState<{
+    booking_id: string;
+    status: string;
+    service_name: string;
+    composedSchedule: string;
+  } | null>(null);
 
   useEffect(() => {
     setIdempotencyKey(createIdempotencyKey());
   }, []);
 
-  const [submitting, setSubmitting] = useState(false);
-  const [errorMsg, setErrorMsg] = useState<string | null>(null);
-  const [createdBooking, setCreatedBooking] = useState<{
-    booking_id: string;
-    status: string;
-    service_name: string;
-  } | null>(null);
+  // Restore draft from sessionStorage when ?service= does not override it
+  useEffect(() => {
+    try {
+      if (!preselected) {
+        const raw = sessionStorage.getItem(DRAFT_STORAGE_KEY);
+        if (raw) {
+          const draft = JSON.parse(raw) as BookingDraft;
+          if (draft.propertyType) setPropertyType(draft.propertyType);
+          if (draft.categoryId) setCategoryId(draft.categoryId);
+          if (draft.serviceSlug && getServiceBySlug(draft.serviceSlug)) {
+            setServiceSlug(draft.serviceSlug);
+          }
+          if (!initialAreaParam && draft.selectedArea) setSelectedArea(draft.selectedArea);
+          if (!initialAreaParam && draft.propertyAddress) {
+            setPropertyAddress(draft.propertyAddress);
+          }
+          if (draft.scheduleDate) setScheduleDate(draft.scheduleDate);
+          if (draft.scheduleSlot) setScheduleSlot(draft.scheduleSlot);
+          if (draft.issueDescription) setIssueDescription(draft.issueDescription);
+          if (draft.customerName) setCustomerName(draft.customerName);
+          if (draft.phone) setPhone(draft.phone);
+          if (draft.email) setEmail(draft.email);
+          if (draft.step === 1 || draft.step === 2 || draft.step === 3) {
+            setStep(draft.step);
+          }
+        }
+      }
+    } catch {
+      // Ignore storage errors
+    } finally {
+      setDraftLoaded(true);
+    }
+  }, [preselected, initialAreaParam]);
+
+  // Save draft debounced
+  useEffect(() => {
+    if (!draftLoaded || createdBooking) return;
+    const timer = setTimeout(() => {
+      try {
+        const draft: BookingDraft = {
+          step,
+          propertyType,
+          categoryId,
+          serviceSlug,
+          selectedArea,
+          propertyAddress,
+          scheduleDate,
+          scheduleSlot,
+          issueDescription,
+          customerName,
+          phone,
+          email,
+        };
+        sessionStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(draft));
+      } catch {
+        // Ignore storage errors
+      }
+    }, 250);
+    return () => clearTimeout(timer);
+  }, [
+    draftLoaded,
+    createdBooking,
+    step,
+    propertyType,
+    categoryId,
+    serviceSlug,
+    selectedArea,
+    propertyAddress,
+    scheduleDate,
+    scheduleSlot,
+    issueDescription,
+    customerName,
+    phone,
+    email,
+  ]);
+
+  const scrollWizardIntoView = () => {
+    if (typeof window === "undefined" || !wizardRef.current) return;
+    const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+    wizardRef.current.scrollIntoView({
+      behavior: reduced ? "auto" : "smooth",
+      block: "start",
+    });
+  };
+
+  const goToStep = (next: 1 | 2 | 3) => {
+    setErrorMsg(null);
+    setFieldErrors({});
+    setStep(next);
+    requestAnimationFrame(() => scrollWizardIntoView());
+  };
+
+  const clearFieldError = (key: string) => {
+    setFieldErrors((prev) => {
+      if (!prev[key]) return prev;
+      const copy = { ...prev };
+      delete copy[key];
+      return copy;
+    });
+  };
 
   const categoryServices = useMemo(
     () => SERVICES.filter((s) => s.categoryId === categoryId),
@@ -96,59 +286,133 @@ export function BookingWizard() {
     if (firstInCat) setServiceSlug(firstInCat.slug);
   };
 
+  const areaDisplay = useMemo(() => {
+    if (!selectedArea || selectedArea === "other") return "";
+    const found = SITE_CONFIG.contact.coverageAreas.find((a) => a.en === selectedArea);
+    return found ? pick(found) : selectedArea;
+  }, [selectedArea, pick]);
+
+  const composedAddress = useMemo(() => {
+    const addr = propertyAddress.trim();
+    if (areaDisplay && addr) return `${areaDisplay}, ${addr}`;
+    if (areaDisplay) return areaDisplay;
+    return addr;
+  }, [areaDisplay, propertyAddress]);
+
+  const composedSchedule = useMemo(() => {
+    if (!scheduleSlot) return "";
+    const slotObj = SCHEDULE_SLOTS.find((s) => s.id === scheduleSlot);
+    const slotLabel = slotObj ? pick(slotObj.label) : "";
+    if (scheduleSlot === "asap") {
+      return scheduleDate
+        ? `${formatScheduleDate(scheduleDate, locale)} · ${slotLabel}`
+        : slotLabel;
+    }
+    const datePart = formatScheduleDate(scheduleDate, locale);
+    return datePart ? `${datePart} · ${slotLabel}` : slotLabel;
+  }, [scheduleSlot, scheduleDate, locale, pick]);
+
+  const focusAndScroll = (el: HTMLElement | null) => {
+    if (!el) return;
+    const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+    el.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" });
+    el.focus({ preventScroll: true });
+  };
+
   const handleNextFromStep1 = () => {
-    setErrorMsg(null);
-    setStep(2);
+    goToStep(2);
   };
 
   const handleNextFromStep2 = () => {
-    if (propertyAddress.trim().length < 5) {
-      setErrorMsg(
+    const nextErrors: Record<string, string> = {};
+    let firstTarget: HTMLElement | null = null;
+
+    if (!selectedArea) {
+      nextErrors.area =
         locale === "bn"
-          ? "অনুগ্রহ করে প্রপার্টির পূর্ণ ঠিকানা লিখুন।"
-          : "Please enter a complete property address."
-      );
-      return;
+          ? "অনুগ্রহ করে একটি এলাকা নির্বাচন করুন।"
+          : "Please select your service area.";
+      firstTarget = firstTarget || areaRef.current;
     }
-    if (preferredSchedule.trim().length < 2) {
-      setErrorMsg(
+
+    if (composedAddress.trim().length < 5) {
+      nextErrors.address =
         locale === "bn"
-          ? "অনুগ্রহ করে পছন্দের তারিখ ও সময় উল্লেখ করুন।"
-          : "Please provide a preferred date or time."
-      );
-      return;
+          ? "অনুগ্রহ করে বাসা/অফিসের পূর্ণ ঠিকানা লিখুন (কমপক্ষে ৫ অক্ষর)।"
+          : "Please enter a complete address (at least 5 characters).";
+      firstTarget = firstTarget || addressRef.current;
     }
+
+    if (!scheduleSlot) {
+      nextErrors.scheduleSlot =
+        locale === "bn"
+          ? "অনুগ্রহ করে পছন্দের সময়সূচি বেছে নিন।"
+          : "Please select a preferred time slot.";
+      firstTarget = firstTarget || scheduleSlotRef.current;
+    } else if (scheduleSlot !== "asap" && !scheduleDate) {
+      nextErrors.scheduleDate =
+        locale === "bn"
+          ? "অনুগ্রহ করে পছন্দের তারিখ নির্বাচন করুন।"
+          : "Please select a preferred date.";
+      firstTarget = firstTarget || scheduleDateRef.current;
+    }
+
     if (issueDescription.trim().length < 5) {
-      setErrorMsg(
+      nextErrors.issue =
         locale === "bn"
-          ? "অনুগ্রহ করে সমস্যার সংক্ষিপ্ত বিবরণ দিন।"
-          : "Please briefly describe the issue or required work."
-      );
+          ? "অনুগ্রহ করে সমস্যার সংক্ষিপ্ত বিবরণ দিন (কমপক্ষে ৫ অক্ষর)।"
+          : "Please briefly describe the issue (at least 5 characters).";
+      firstTarget = firstTarget || issueRef.current;
+    }
+
+    if (Object.keys(nextErrors).length > 0) {
+      setFieldErrors(nextErrors);
+      focusAndScroll(firstTarget);
       return;
     }
-    setErrorMsg(null);
-    setStep(3);
+
+    goToStep(3);
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMsg(null);
 
+    const nextErrors: Record<string, string> = {};
+    let firstTarget: HTMLElement | null = null;
+
     if (customerName.trim().length < 2) {
-      setErrorMsg(
-        locale === "bn" ? "অনুগ্রহ করে আপনার নাম লিখুন।" : "Please enter your full name."
-      );
-      return;
-    }
-    if (!isValidBdPhone(phone)) {
-      setErrorMsg(
+      nextErrors.name =
         locale === "bn"
-          ? "সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন (যেমন: 01712345678)।"
-          : "Enter a valid 11-digit Bangladeshi mobile number (01XXXXXXXXX)."
-      );
+          ? "অনুগ্রহ করে আপনার পূর্ণ নাম লিখুন।"
+          : "Please enter your full name (at least 2 characters).";
+      firstTarget = firstTarget || nameRef.current;
+    }
+
+    const normalizedPhone = normalizeBdPhone(toEnglishDigits(phone));
+    if (!isValidBdPhone(normalizedPhone)) {
+      nextErrors.phone =
+        locale === "bn"
+          ? "সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন (যেমন: ০১৭১২৩৪৫৬৭৮)।"
+          : "Enter a valid 11-digit Bangladeshi mobile number (01XXXXXXXXX).";
+      firstTarget = firstTarget || phoneRef.current;
+    }
+
+    if (email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      nextErrors.email =
+        locale === "bn"
+          ? "সঠিক ইমেইল ঠিকানা দিন অথবা ঘরটি খালি রাখুন।"
+          : "Enter a valid email address or leave it blank.";
+      firstTarget = firstTarget || emailRef.current;
+    }
+
+    if (Object.keys(nextErrors).length > 0) {
+      setFieldErrors(nextErrors);
+      focusAndScroll(firstTarget);
       return;
     }
 
+    setFieldErrors({});
     setSubmitting(true);
     try {
       const res = await fetch("/api/bookings", {
@@ -158,10 +422,10 @@ export function BookingWizard() {
           property_type: propertyType,
           service_slug: selectedService.slug,
           customer_name: customerName.trim(),
-          phone: normalizeBdPhone(phone),
+          phone: normalizedPhone,
           email: email.trim(),
-          property_address: propertyAddress.trim(),
-          preferred_schedule: preferredSchedule.trim(),
+          property_address: composedAddress,
+          preferred_schedule: composedSchedule,
           issue_description: issueDescription.trim(),
           idempotency_key: idempotencyKey,
           source_locale: locale,
@@ -173,46 +437,101 @@ export function BookingWizard() {
       const data = await res.json();
       if (!res.ok) {
         setErrorMsg(data.error || "Booking submission failed. Please try again.");
+        requestAnimationFrame(() => errorAlertRef.current?.scrollIntoView({ behavior: "smooth", block: "center" }));
         return;
       }
 
-      setCreatedBooking(data);
+      try {
+        sessionStorage.removeItem(DRAFT_STORAGE_KEY);
+      } catch {
+        // Ignore
+      }
+      setCreatedBooking({
+        ...data,
+        composedSchedule,
+      });
     } catch {
       setErrorMsg(
         locale === "bn"
           ? "নেটওয়ার্ক সমস্যার কারণে বুকিং জমা দেওয়া যায়নি। আবার চেষ্টা করুন।"
           : "Network error while submitting booking. Please try again."
       );
+      requestAnimationFrame(() => errorAlertRef.current?.scrollIntoView({ behavior: "smooth", block: "center" }));
     } finally {
       setSubmitting(false);
     }
   };
 
+  const handleCopyBookingId = async () => {
+    if (!createdBooking) return;
+    try {
+      await navigator.clipboard.writeText(createdBooking.booking_id);
+      setCopiedId(true);
+      setTimeout(() => setCopiedId(false), 2000);
+    } catch {
+      const ta = document.createElement("textarea");
+      ta.value = createdBooking.booking_id;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      setCopiedId(true);
+      setTimeout(() => setCopiedId(false), 2000);
+    }
+  };
+
   const resetForAnother = () => {
+    try {
+      sessionStorage.removeItem(DRAFT_STORAGE_KEY);
+    } catch {
+      // Ignore
+    }
     setCreatedBooking(null);
     setStep(1);
+    setSelectedArea("");
     setPropertyAddress("");
-    setPreferredSchedule("");
+    setScheduleDate("");
+    setScheduleSlot("");
     setIssueDescription("");
+    setFieldErrors({});
     setErrorMsg(null);
     setIdempotencyKey(createIdempotencyKey());
   };
 
+  const stepMeta = [
+    { num: 1 as const, label: t.booking.step1 },
+    { num: 2 as const, label: t.booking.step2 },
+    { num: 3 as const, label: t.booking.step3 },
+  ];
+
+  const activeStepLabel = stepMeta.find((s) => s.num === step)?.label || "";
+  const todayIso = getTodayIso();
+
+  const whatsappShareUrl = createdBooking
+    ? `https://wa.me/?text=${encodeURIComponent(
+        locale === "bn"
+          ? `র‍্যাবিট সার্ভিস বুকিং নিশ্চিত!\nবুকিং আইডি: ${createdBooking.booking_id}\nসার্ভিস: ${pick(selectedService.title)}\nসময়: ${createdBooking.composedSchedule}`
+          : `Rabbit Service Booking Confirmed!\nBooking ID: ${createdBooking.booking_id}\nService: ${pick(selectedService.title)}\nSchedule: ${createdBooking.composedSchedule}`
+      )}`
+    : "#";
+
   return (
-    <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-      <div className="mb-8">
+    <div className="mx-auto max-w-7xl px-4 py-6 pb-28 sm:px-6 md:py-12 md:pb-12 lg:px-8">
+      <div className="mb-5 md:mb-8">
         <p className="text-xs font-bold tracking-wider text-[#5B14E6] uppercase dark:text-violet-300">
           {t.booking.eyebrow}
         </p>
-        <h1 className="font-display mt-1 text-3xl font-bold text-[var(--text-primary)] sm:text-4xl">
+        <h1 className="font-display mt-1 text-2xl font-bold text-[var(--text-primary)] sm:text-4xl">
           {t.booking.title}
         </h1>
-        <p className="mt-2 text-sm text-[var(--text-muted)]">{t.booking.subtitle}</p>
+        <p className="mt-1.5 text-xs text-[var(--text-muted)] sm:mt-2 sm:text-sm">
+          {t.booking.subtitle}
+        </p>
       </div>
 
-      <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8">
         {/* Main Interactive Wizard */}
-        <div className="lg:col-span-8">
+        <div ref={wizardRef} className="scroll-mt-20 lg:col-span-8">
           {createdBooking ? (
             <motion.div
               initial={{ opacity: 0, scale: 0.98 }}
@@ -233,26 +552,61 @@ export function BookingWizard() {
                 <p className="text-xs font-semibold text-[var(--text-muted)]">
                   {t.booking.bookingIdLabel}
                 </p>
-                <p className="font-display mt-1 text-3xl font-bold tracking-wide text-[#5B14E6] dark:text-violet-300">
-                  {createdBooking.booking_id}
-                </p>
-                <p className="mt-2 text-xs text-[var(--text-muted)]">
+                <div className="mt-1.5 flex flex-wrap items-center justify-between gap-3">
+                  <p className="font-display text-3xl font-bold tracking-wide text-[#5B14E6] dark:text-violet-300">
+                    {createdBooking.booking_id}
+                  </p>
+                  <button
+                    type="button"
+                    onClick={handleCopyBookingId}
+                    className="rabbit-btn-outline min-h-[40px] !rounded-xl !px-3.5 !py-2 text-xs"
+                  >
+                    {copiedId ? (
+                      <>
+                        <Check className="h-3.5 w-3.5 text-emerald-600" aria-hidden="true" />
+                        <span>{pick({ bn: "কপি হয়েছে", en: "Copied" })}</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>{pick({ bn: "কপি করুন", en: "Copy" })}</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+                <p className="mt-2.5 text-xs text-[var(--text-muted)]">
                   {pick(selectedService.title)} • {t.statuses.Pending}
+                  {createdBooking.composedSchedule ? ` • ${createdBooking.composedSchedule}` : ""}
+                </p>
+                <p className="mt-2 text-[11px] font-medium text-[var(--text-muted)]">
+                  {pick({
+                    bn: "টিপস: বুকিং ট্র্যাক করতে এই বুকিং আইডি ও আপনার মোবাইল নম্বর সংরক্ষণ করুন।",
+                    en: "Tip: Save this Booking ID and your mobile number to track your booking status.",
+                  })}
                 </p>
               </div>
 
               <div className="mt-6 flex flex-wrap gap-3">
                 <Link
                   href={`/track-booking?id=${encodeURIComponent(createdBooking.booking_id)}`}
-                  className="rabbit-btn text-sm"
+                  className="rabbit-btn min-h-[48px] text-sm"
                 >
                   <SearchCheck className="rabbit-btn-icon h-4 w-4" aria-hidden="true" />
                   <span>{t.booking.trackYourBooking}</span>
                 </Link>
+                <a
+                  href={whatsappShareUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rabbit-btn-outline min-h-[48px] text-sm"
+                >
+                  <Share2 className="rabbit-btn-icon h-4 w-4 text-emerald-600" aria-hidden="true" />
+                  <span>{pick({ bn: "WhatsApp-এ পাঠান", en: "Share on WhatsApp" })}</span>
+                </a>
                 <button
                   type="button"
                   onClick={resetForAnother}
-                  className="rabbit-btn-outline text-sm"
+                  className="rabbit-btn-outline min-h-[48px] text-sm"
                 >
                   <CalendarCheck className="rabbit-btn-icon h-4 w-4" aria-hidden="true" />
                   <span>{t.booking.bookAnother}</span>
@@ -260,19 +614,15 @@ export function BookingWizard() {
               </div>
             </motion.div>
           ) : (
-            <div className="rounded-3xl border border-[var(--border-color)] bg-[var(--bg-surface)] p-5 shadow-md sm:p-8">
-              {/* Modern Progress Bar & Stepper */}
-              <div className="mb-7">
-                <div className="mb-3 flex items-center justify-between gap-2">
-                  {[
-                    { num: 1 as const, label: t.booking.step1 },
-                    { num: 2 as const, label: t.booking.step2 },
-                    { num: 3 as const, label: t.booking.step3 },
-                  ].map((s) => (
+            <div className="rounded-3xl border border-[var(--border-color)] bg-[var(--bg-surface)] p-4 shadow-md sm:p-8">
+              {/* Progress Bar & Stepper */}
+              <div className="mb-5 sm:mb-7">
+                <div className="mb-2.5 flex items-center justify-between gap-2">
+                  {stepMeta.map((s) => (
                     <button
                       key={s.num}
                       type="button"
-                      onClick={() => s.num < step && setStep(s.num)}
+                      onClick={() => s.num < step && goToStep(s.num)}
                       className={`flex items-center gap-2 text-left transition-opacity ${
                         s.num <= step ? "opacity-100" : "opacity-55"
                       }`}
@@ -286,7 +636,7 @@ export function BookingWizard() {
                               : "bg-[var(--bg-subtle)] text-[var(--text-muted)]"
                         }`}
                       >
-                        {step > s.num ? "✓" : s.num}
+                        {step > s.num ? "✓" : fmtNum(s.num)}
                       </span>
                       <span className="hidden text-xs font-bold text-[var(--text-primary)] sm:inline">
                         {s.label}
@@ -294,6 +644,11 @@ export function BookingWizard() {
                     </button>
                   ))}
                 </div>
+                <p className="mb-2 text-xs font-bold text-[#5B14E6] sm:hidden dark:text-violet-300">
+                  {locale === "bn"
+                    ? `ধাপ ${fmtNum(step)}/${fmtNum(3)} · ${activeStepLabel}`
+                    : `Step ${step} of 3 · ${activeStepLabel}`}
+                </p>
                 <div className="h-1.5 w-full overflow-hidden rounded-full bg-[var(--bg-subtle)]">
                   <div
                     className="h-full rounded-full bg-linear-to-r from-[#5B14E6] to-violet-400 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
@@ -304,6 +659,7 @@ export function BookingWizard() {
 
               {errorMsg && (
                 <div
+                  ref={errorAlertRef}
                   role="alert"
                   className="mb-5 rounded-2xl border border-rose-300 bg-rose-50 px-4 py-3 text-sm text-rose-900 dark:border-rose-800 dark:bg-rose-950/50 dark:text-rose-200"
                 >
@@ -319,18 +675,31 @@ export function BookingWizard() {
                     animate={{ opacity: 1, x: 0 }}
                     exit={{ opacity: 0, x: -16 }}
                     transition={{ duration: 0.25 }}
-                    className="space-y-6"
+                    className="space-y-4 sm:space-y-6"
                   >
+                    {/* Property Type Segmented Control */}
                     <div>
-                      <label className="mb-2.5 block text-sm font-bold text-[var(--text-primary)]">
+                      <label className="mb-2 block text-sm font-bold text-[var(--text-primary)]">
                         {t.booking.selectPropertyType} *
                       </label>
-                      <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+                      <div className="grid grid-cols-3 gap-2 sm:gap-2.5">
                         {(
                           [
-                            { id: "residential", icon: Home },
-                            { id: "commercial", icon: Building2 },
-                            { id: "new-construction", icon: HardHat },
+                            {
+                              id: "residential",
+                              icon: Home,
+                              shortLabel: { bn: "আবাসিক", en: "Home" },
+                            },
+                            {
+                              id: "commercial",
+                              icon: Building2,
+                              shortLabel: { bn: "কমার্শিয়াল", en: "Office" },
+                            },
+                            {
+                              id: "new-construction",
+                              icon: HardHat,
+                              shortLabel: { bn: "নতুন নির্মাণ", en: "New Build" },
+                            },
                           ] as const
                         ).map((pt) => {
                           const Icon = pt.icon;
@@ -340,52 +709,61 @@ export function BookingWizard() {
                               key={pt.id}
                               type="button"
                               onClick={() => setPropertyType(pt.id)}
-                              className={`flex items-center gap-2.5 rounded-2xl border px-4 py-3.5 text-left text-xs font-semibold transition-all ${
+                              className={`flex min-h-[44px] flex-col items-center justify-center gap-1 rounded-2xl border px-2 py-2.5 text-center text-xs font-semibold transition-all sm:flex-row sm:justify-start sm:gap-2.5 sm:px-4 sm:py-3.5 sm:text-left ${
                                 active
                                   ? "border-[#5B14E6] bg-[#5B14E6] text-white shadow-sm"
                                   : "border-[var(--border-color)] bg-[var(--bg-page)] text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]"
                               }`}
                             >
                               <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
-                              <span>{t.propertyTypes[pt.id]}</span>
+                              <span className="sm:hidden">{pick(pt.shortLabel)}</span>
+                              <span className="hidden sm:inline">{t.propertyTypes[pt.id]}</span>
                             </button>
                           );
                         })}
                       </div>
                     </div>
 
+                    {/* Category Selector: Horizontal chip row on mobile, 3-col grid on sm+ */}
                     <div>
-                      <label className="mb-2.5 block text-sm font-bold text-[var(--text-primary)]">
+                      <label className="mb-2 block text-sm font-bold text-[var(--text-primary)]">
                         {t.booking.selectCategory} *
                       </label>
-                      <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
-                        {SERVICE_CATEGORIES.map((cat) => (
-                          <button
-                            key={cat.id}
-                            type="button"
-                            onClick={() => handleCategoryChange(cat.id)}
-                            className={`rounded-2xl border p-3.5 text-left transition-all ${
-                              categoryId === cat.id
-                                ? "border-[#5B14E6] bg-[var(--bg-subtle)] ring-1 ring-[#5B14E6]"
-                                : "border-[var(--border-color)] bg-[var(--bg-page)] hover:bg-[var(--bg-subtle)]/50"
-                            }`}
-                          >
-                            <span className="block text-[10px] font-bold text-[#5B14E6] dark:text-violet-300">
-                              CAT {cat.code}
-                            </span>
-                            <span className="mt-0.5 block text-xs font-bold text-[var(--text-primary)]">
-                              {pick(cat.title)}
-                            </span>
-                          </button>
-                        ))}
+                      <div className="relative">
+                        <div className="no-scrollbar flex snap-x gap-2 overflow-x-auto pr-8 pb-1 sm:grid sm:grid-cols-3 sm:gap-2.5 sm:overflow-visible sm:pr-0 sm:pb-0">
+                          {SERVICE_CATEGORIES.map((cat) => (
+                            <button
+                              key={cat.id}
+                              type="button"
+                              onClick={() => handleCategoryChange(cat.id)}
+                              className={`shrink-0 snap-start rounded-2xl border px-3.5 py-2.5 text-left transition-all sm:p-3.5 ${
+                                categoryId === cat.id
+                                  ? "border-[#5B14E6] bg-[var(--bg-subtle)] ring-1 ring-[#5B14E6]"
+                                  : "border-[var(--border-color)] bg-[var(--bg-page)] hover:bg-[var(--bg-subtle)]/50"
+                              }`}
+                            >
+                              <span className="block text-[10px] font-bold text-[#5B14E6] dark:text-violet-300">
+                                CAT {fmtNum(cat.code)}
+                              </span>
+                              <span className="mt-0.5 block whitespace-nowrap text-xs font-bold text-[var(--text-primary)] sm:whitespace-normal">
+                                {pick(cat.title)}
+                              </span>
+                            </button>
+                          ))}
+                        </div>
+                        <div
+                          className="pointer-events-none absolute top-0 right-0 bottom-1 w-8 bg-linear-to-l from-[var(--bg-surface)] to-transparent sm:hidden"
+                          aria-hidden="true"
+                        />
                       </div>
                     </div>
 
+                    {/* Service List (Full page scroll on mobile, inner scroll on md+) */}
                     <div>
-                      <label className="mb-2.5 block text-sm font-bold text-[var(--text-primary)]">
-                        {t.booking.selectService} ({categoryServices.length}) *
+                      <label className="mb-2 block text-sm font-bold text-[var(--text-primary)]">
+                        {t.booking.selectService} ({fmtNum(categoryServices.length)}) *
                       </label>
-                      <div className="grid max-h-80 grid-cols-1 gap-2.5 overflow-y-auto pr-1 sm:grid-cols-2">
+                      <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 md:max-h-80 md:overflow-y-auto md:pr-1">
                         {categoryServices.map((srv) => {
                           const active = selectedService.slug === srv.slug;
                           return (
@@ -393,31 +771,39 @@ export function BookingWizard() {
                               key={srv.slug}
                               type="button"
                               onClick={() => setServiceSlug(srv.slug)}
-                              className={`flex items-start gap-3 rounded-2xl border p-3.5 text-left transition-all ${
+                              className={`flex min-h-[56px] items-center justify-between gap-3 rounded-2xl border p-3.5 text-left transition-all ${
                                 active
                                   ? "border-[#5B14E6] bg-[var(--bg-subtle)] ring-1 ring-[#5B14E6]"
                                   : "border-[var(--border-color)] bg-[var(--bg-page)] hover:bg-[var(--bg-subtle)]/50"
                               }`}
                             >
-                              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--bg-surface)] text-[#5B14E6] shadow-xs dark:text-violet-300">
-                                <ServiceIcon name={srv.iconName} className="h-4 w-4" />
+                              <div className="flex min-w-0 items-start gap-3">
+                                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--bg-surface)] text-[#5B14E6] shadow-xs dark:text-violet-300">
+                                  <ServiceIcon name={srv.iconName} className="h-4 w-4" />
+                                </div>
+                                <div className="min-w-0">
+                                  <span className="block text-xs font-bold text-[var(--text-primary)]">
+                                    {pick(srv.title)}
+                                  </span>
+                                  <span className="mt-1 block text-[11px] font-semibold text-[#5B14E6] dark:text-violet-300">
+                                    {t.common.startingFrom} {srv.demoStartingPriceBdt}{" "}
+                                    {SITE_CONFIG.isDemo ? t.common.demoLabel : ""}
+                                  </span>
+                                </div>
                               </div>
-                              <div>
-                                <span className="block text-xs font-bold text-[var(--text-primary)]">
-                                  {pick(srv.title)}
-                                </span>
-                                <span className="mt-1 block text-[11px] font-semibold text-[#5B14E6] dark:text-violet-300">
-                                  {t.common.startingFrom} {srv.demoStartingPriceBdt}{" "}
-                                  {SITE_CONFIG.isDemo ? t.common.demoLabel : ""}
-                                </span>
-                              </div>
+                              {active && (
+                                <CheckCircle2
+                                  className="h-5 w-5 shrink-0 text-[#5B14E6] dark:text-violet-300"
+                                  aria-hidden="true"
+                                />
+                              )}
                             </button>
                           );
                         })}
                       </div>
                     </div>
 
-                    <div className="flex justify-end pt-2">
+                    <div className="hidden justify-end pt-2 md:flex">
                       <button
                         type="button"
                         onClick={handleNextFromStep1}
@@ -439,6 +825,80 @@ export function BookingWizard() {
                     transition={{ duration: 0.25 }}
                     className="space-y-5"
                   >
+                    {/* Compact Selected Service Card */}
+                    <div className="flex items-center justify-between gap-3 rounded-2xl border border-[#5B14E6]/25 bg-[var(--bg-subtle)]/70 p-3.5">
+                      <div className="flex min-w-0 items-center gap-3">
+                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#5B14E6] text-white">
+                          <ServiceIcon name={selectedService.iconName} className="h-5 w-5" />
+                        </div>
+                        <div className="min-w-0">
+                          <p className="truncate text-xs font-bold text-[var(--text-primary)] sm:text-sm">
+                            {pick(selectedService.title)}
+                          </p>
+                          <p className="text-[11px] font-semibold text-[#5B14E6] dark:text-violet-300">
+                            {t.common.startingFrom} {selectedService.demoStartingPriceBdt}{" "}
+                            {SITE_CONFIG.isDemo ? t.common.demoLabel : ""}
+                          </p>
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => goToStep(1)}
+                        className="shrink-0 rounded-xl border border-[var(--border-color)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-semibold text-[#5B14E6] hover:bg-[var(--bg-subtle)] dark:text-violet-300"
+                      >
+                        {pick({ bn: "পরিবর্তন", en: "Change" })}
+                      </button>
+                    </div>
+
+                    {/* Area Quick-Select Chips */}
+                    <div ref={areaRef} className="scroll-mt-24">
+                      <label className="mb-2 block text-sm font-semibold text-[var(--text-primary)]">
+                        {pick({ bn: "এলাকা নির্বাচন করুন", en: "Select Area" })} *
+                      </label>
+                      <div className="no-scrollbar flex snap-x gap-2 overflow-x-auto pb-1">
+                        {SITE_CONFIG.contact.coverageAreas.map((area) => {
+                          const active = selectedArea === area.en;
+                          return (
+                            <button
+                              key={area.en}
+                              type="button"
+                              onClick={() => {
+                                setSelectedArea(area.en);
+                                clearFieldError("area");
+                              }}
+                              className={`min-h-[40px] shrink-0 snap-start rounded-full border px-3.5 py-2 text-xs font-semibold transition-colors ${
+                                active
+                                  ? "border-[#5B14E6] bg-[#5B14E6] text-white"
+                                  : "border-[var(--border-color)] bg-[var(--bg-page)] text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]"
+                              }`}
+                            >
+                              {pick(area)}
+                            </button>
+                          );
+                        })}
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setSelectedArea("other");
+                            clearFieldError("area");
+                          }}
+                          className={`min-h-[40px] shrink-0 snap-start rounded-full border px-3.5 py-2 text-xs font-semibold transition-colors ${
+                            selectedArea === "other"
+                              ? "border-[#5B14E6] bg-[#5B14E6] text-white"
+                              : "border-[var(--border-color)] bg-[var(--bg-page)] text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]"
+                          }`}
+                        >
+                          {pick({ bn: "অন্য এলাকা", en: "Other" })}
+                        </button>
+                      </div>
+                      {fieldErrors.area && (
+                        <p role="alert" className="mt-1.5 text-xs font-medium text-rose-600 dark:text-rose-400">
+                          {fieldErrors.area}
+                        </p>
+                      )}
+                    </div>
+
+                    {/* Address */}
                     <div>
                       <label
                         htmlFor="property-address"
@@ -446,35 +906,115 @@ export function BookingWizard() {
                       >
                         {t.booking.propertyAddressLabel} *
                       </label>
-                      <input
+                      <textarea
+                        ref={addressRef}
                         id="property-address"
-                        type="text"
+                        rows={2}
                         required
+                        autoComplete="street-address"
+                        enterKeyHint="next"
                         value={propertyAddress}
-                        onChange={(e) => setPropertyAddress(e.target.value)}
+                        onChange={(e) => {
+                          setPropertyAddress(e.target.value);
+                          clearFieldError("address");
+                        }}
+                        aria-invalid={Boolean(fieldErrors.address)}
+                        aria-describedby={fieldErrors.address ? "err-address" : undefined}
                         placeholder={t.booking.propertyAddressPlaceholder}
-                        className="w-full rounded-2xl border border-[var(--border-color)] bg-[var(--bg-page)] px-4 py-3 text-sm text-[var(--text-primary)]"
+                        className="min-h-[48px] w-full scroll-mt-24 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-page)] px-4 py-3 text-base text-[var(--text-primary)] focus:border-[#5B14E6] focus:ring-2 focus:ring-[#5B14E6]/25 focus:outline-none sm:text-sm"
                       />
+                      {fieldErrors.address && (
+                        <p
+                          id="err-address"
+                          role="alert"
+                          className="mt-1.5 text-xs font-medium text-rose-600 dark:text-rose-400"
+                        >
+                          {fieldErrors.address}
+                        </p>
+                      )}
                     </div>
 
-                    <div>
+                    {/* Structured Schedule: Date + Time Slot Chips */}
+                    <div className="space-y-3">
                       <label
-                        htmlFor="preferred-schedule"
-                        className="mb-1.5 block text-sm font-semibold text-[var(--text-primary)]"
+                        htmlFor="schedule-date"
+                        className="block text-sm font-semibold text-[var(--text-primary)]"
                       >
                         {t.booking.preferredScheduleLabel} *
                       </label>
-                      <input
-                        id="preferred-schedule"
-                        type="text"
-                        required
-                        value={preferredSchedule}
-                        onChange={(e) => setPreferredSchedule(e.target.value)}
-                        placeholder={t.booking.preferredSchedulePlaceholder}
-                        className="w-full rounded-2xl border border-[var(--border-color)] bg-[var(--bg-page)] px-4 py-3 text-sm text-[var(--text-primary)]"
-                      />
+
+                      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                        <div>
+                          <div className="relative">
+                            <Calendar
+                              className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]"
+                              aria-hidden="true"
+                            />
+                            <input
+                              ref={scheduleDateRef}
+                              id="schedule-date"
+                              type="date"
+                              min={todayIso}
+                              value={scheduleDate}
+                              onChange={(e) => {
+                                setScheduleDate(e.target.value);
+                                clearFieldError("scheduleDate");
+                              }}
+                              aria-invalid={Boolean(fieldErrors.scheduleDate)}
+                              aria-describedby={
+                                fieldErrors.scheduleDate ? "err-schedule-date" : undefined
+                              }
+                              className="min-h-[48px] w-full scroll-mt-24 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-page)] py-2.5 pr-4 pl-10 text-base text-[var(--text-primary)] focus:border-[#5B14E6] focus:ring-2 focus:ring-[#5B14E6]/25 focus:outline-none sm:text-sm"
+                            />
+                          </div>
+                          {fieldErrors.scheduleDate && (
+                            <p
+                              id="err-schedule-date"
+                              role="alert"
+                              className="mt-1.5 text-xs font-medium text-rose-600 dark:text-rose-400"
+                            >
+                              {fieldErrors.scheduleDate}
+                            </p>
+                          )}
+                        </div>
+                      </div>
+
+                      <div ref={scheduleSlotRef} className="scroll-mt-24">
+                        <div className="flex flex-wrap gap-2">
+                          {SCHEDULE_SLOTS.map((slot) => {
+                            const active = scheduleSlot === slot.id;
+                            return (
+                              <button
+                                key={slot.id}
+                                type="button"
+                                onClick={() => {
+                                  setScheduleSlot(slot.id);
+                                  clearFieldError("scheduleSlot");
+                                  if (slot.id === "asap") clearFieldError("scheduleDate");
+                                }}
+                                className={`min-h-[40px] rounded-xl border px-3.5 py-2 text-xs font-semibold transition-colors ${
+                                  active
+                                    ? "border-[#5B14E6] bg-[#5B14E6] text-white"
+                                    : "border-[var(--border-color)] bg-[var(--bg-page)] text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]"
+                                }`}
+                              >
+                                {pick(slot.label)}
+                              </button>
+                            );
+                          })}
+                        </div>
+                        {fieldErrors.scheduleSlot && (
+                          <p
+                            role="alert"
+                            className="mt-1.5 text-xs font-medium text-rose-600 dark:text-rose-400"
+                          >
+                            {fieldErrors.scheduleSlot}
+                          </p>
+                        )}
+                      </div>
                     </div>
 
+                    {/* Issue Description */}
                     <div>
                       <label
                         htmlFor="issue-description"
@@ -483,22 +1023,38 @@ export function BookingWizard() {
                         {t.booking.issueDescriptionLabel} *
                       </label>
                       <textarea
+                        ref={issueRef}
                         id="issue-description"
                         rows={4}
                         required
+                        enterKeyHint="done"
                         value={issueDescription}
-                        onChange={(e) => setIssueDescription(e.target.value)}
+                        onChange={(e) => {
+                          setIssueDescription(e.target.value);
+                          clearFieldError("issue");
+                        }}
+                        aria-invalid={Boolean(fieldErrors.issue)}
+                        aria-describedby={fieldErrors.issue ? "err-issue" : undefined}
                         placeholder={t.booking.issueDescriptionPlaceholder}
-                        className="w-full rounded-2xl border border-[var(--border-color)] bg-[var(--bg-page)] px-4 py-3 text-sm text-[var(--text-primary)]"
+                        className="min-h-[48px] w-full scroll-mt-24 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-page)] px-4 py-3 text-base text-[var(--text-primary)] focus:border-[#5B14E6] focus:ring-2 focus:ring-[#5B14E6]/25 focus:outline-none sm:text-sm"
                       />
+                      {fieldErrors.issue && (
+                        <p
+                          id="err-issue"
+                          role="alert"
+                          className="mt-1.5 text-xs font-medium text-rose-600 dark:text-rose-400"
+                        >
+                          {fieldErrors.issue}
+                        </p>
+                      )}
                     </div>
 
                     <TurnstileWidget onToken={setTurnstileToken} />
 
-                    <div className="flex items-center justify-between pt-2">
+                    <div className="hidden items-center justify-between pt-2 md:flex">
                       <button
                         type="button"
-                        onClick={() => setStep(1)}
+                        onClick={() => goToStep(1)}
                         className="rabbit-btn-outline text-sm"
                       >
                         <ArrowLeft className="rabbit-btn-icon h-4 w-4" aria-hidden="true" />
@@ -518,12 +1074,14 @@ export function BookingWizard() {
 
                 {step === 3 && (
                   <motion.form
+                    id="booking-form"
                     key="step-3"
                     initial={{ opacity: 0, x: 16 }}
                     animate={{ opacity: 1, x: 0 }}
                     exit={{ opacity: 0, x: -16 }}
                     transition={{ duration: 0.25 }}
                     onSubmit={handleSubmit}
+                    noValidate
                     className="space-y-5"
                   >
                     {/* Honeypot field — hidden from real users */}
@@ -548,15 +1106,31 @@ export function BookingWizard() {
                           {t.booking.customerNameLabel} *
                         </label>
                         <input
+                          ref={nameRef}
                           id="customer-name"
                           type="text"
                           required
                           autoComplete="name"
+                          enterKeyHint="next"
                           value={customerName}
-                          onChange={(e) => setCustomerName(e.target.value)}
+                          onChange={(e) => {
+                            setCustomerName(e.target.value);
+                            clearFieldError("name");
+                          }}
+                          aria-invalid={Boolean(fieldErrors.name)}
+                          aria-describedby={fieldErrors.name ? "err-name" : undefined}
                           placeholder={t.booking.customerNamePlaceholder}
-                          className="w-full rounded-2xl border border-[var(--border-color)] bg-[var(--bg-page)] px-4 py-3 text-sm text-[var(--text-primary)]"
+                          className="min-h-[48px] w-full scroll-mt-24 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-page)] px-4 py-3 text-base text-[var(--text-primary)] focus:border-[#5B14E6] focus:ring-2 focus:ring-[#5B14E6]/25 focus:outline-none sm:text-sm"
                         />
+                        {fieldErrors.name && (
+                          <p
+                            id="err-name"
+                            role="alert"
+                            className="mt-1.5 text-xs font-medium text-rose-600 dark:text-rose-400"
+                          >
+                            {fieldErrors.name}
+                          </p>
+                        )}
                       </div>
 
                       <div>
@@ -567,15 +1141,32 @@ export function BookingWizard() {
                           {t.booking.phoneLabel} *
                         </label>
                         <input
+                          ref={phoneRef}
                           id="customer-phone"
                           type="tel"
+                          inputMode="tel"
                           required
                           autoComplete="tel"
+                          enterKeyHint="next"
                           value={phone}
-                          onChange={(e) => setPhone(e.target.value)}
+                          onChange={(e) => {
+                            setPhone(e.target.value);
+                            clearFieldError("phone");
+                          }}
+                          aria-invalid={Boolean(fieldErrors.phone)}
+                          aria-describedby={fieldErrors.phone ? "err-phone" : undefined}
                           placeholder={t.booking.phonePlaceholder}
-                          className="w-full rounded-2xl border border-[var(--border-color)] bg-[var(--bg-page)] px-4 py-3 text-sm text-[var(--text-primary)]"
+                          className="min-h-[48px] w-full scroll-mt-24 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-page)] px-4 py-3 text-base text-[var(--text-primary)] focus:border-[#5B14E6] focus:ring-2 focus:ring-[#5B14E6]/25 focus:outline-none sm:text-sm"
                         />
+                        {fieldErrors.phone && (
+                          <p
+                            id="err-phone"
+                            role="alert"
+                            className="mt-1.5 text-xs font-medium text-rose-600 dark:text-rose-400"
+                          >
+                            {fieldErrors.phone}
+                          </p>
+                        )}
                       </div>
                     </div>
 
@@ -590,22 +1181,39 @@ export function BookingWizard() {
                         </span>
                       </label>
                       <input
+                        ref={emailRef}
                         id="customer-email"
                         type="email"
+                        inputMode="email"
                         autoComplete="email"
+                        enterKeyHint="done"
                         value={email}
-                        onChange={(e) => setEmail(e.target.value)}
+                        onChange={(e) => {
+                          setEmail(e.target.value);
+                          clearFieldError("email");
+                        }}
+                        aria-invalid={Boolean(fieldErrors.email)}
+                        aria-describedby={fieldErrors.email ? "err-email" : undefined}
                         placeholder={t.booking.emailPlaceholder}
-                        className="w-full rounded-2xl border border-[var(--border-color)] bg-[var(--bg-page)] px-4 py-3 text-sm text-[var(--text-primary)]"
+                        className="min-h-[48px] w-full scroll-mt-24 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-page)] px-4 py-3 text-base text-[var(--text-primary)] focus:border-[#5B14E6] focus:ring-2 focus:ring-[#5B14E6]/25 focus:outline-none sm:text-sm"
                       />
+                      {fieldErrors.email && (
+                        <p
+                          id="err-email"
+                          role="alert"
+                          className="mt-1.5 text-xs font-medium text-rose-600 dark:text-rose-400"
+                        >
+                          {fieldErrors.email}
+                        </p>
+                      )}
                     </div>
 
                     <TurnstileWidget onToken={setTurnstileToken} />
 
-                    <div className="flex items-center justify-between pt-2">
+                    <div className="hidden items-center justify-between pt-2 md:flex">
                       <button
                         type="button"
-                        onClick={() => setStep(2)}
+                        onClick={() => goToStep(2)}
                         className="rabbit-btn-outline text-sm"
                       >
                         <ArrowLeft className="rabbit-btn-icon h-4 w-4" aria-hidden="true" />
@@ -617,7 +1225,11 @@ export function BookingWizard() {
                         className="rabbit-btn text-sm disabled:opacity-60"
                       >
                         <span>{submitting ? t.common.submitting : t.common.submitBooking}</span>
-                        <Send className="rabbit-btn-icon h-4 w-4" aria-hidden="true" />
+                        {submitting ? (
+                          <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                        ) : (
+                          <Send className="rabbit-btn-icon h-4 w-4" aria-hidden="true" />
+                        )}
                       </button>
                     </div>
                   </motion.form>
@@ -628,45 +1240,90 @@ export function BookingWizard() {
         </div>
 
         {/* Sticky Live Summary + Direct Contact Sidebar */}
-        <aside className="space-y-5 lg:col-span-4">
+        <aside className="space-y-4 lg:col-span-4 lg:space-y-5">
           {!createdBooking && (
-            <div className="rounded-3xl border border-[#5B14E6]/25 bg-[var(--bg-subtle)] p-5 shadow-xs">
-              <p className="text-[11px] font-bold tracking-wider text-[#5B14E6] uppercase dark:text-violet-300">
-                {t.booking.reviewTitle}
-              </p>
-              <div className="mt-3 flex items-center gap-3">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#5B14E6] text-white">
-                  <ServiceIcon name={selectedService.iconName} className="h-5 w-5" />
+            <div
+              className={`rounded-3xl border border-[#5B14E6]/25 bg-[var(--bg-subtle)] p-4 shadow-xs sm:p-5 ${
+                step === 1 ? "hidden md:block" : ""
+              }`}
+            >
+              <button
+                type="button"
+                onClick={() => setSummaryOpen((prev) => !prev)}
+                className="flex w-full items-center justify-between md:pointer-events-none"
+                aria-expanded={summaryOpen}
+              >
+                <span className="text-[11px] font-bold tracking-wider text-[#5B14E6] uppercase dark:text-violet-300">
+                  {pick({ bn: "আপনার বুকিং সারাংশ", en: "Booking Summary" })}
+                </span>
+                <ChevronDown
+                  className={`h-4 w-4 text-[#5B14E6] transition-transform md:hidden dark:text-violet-300 ${
+                    summaryOpen ? "rotate-180" : ""
+                  }`}
+                  aria-hidden="true"
+                />
+              </button>
+
+              <div className={`${summaryOpen ? "mt-3 block" : "hidden"} md:mt-3 md:block`}>
+                <div className="flex items-center gap-3">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#5B14E6] text-white">
+                    <ServiceIcon name={selectedService.iconName} className="h-5 w-5" />
+                  </div>
+                  <div>
+                    <p className="text-sm font-bold text-[var(--text-primary)]">
+                      {pick(selectedService.title)}
+                    </p>
+                    <p className="text-xs text-[var(--text-muted)]">
+                      {t.propertyTypes[propertyType]}
+                    </p>
+                  </div>
                 </div>
-                <div>
-                  <p className="text-sm font-bold text-[var(--text-primary)]">
-                    {pick(selectedService.title)}
-                  </p>
-                  <p className="text-xs text-[var(--text-muted)]">
-                    {t.propertyTypes[propertyType]}
-                  </p>
-                </div>
+                {(composedAddress || composedSchedule) && (
+                  <div className="mt-4 space-y-1.5 border-t border-[var(--border-color)] pt-3 text-xs text-[var(--text-muted)]">
+                    {composedAddress && (
+                      <p>
+                        <strong className="text-[var(--text-primary)]">
+                          {pick({ bn: "ঠিকানা:", en: "Address:" })}
+                        </strong>{" "}
+                        {composedAddress}
+                      </p>
+                    )}
+                    {composedSchedule && (
+                      <p>
+                        <strong className="text-[var(--text-primary)]">
+                          {pick({ bn: "সময়:", en: "Schedule:" })}
+                        </strong>{" "}
+                        {composedSchedule}
+                      </p>
+                    )}
+                  </div>
+                )}
               </div>
-              {(propertyAddress || preferredSchedule) && (
-                <div className="mt-4 space-y-1.5 border-t border-[var(--border-color)] pt-3 text-xs text-[var(--text-muted)]">
-                  {propertyAddress && (
-                    <p>
-                      <strong className="text-[var(--text-primary)]">Address:</strong>{" "}
-                      {propertyAddress}
-                    </p>
-                  )}
-                  {preferredSchedule && (
-                    <p>
-                      <strong className="text-[var(--text-primary)]">Schedule:</strong>{" "}
-                      {preferredSchedule}
-                    </p>
-                  )}
-                </div>
-              )}
             </div>
           )}
 
-          <div className="rounded-3xl border border-[var(--border-color)] bg-[var(--bg-surface)] p-6">
+          {/* Mobile compact direct contact row */}
+          <div className="flex items-center gap-2.5 md:hidden">
+            <a
+              href={SITE_CONFIG.contact.phoneHref}
+              className="rabbit-btn-outline min-h-[44px] flex-1 !rounded-xl !px-3 !py-2 text-xs"
+            >
+              <Phone className="h-4 w-4 text-[#5B14E6]" aria-hidden="true" />
+              <span>{pick({ bn: "কল করুন", en: "Call" })}</span>
+            </a>
+            <a
+              href={SITE_CONFIG.contact.whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rabbit-btn-outline min-h-[44px] flex-1 !rounded-xl !px-3 !py-2 text-xs"
+            >
+              <MessageCircle className="h-4 w-4 text-emerald-600" aria-hidden="true" />
+              <span>WhatsApp</span>
+            </a>
+          </div>
+
+          {/* Desktop full direct contact card */}
+          <div className="hidden rounded-3xl border border-[var(--border-color)] bg-[var(--bg-surface)] p-6 md:block">
             <h2 className="font-display text-lg font-bold text-[var(--text-primary)]">
               {t.booking.directContactTitle}
             </h2>
@@ -713,19 +1370,75 @@ export function BookingWizard() {
             </ul>
           </div>
 
-          <div className="rounded-3xl bg-[#0E1428] p-6 text-white">
+          <div className="rounded-3xl bg-[#0E1428] p-4 text-white sm:p-6">
             <div className="flex items-center gap-2 text-violet-300">
-              <ShieldCheck className="h-5 w-5" aria-hidden="true" />
-              <h3 className="font-display text-base font-bold">
+              <ShieldCheck className="h-5 w-5 shrink-0" aria-hidden="true" />
+              <h3 className="font-display text-sm font-bold sm:text-base">
                 {pick(SITE_CONFIG.guarantee.title)}
               </h3>
             </div>
-            <p className="mt-2 text-xs leading-relaxed text-slate-300">
+            <p className="mt-1.5 text-xs leading-relaxed text-slate-300 sm:mt-2">
               {pick(SITE_CONFIG.guarantee.summary)}
             </p>
           </div>
         </aside>
       </div>
+
+      {/* Mobile-only Sticky Wizard Action Bar */}
+      {!createdBooking && (
+        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[var(--border-color)] bg-[var(--bg-surface)]/95 px-4 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] backdrop-blur-md md:hidden">
+          <div className="mx-auto flex max-w-lg items-center gap-2.5">
+            {step > 1 && (
+              <button
+                type="button"
+                onClick={() => goToStep((step - 1) as 1 | 2)}
+                className="rabbit-btn-outline min-h-[48px] flex-1 whitespace-nowrap !rounded-xl !px-3 !py-2.5 text-sm"
+              >
+                <ArrowLeft className="rabbit-btn-icon h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>{t.common.back}</span>
+              </button>
+            )}
+
+            {step === 1 && (
+              <button
+                type="button"
+                onClick={handleNextFromStep1}
+                className="rabbit-btn min-h-[48px] w-full whitespace-nowrap !rounded-xl !px-4 !py-2.5 text-sm"
+              >
+                <span>{t.common.nextStep}</span>
+                <ArrowRight className="rabbit-btn-icon h-4 w-4 shrink-0" aria-hidden="true" />
+              </button>
+            )}
+
+            {step === 2 && (
+              <button
+                type="button"
+                onClick={handleNextFromStep2}
+                className="rabbit-btn min-h-[48px] flex-[1.5] whitespace-nowrap !rounded-xl !px-4 !py-2.5 text-sm"
+              >
+                <span>{t.common.nextStep}</span>
+                <ArrowRight className="rabbit-btn-icon h-4 w-4 shrink-0" aria-hidden="true" />
+              </button>
+            )}
+
+            {step === 3 && (
+              <button
+                type="submit"
+                form="booking-form"
+                disabled={submitting}
+                className="rabbit-btn min-h-[48px] flex-[1.6] whitespace-nowrap !rounded-xl !px-4 !py-2.5 text-sm disabled:opacity-60"
+              >
+                <span>{submitting ? t.common.submitting : t.common.submitBooking}</span>
+                {submitting ? (
+                  <Loader2 className="h-4 w-4 shrink-0 animate-spin" aria-hidden="true" />
+                ) : (
+                  <Send className="rabbit-btn-icon h-4 w-4 shrink-0" aria-hidden="true" />
+                )}
+              </button>
+            )}
+          </div>
+        </div>
+      )}
     </div>
   );
 }

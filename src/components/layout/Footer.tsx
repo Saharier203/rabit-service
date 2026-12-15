@@ -13,9 +13,14 @@ export function Footer() {
   const pathname = usePathname();
   const { t, pick } = useI18n();
   const featuredServices = SERVICES.slice(0, 2);
-  const [showMobileBar, setShowMobileBar] = useState(pathname !== "/");
+  const hideMobileStickyBar = pathname === "/booking" || pathname === "/track-booking";
+  const [showMobileBar, setShowMobileBar] = useState(pathname !== "/" && !hideMobileStickyBar);
 
   useEffect(() => {
+    if (hideMobileStickyBar) {
+      setShowMobileBar(false);
+      return;
+    }
     if (pathname !== "/") {
       setShowMobileBar(true);
       return;
@@ -40,7 +45,7 @@ export function Footer() {
     );
     io.observe(hero);
     return () => io.disconnect();
-  }, [pathname]);
+  }, [pathname, hideMobileStickyBar]);
 
   return (
     <>
@@ -166,6 +171,16 @@ export function Footer() {
                     {t.nav.about}
                   </Link>
                 </li>
+                <li>
+                  <Link href="/technician/apply" className="transition-colors hover:text-violet-300">
+                    {pick({ bn: "Become a Technician", en: "Become a Technician" })}
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/technician" className="transition-colors hover:text-violet-300">
+                    {pick({ bn: "টেকনিশিয়ান পোর্টাল", en: "Technician Portal" })}
+                  </Link>
+                </li>
               </ul>
             </div>
 
@@ -231,37 +246,33 @@ export function Footer() {
         </a>
       </div>
 
-      {/* Mobile Sticky Bottom 3-Button Bar: Call | WhatsApp | Book */}
-      <div
-        className={`fixed right-0 bottom-0 left-0 z-40 border-t border-[var(--border-color)] bg-[var(--bg-surface)]/95 px-3 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] backdrop-blur-md transition-all duration-300 ease-out motion-reduce:transition-none md:hidden ${
-          showMobileBar
-            ? "translate-y-0 opacity-100"
-            : "pointer-events-none translate-y-full opacity-0"
-        }`}
-      >
-        <div className="mx-auto flex max-w-md items-center gap-2">
-          <a
-            href={SITE_CONFIG.contact.phoneHref}
-            className="rabbit-btn-outline min-h-[48px] flex-1 !rounded-xl !px-2.5 !py-2.5 text-sm"
-          >
-            <Phone className="rabbit-btn-icon h-4 w-4 shrink-0 text-[#5B14E6] dark:text-violet-400" aria-hidden="true" />
-            <span>{t.common.callNow}</span>
-          </a>
-          <a
-            href={SITE_CONFIG.contact.whatsappHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="rabbit-btn-outline min-h-[48px] flex-1 !rounded-xl !px-2.5 !py-2.5 text-sm"
-          >
-            <MessageCircle className="rabbit-btn-icon h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />
-            <span>WhatsApp</span>
-          </a>
-          <Link href="/booking" className="rabbit-btn min-h-[48px] flex-[1.4] !rounded-xl !px-3 !py-2.5 text-sm">
-            <CalendarCheck className="rabbit-btn-icon h-4 w-4 shrink-0" aria-hidden="true" />
-            <span>{t.nav.bookNow}</span>
-          </Link>
+      {/* Mobile Sticky Bottom 2-Button Bar: Call | Book (hidden on /booking & /track-booking) */}
+      {!hideMobileStickyBar && (
+        <div
+          className={`fixed right-0 bottom-0 left-0 z-40 border-t border-[var(--border-color)] bg-[var(--bg-surface)]/95 px-3 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] backdrop-blur-md transition-all duration-300 ease-out motion-reduce:transition-none md:hidden ${
+            showMobileBar
+              ? "translate-y-0 opacity-100"
+              : "pointer-events-none translate-y-full opacity-0"
+          }`}
+        >
+          <div className="mx-auto flex max-w-md items-center gap-2.5">
+            <a
+              href={SITE_CONFIG.contact.phoneHref}
+              className="rabbit-btn-outline min-h-[48px] flex-1 whitespace-nowrap !rounded-xl !px-3 !py-2.5 text-sm"
+            >
+              <Phone className="rabbit-btn-icon h-4 w-4 shrink-0 text-[#5B14E6] dark:text-violet-400" aria-hidden="true" />
+              <span>{pick({ bn: "কল করুন", en: "Call Now" })}</span>
+            </a>
+            <Link
+              href="/booking"
+              className="rabbit-btn min-h-[48px] flex-[1.2] whitespace-nowrap !rounded-xl !px-3 !py-2.5 text-sm"
+            >
+              <CalendarCheck className="rabbit-btn-icon h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>{t.nav.bookNow}</span>
+            </Link>
+          </div>
         </div>
-      </div>
+      )}
     </>
   );
 }

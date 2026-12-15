@@ -87,7 +87,7 @@ export function ServiceDetailClient({ service }: { service: ServiceItem }) {
                   key={pt}
                   className="rounded-full border border-[var(--border-color)] bg-[var(--bg-surface)] px-3 py-1 text-xs font-medium text-[var(--text-muted)]"
                 >
-                  {pt}
+                  {t.propertyTypes[pt]}
                 </span>
               ))}
             </div>
@@ -122,8 +122,8 @@ export function ServiceDetailClient({ service }: { service: ServiceItem }) {
             </div>
           </div>
 
-          <div className="flex h-24 w-24 shrink-0 items-center justify-center rounded-3xl bg-[#5B14E6] text-white shadow-lg">
-            <ServiceIcon name={service.iconName} className="h-12 w-12" />
+          <div className="order-first flex h-20 w-20 shrink-0 items-center justify-center rounded-3xl bg-[#5B14E6] text-white shadow-lg sm:h-24 sm:w-24 lg:order-last">
+            <ServiceIcon name={service.iconName} className="h-10 w-10 sm:h-12 sm:w-12" />
           </div>
         </div>
       </section>
@@ -148,6 +148,38 @@ export function ServiceDetailClient({ service }: { service: ServiceItem }) {
         </div>
 
         <aside className="space-y-4 lg:col-span-5">
+          <div className="rounded-2xl border border-[var(--border-color)] bg-[var(--bg-surface)] p-6">
+            <h3 className="font-display text-base font-bold text-[var(--text-primary)]">
+              {pick({
+                bn: "সেবার পরিধি ও মূল্য নির্ধারণ",
+                en: "Service Scope & Pricing Policy",
+              })}
+            </h3>
+            <ul className="mt-3 space-y-2 text-xs leading-relaxed text-[var(--text-muted)]">
+              <li>
+                •{" "}
+                {pick({
+                  bn: "ভিজিট ও সমস্যার ধরন যাচাই করে কাজ শুরুর আগে স্পষ্ট খরচ জানানো হয়।",
+                  en: "Clear cost estimate is shared after initial inspection before work begins.",
+                })}
+              </li>
+              <li>
+                •{" "}
+                {pick({
+                  bn: "অতিরিক্ত পার্টস বা মালামাল প্রয়োজন হলে গ্রাহকের অনুমোদন নিয়ে ব্যবহার করা হয়।",
+                  en: "Replacement parts or materials are only used with customer approval.",
+                })}
+              </li>
+              <li>
+                •{" "}
+                {pick({
+                  bn: "আবাসিক, কমার্শিয়াল ও প্রজেক্টের পরিধি অনুযায়ী সময় ও মূল্য সমন্বয় হতে পারে।",
+                  en: "Duration and pricing adjust according to residential, commercial, or project scale.",
+                })}
+              </li>
+            </ul>
+          </div>
+
           <div className="rounded-2xl bg-[#0E1428] p-6 text-white">
             <div className="flex items-center gap-2.5 text-violet-300">
               <ShieldCheck className="h-5 w-5" aria-hidden="true" />
