@@ -24,6 +24,9 @@ export function RabbitServiceHeroGraphic({
           animation: rabbitTruckDrive 4s ease-in-out infinite;
           transform-box: fill-box;
         }
+        @media (prefers-reduced-motion: reduce) {
+          .rabbit-truck-animate { animation: none; }
+        }
       `}</style>
 
       <svg
@@ -40,7 +43,7 @@ export function RabbitServiceHeroGraphic({
           y1="238"
           x2="386"
           y2="238"
-          stroke="#C2C7C9"
+          stroke="#C4B5FD"
           strokeWidth="6.5"
           strokeLinecap="round"
         />
@@ -51,15 +54,15 @@ export function RabbitServiceHeroGraphic({
           <path
             d="M119 102 L198 37 L277 102 V226 H119 V102 Z"
             fill="#FFFFFF"
-            stroke="#164A58"
+            stroke="var(--bg-dark)"
             strokeWidth="6"
             strokeLinejoin="round"
           />
 
-          {/* Roof (Vibrant Orange with rounded caps) */}
+          {/* Roof (badge violet with rounded caps) */}
           <path
             d="M103 111 L198 32 L293 111"
-            stroke="#F4511E"
+            stroke="var(--accent-badge)"
             strokeWidth="12"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -67,16 +70,16 @@ export function RabbitServiceHeroGraphic({
 
           {/* Window (Light icy-blue background + dark teal crossbars) */}
           <g id="window">
-            <rect x="145" y="124" width="42" height="42" rx="4" fill="#DCECF2" />
-            <line x1="166" y1="124" x2="166" y2="166" stroke="#164A58" strokeWidth="3.2" />
-            <line x1="145" y1="145" x2="187" y2="145" stroke="#164A58" strokeWidth="3.2" />
+            <rect x="145" y="124" width="42" height="42" rx="4" fill="var(--bg-tint)" />
+            <line x1="166" y1="124" x2="166" y2="166" stroke="var(--bg-dark)" strokeWidth="3.2" />
+            <line x1="145" y1="145" x2="187" y2="145" stroke="var(--bg-dark)" strokeWidth="3.2" />
           </g>
 
           {/* Door (Dark Teal with rounded top corners & white doorknob) */}
           <g id="door">
             <path
               d="M212 153 C212 149.134 215.134 146 219 146 H245 C248.866 146 252 149.134 252 153 V226 H212 V153 Z"
-              fill="#164A58"
+              fill="var(--bg-dark)"
             />
             <circle cx="239" cy="189" r="3.2" fill="#FFFFFF" />
           </g>
@@ -85,12 +88,12 @@ export function RabbitServiceHeroGraphic({
         {/* ==================== CLOCK & LABEL ==================== */}
         <g id="clock-badge">
           {/* Clock Outer Circle */}
-          <circle cx="336" cy="88" r="34" fill="#FFFFFF" stroke="#164A58" strokeWidth="7.5" />
+          <circle cx="336" cy="88" r="34" fill="#FFFFFF" stroke="var(--bg-dark)" strokeWidth="7.5" />
 
           {/* Clock Hands (Orange) */}
           <path
             d="M336 67 V88 L351 98"
-            stroke="#F4511E"
+            stroke="var(--accent-cta)"
             strokeWidth="5.5"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -101,7 +104,7 @@ export function RabbitServiceHeroGraphic({
             x="336"
             y="148"
             textAnchor="middle"
-            fill="#164A58"
+            fill="var(--bg-dark)"
             fontSize="18.5"
             fontWeight="700"
             fontFamily="'Hind Siliguri', 'Noto Sans Bengali', sans-serif"
@@ -113,15 +116,15 @@ export function RabbitServiceHeroGraphic({
         {/* ==================== MOVING TRUCK ==================== */}
         <g id="rabbit-truck" className="rabbit-truck-animate">
           {/* Cabin Outer Frame (Dark Teal) */}
-          <path d="M107 154 H136 C149 154 158 164 163 189 H107 V154 Z" fill="#164A58" />
+          <path d="M107 154 H136 C149 154 158 164 163 189 H107 V154 Z" fill="var(--bg-dark)" />
 
           {/* Cabin Window (Light Blue) */}
-          <path d="M113 160 H134 C143 160 150 167 154 184 H113 V160 Z" fill="#DCECF2" />
+          <path d="M113 160 H134 C143 160 150 167 154 184 H113 V160 Z" fill="var(--bg-tint)" />
 
           {/* Truck Orange Body (Rounded top-left & slanted front hood) */}
           <path
             d="M28 205 C28 194 36 188 47 188 H164 C176 188 184 195 184 206 V232 C184 235 182 237 179 237 H33 C30 237 28 235 28 232 V205 Z"
-            fill="#F4511E"
+            fill="var(--accent-cta)"
           />
 
           {/* Brand Text inside Truck */}
@@ -139,13 +142,13 @@ export function RabbitServiceHeroGraphic({
 
           {/* Rear Wheel */}
           <g id="wheel-rear">
-            <circle cx="60" cy="236" r="17" fill="#18191B" />
+            <circle cx="60" cy="236" r="17" fill="var(--text-main)" />
             <circle cx="60" cy="236" r="6" fill="#FFFFFF" />
           </g>
 
           {/* Front Wheel */}
           <g id="wheel-front">
-            <circle cx="158" cy="236" r="17" fill="#18191B" />
+            <circle cx="158" cy="236" r="17" fill="var(--text-main)" />
             <circle cx="158" cy="236" r="6" fill="#FFFFFF" />
           </g>
         </g>

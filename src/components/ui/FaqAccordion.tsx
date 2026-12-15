@@ -35,18 +35,25 @@ export function FaqAccordion({ items }: { items: FaqItem[] }) {
                 <ChevronDown
                   aria-hidden="true"
                   className={`h-6 w-6 shrink-0 transition-transform duration-300 ${
-                    isOpen ? "rotate-180 text-orange-500" : "text-zinc-900 dark:text-zinc-50"
+                    isOpen ? "rotate-180 text-[var(--accent-badge)]" : "text-zinc-900 dark:text-zinc-50"
                   }`}
                 />
               </button>
             </h3>
-            {isOpen && (
-              <div id={`faq-a-${idx}`} role="region" aria-labelledby={`faq-q-${idx}`}>
+            <div
+              id={`faq-a-${idx}`}
+              role="region"
+              aria-labelledby={`faq-q-${idx}`}
+              className={`grid transition-[grid-template-rows] duration-300 ease-out ${
+                isOpen ? "[grid-template-rows:1fr]" : "[grid-template-rows:0fr]"
+              }`}
+            >
+              <div className="overflow-hidden">
                 <p className="pr-10 pb-[38px] text-[17px] leading-[28px] text-gray-600 dark:text-zinc-400">
                   {pick(item.a)}
                 </p>
               </div>
-            )}
+            </div>
           </div>
         );
       })}

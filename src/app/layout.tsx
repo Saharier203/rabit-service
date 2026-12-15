@@ -1,8 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { Baloo_Da_2, Bricolage_Grotesque, Hind_Siliguri, Poppins } from "next/font/google";
+import { Baloo_Da_2, Bricolage_Grotesque, Hind_Siliguri, Plus_Jakarta_Sans, Poppins } from "next/font/google";
 import { I18nProvider } from "@/lib/i18n/context";
 import { ThemeProvider } from "@/lib/theme/context";
 import "./globals.css";
+
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-jakarta",
+  display: "swap",
+});
 
 const hindSiliguri = Hind_Siliguri({
   subsets: ["bengali", "latin"],
@@ -64,9 +71,9 @@ export default function RootLayout({
     <html
       lang="bn"
       suppressHydrationWarning
-      className={`${hindSiliguri.variable} ${poppins.variable} ${bricolage.variable} ${balooDa2.variable}`}
+      className={`${jakarta.variable} ${hindSiliguri.variable} ${poppins.variable} ${bricolage.variable} ${balooDa2.variable}`}
     >
-      <body className="min-h-screen antialiased selection:bg-[#FF5A1F] selection:text-white">
+      <body className="min-h-screen antialiased">
         <ThemeProvider>
           <I18nProvider>{children}</I18nProvider>
         </ThemeProvider>

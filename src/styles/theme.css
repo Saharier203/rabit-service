@@ -1,0 +1,102 @@
+/**
+ * Central color system — re-theme the whole site from this one file.
+ *
+ * Brand palette (source of truth):
+ *   --bg-hero        #5B34E5  hero / primary violet
+ *   --bg-dark        #24145E  dark sections, footer, CTA banner
+ *   --bg-light       #FFFFFF
+ *   --bg-tint        #F4F3FF  light violet section tint
+ *   --accent-cta     #10B981  primary CTA (emerald)
+ *   --accent-cta-hover #059669
+ *   --accent-badge   #8B5CF6  badges / highlights (violet)
+ *   --text-main      #18191F
+ *   --text-muted     #64687A
+ *   --border-light   #E5E7EB
+ */
+:root {
+  --bg-hero: #5b34e5;
+  --bg-dark: #24145e;
+  --bg-light: #ffffff;
+  --bg-tint: #f4f3ff;
+  --accent-cta: #10b981;
+  --accent-cta-hover: #059669;
+  --accent-badge: #8b5cf6;
+  --text-main: #18191f;
+  --text-muted: #64687a;
+  --border-light: #e5e7eb;
+
+  /* Legacy variable aliases (used across existing pages/components) */
+  --bg-page: var(--bg-light);
+  --bg-surface: var(--bg-light);
+  --bg-subtle: var(--bg-tint);
+  --bg-warm: var(--bg-tint);
+  --bg-navy: var(--bg-dark);
+  --text-primary: var(--text-main);
+  --border-color: var(--border-light);
+  --brand-primary: var(--accent-cta);
+  --brand-primary-hover: var(--accent-cta-hover);
+}
+
+.dark {
+  --bg-page: #14101f;
+  --bg-surface: #1c162e;
+  --bg-subtle: #241a3f;
+  --bg-warm: #1c162e;
+  --text-primary: #f5f3ff;
+  --text-muted: #a5a3b8;
+  --border-color: #322a4d;
+}
+
+/**
+ * Tailwind v4 theme tokens.
+ * `inline` utilities (bg-hero, text-cta, bg-tint, border-line, …) resolve
+ * through the CSS variables above, so editing :root re-themes instantly.
+ */
+@theme inline {
+  --color-hero: var(--bg-hero);
+  --color-darkbg: var(--bg-dark);
+  --color-tint: var(--bg-tint);
+  --color-cta: var(--accent-cta);
+  --color-cta-hover: var(--accent-cta-hover);
+  --color-badge: var(--accent-badge);
+  --color-ink: var(--text-main);
+  --color-muted: var(--text-muted);
+  --color-line: var(--border-light);
+  --color-page: var(--bg-page);
+  --color-surface: var(--bg-surface);
+}
+
+/**
+ * Legacy palette remap: existing pages/components use orange-* as the brand
+ * accent and cyan-900/sky-* as the dark surface. Remapping those Tailwind
+ * palette tokens here re-themes every page to the new combination without
+ * touching each file. Orange → CTA emerald (orange-50/100 → violet tint),
+ * cyan-900 → --bg-dark violet, sky-100/200 → soft lavender text/borders.
+ */
+@theme {
+  --color-orange-50: #f4f3ff;
+  --color-orange-100: #ede9fe;
+  --color-orange-200: #ddd6fe;
+  --color-orange-300: #c4b5fd;
+  --color-orange-400: #34d399;
+  --color-orange-500: #10b981;
+  --color-orange-600: #059669;
+  --color-orange-700: #047857;
+  --color-orange-800: #065f46;
+  --color-orange-900: #064e3b;
+  --color-orange-950: #022c22;
+
+  --color-cyan-100: #ede9fe;
+  --color-cyan-200: #ddd6fe;
+  --color-cyan-300: #c4b5fd;
+  --color-cyan-800: #2f1b78;
+  --color-cyan-900: #24145e;
+  --color-cyan-950: #1a0e45;
+
+  --color-sky-100: #ede9fe;
+  --color-sky-200: #ddd6fe;
+  --color-sky-300: #c4b5fd;
+  --color-sky-400: #a78bfa;
+
+  --color-red-100: #ede9fe;
+}
