@@ -3,16 +3,16 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --bg-page: #fdfaf6;
+  --bg-page: #ffffff;
   --bg-surface: #ffffff;
-  --bg-subtle: #f4effe;
-  --bg-warm: #faf3e8;
-  --bg-navy: #0e1428;
-  --text-primary: #14182b;
-  --text-muted: #52596e;
-  --border-color: #e4dff0;
-  --brand-primary: #5b14e6;
-  --brand-primary-hover: #490ec2;
+  --bg-subtle: #fff4ec;
+  --bg-warm: #fff4ec;
+  --bg-navy: #0f4c5c;
+  --text-primary: #15181e;
+  --text-muted: #5a6470;
+  --border-color: #ece6e0;
+  --brand-primary: #ff5a1f;
+  --brand-primary-hover: #e2470f;
 }
 
 .dark {
@@ -24,8 +24,8 @@
   --text-primary: #f5f5f7;
   --text-muted: #a1a1aa;
   --border-color: #27272d;
-  --brand-primary: #7c3aed;
-  --brand-primary-hover: #6d28d9;
+  --brand-primary: #ff5a1f;
+  --brand-primary-hover: #e2470f;
 }
 
 html {
@@ -70,7 +70,12 @@ body {
 }
 
 .font-display {
-  font-family: var(--font-bricolage), var(--font-hind-siliguri), var(--font-poppins), system-ui, sans-serif;
+  font-family: var(--font-baloo-da), var(--font-hind-siliguri), var(--font-poppins), system-ui, sans-serif;
+}
+
+/* Brand logo asset is purple-on-white; hue-rotate to homepage orange-500 */
+.logo-brand-o {
+  filter: hue-rotate(125deg) saturate(1.2) brightness(1.06);
 }
 
 .no-scrollbar::-webkit-scrollbar {
@@ -86,7 +91,7 @@ body {
   outline-offset: 2px;
 }
 
-/* Signature 3D Glossy Brand Button (Reference Image 1 aesthetic in Rabbit Purple) */
+/* Brand button — reference orange (#FF5A1F) */
 .rabbit-btn {
   position: relative;
   display: inline-flex;
@@ -97,13 +102,13 @@ body {
   padding: 0.72rem 1.45rem;
   font-weight: 600;
   color: #ffffff;
-  background: linear-gradient(180deg, #7c3aed 0%, #5b14e6 58%, #470ec0 100%);
+  background: linear-gradient(180deg, #ff7a45 0%, #ff5a1f 58%, #e2470f 100%);
   border: 1px solid rgba(255, 255, 255, 0.24);
   box-shadow:
-    0 0 0 4px rgba(91, 20, 230, 0.14),
-    0 10px 26px -6px rgba(91, 20, 230, 0.52),
+    0 0 0 4px rgba(255, 90, 31, 0.14),
+    0 10px 26px -6px rgba(255, 90, 31, 0.45),
     inset 0 1.5px 1px rgba(255, 255, 255, 0.45),
-    inset 0 -2px 4px rgba(28, 7, 74, 0.35);
+    inset 0 -2px 4px rgba(120, 40, 5, 0.35);
   transition:
     transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 0.28s ease,
@@ -114,10 +119,10 @@ body {
   transform: translateY(-2px);
   filter: brightness(1.06);
   box-shadow:
-    0 0 0 5px rgba(91, 20, 230, 0.22),
-    0 16px 32px -6px rgba(91, 20, 230, 0.62),
+    0 0 0 5px rgba(255, 90, 31, 0.22),
+    0 16px 32px -6px rgba(255, 90, 31, 0.55),
     inset 0 1.5px 1.5px rgba(255, 255, 255, 0.55),
-    inset 0 -2px 4px rgba(28, 7, 74, 0.4);
+    inset 0 -2px 4px rgba(120, 40, 5, 0.4);
 }
 
 .rabbit-btn:active {
@@ -146,8 +151,8 @@ body {
   background: var(--bg-surface);
   border: 1px solid var(--border-color);
   box-shadow:
-    0 0 0 3px rgba(91, 20, 230, 0.06),
-    0 6px 18px -6px rgba(14, 20, 40, 0.14),
+    0 0 0 3px rgba(255, 90, 31, 0.06),
+    0 6px 18px -6px rgba(15, 76, 92, 0.14),
     inset 0 1px 0 rgba(255, 255, 255, 0.6);
   transition:
     transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
@@ -158,255 +163,13 @@ body {
 
 .dark .rabbit-btn-outline {
   box-shadow:
-    0 0 0 3px rgba(124, 58, 237, 0.1),
+    0 0 0 3px rgba(255, 90, 31, 0.1),
     0 6px 18px -6px rgba(0, 0, 0, 0.45),
     inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
 .rabbit-btn-outline:hover {
   transform: translateY(-2px);
-  border-color: rgba(91, 20, 230, 0.45);
+  border-color: rgba(255, 90, 31, 0.45);
   background: var(--bg-subtle);
-}
-
-/* ===== FAQ Accordion (Adapted from faq.html with Rabbit Brand Purple & Dark Mode) ===== */
-.faq-prm {
-  --faq-primary: #14182b;
-  --faq-accent: #7c3aed;
-  --faq-accent-2: #5b14e6;
-  --faq-card: #ffffff;
-  --faq-soft: #f4effe;
-  --faq-text: #474d66;
-  --faq-border: #e4dff0;
-  --faq-radius: 18px;
-  counter-reset: faq;
-}
-
-.dark .faq-prm {
-  --faq-primary: #f5f5f7;
-  --faq-accent: #a78bfa;
-  --faq-accent-2: #7c3aed;
-  --faq-card: #121215;
-  --faq-soft: #1c1c22;
-  --faq-text: #b4b4bd;
-  --faq-border: #27272d;
-}
-
-.faq-prm-item {
-  position: relative;
-  background: var(--faq-card);
-  border: 1px solid var(--faq-border);
-  border-radius: var(--faq-radius);
-  margin-bottom: 14px;
-  overflow: hidden;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 6px 18px -10px rgba(0, 0, 0, 0.12);
-  transition: box-shadow 0.4s ease, border-color 0.4s ease, transform 0.4s ease, background 0.4s ease;
-  counter-increment: faq;
-}
-
-.faq-prm-item::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  width: 4px;
-  background: linear-gradient(180deg, var(--faq-accent), var(--faq-accent-2));
-  transform: scaleY(0);
-  transform-origin: top;
-  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.faq-prm-item.is-open {
-  background: linear-gradient(180deg, #faf7ff 0%, #ffffff 65%);
-  border-color: rgba(124, 58, 237, 0.45);
-  box-shadow: 0 2px 6px rgba(91, 20, 230, 0.06), 0 22px 40px -20px rgba(91, 20, 230, 0.25);
-}
-
-.dark .faq-prm-item.is-open {
-  background: linear-gradient(180deg, #18181d 0%, #121215 65%);
-  border-color: rgba(167, 139, 250, 0.45);
-}
-
-.faq-prm-item.is-open::before {
-  transform: scaleY(1);
-}
-
-.faq-prm-q {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  width: 100%;
-  padding: 20px 24px;
-  background: transparent;
-  border: 0;
-  text-align: left;
-  font-size: 17px;
-  font-weight: 700;
-  line-height: 1.65;
-  color: var(--faq-primary);
-  transition: color 0.3s ease;
-}
-
-.faq-prm-item.is-open .faq-prm-q {
-  color: var(--faq-accent-2);
-}
-
-.dark .faq-prm-item.is-open .faq-prm-q {
-  color: #c4b5fd;
-}
-
-.faq-prm-num {
-  flex: 0 0 auto;
-  width: 38px;
-  height: 38px;
-  border-radius: 12px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--faq-soft);
-  color: var(--faq-accent-2);
-  font-size: 14px;
-  font-weight: 700;
-  transition:
-    background 0.4s ease,
-    color 0.4s ease,
-    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.4s ease;
-}
-
-.dark .faq-prm-num {
-  color: #c4b5fd;
-}
-
-.faq-prm-num::before {
-  content: counter(faq);
-}
-
-.faq-prm-item.is-open .faq-prm-num {
-  background: linear-gradient(135deg, #7c3aed, #5b14e6);
-  color: #ffffff;
-  transform: rotate(-6deg) scale(1.05);
-  box-shadow: 0 8px 16px -6px rgba(91, 20, 230, 0.55);
-}
-
-.faq-prm-text {
-  flex: 1 1 0;
-  min-width: 0;
-}
-
-.faq-prm-icon {
-  flex: 0 0 auto;
-  position: relative;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  border: 1.5px solid var(--faq-border);
-  background: var(--faq-card);
-  transition:
-    background 0.4s ease,
-    border-color 0.4s ease,
-    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.4s ease;
-}
-
-.faq-prm-icon::before,
-.faq-prm-icon::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  background: var(--faq-primary);
-  border-radius: 2px;
-  transform: translate(-50%, -50%);
-  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s ease, opacity 0.3s ease;
-}
-
-.faq-prm-icon::before {
-  width: 14px;
-  height: 2px;
-}
-
-.faq-prm-icon::after {
-  width: 2px;
-  height: 14px;
-}
-
-.faq-prm-item.is-open .faq-prm-icon {
-  background: linear-gradient(135deg, #7c3aed, #5b14e6);
-  border-color: transparent;
-  transform: rotate(180deg);
-  box-shadow: 0 8px 16px -6px rgba(91, 20, 230, 0.55);
-}
-
-.faq-prm-item.is-open .faq-prm-icon::before,
-.faq-prm-item.is-open .faq-prm-icon::after {
-  background: #ffffff;
-}
-
-.faq-prm-item.is-open .faq-prm-icon::after {
-  transform: translate(-50%, -50%) scaleY(0);
-  opacity: 0;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .faq-prm-item:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05), 0 14px 28px -14px rgba(91, 20, 230, 0.22);
-  }
-}
-
-.faq-prm-a {
-  display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.faq-prm-item.is-open .faq-prm-a {
-  grid-template-rows: 1fr;
-}
-
-.faq-prm-a-clip {
-  overflow: hidden;
-  min-height: 0;
-}
-
-.faq-prm-a-inner {
-  margin: 0 24px;
-  padding: 16px 0 22px 54px;
-  border-top: 1px dashed rgba(124, 58, 237, 0.35);
-  font-size: 15.5px;
-  line-height: 1.85;
-  color: var(--faq-text);
-  opacity: 0;
-  transform: translateY(-10px);
-  transition: opacity 0.35s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.faq-prm-item.is-open .faq-prm-a-inner {
-  opacity: 1;
-  transform: translateY(0);
-  transition-delay: 0.12s;
-}
-
-@media (max-width: 767px) {
-  .faq-prm-q {
-    padding: 16px 14px;
-    gap: 10px;
-    font-size: 15.5px;
-  }
-  .faq-prm-num {
-    width: 32px;
-    height: 32px;
-    font-size: 13px;
-  }
-  .faq-prm-icon {
-    width: 32px;
-    height: 32px;
-  }
-  .faq-prm-a-inner {
-    margin: 0 14px;
-    padding: 14px 0 18px 0;
-    font-size: 14.5px;
-  }
 }

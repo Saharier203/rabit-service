@@ -4,15 +4,15 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { CalendarCheck, Clock, Facebook, Instagram, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
-import { SERVICE_CATEGORIES, SERVICES } from "@/config/services";
+import { CalendarCheck, MessageCircle, Phone } from "lucide-react";
 import { SITE_CONFIG } from "@/config/site";
 import { useI18n } from "@/lib/i18n/context";
+import { toBnDigits } from "@/lib/numerals";
 
 export function Footer() {
   const pathname = usePathname();
-  const { t, pick } = useI18n();
-  const featuredServices = SERVICES.slice(0, 2);
+  const { locale, t, pick } = useI18n();
+  const fmtNum = (val: string | number) => (locale === "bn" ? toBnDigits(val) : String(val));
   const hideMobileStickyBar = pathname === "/booking" || pathname === "/track-booking";
   const [showMobileBar, setShowMobileBar] = useState(pathname !== "/" && !hideMobileStickyBar);
 
@@ -47,93 +47,77 @@ export function Footer() {
     return () => io.disconnect();
   }, [pathname, hideMobileStickyBar]);
 
+  const serviceLinks = [
+    {
+      label: { bn: "ইলেকট্রিক্যাল", en: "Electrical" },
+      href: "/services/electrical-servicing",
+    },
+    {
+      label: { bn: "প্লাম্বিং", en: "Plumbing" },
+      href: "/services/plumbing-water-line-repair",
+    },
+    {
+      label: { bn: "রং ও পেইন্টিং", en: "Painting" },
+      href: "/services/interior-exterior-wall-painting",
+    },
+    {
+      label: { bn: "এসি সার্ভিস", en: "AC Service" },
+      href: "/services/ac-servicing-repair",
+    },
+  ];
+
+  const quickLinks = [
+    { label: { bn: "আমাদের টিম", en: "Our Team" }, href: "/team" },
+    { label: { bn: "বুকিং ট্র্যাক", en: "Track Booking" }, href: "/track-booking" },
+    { label: { bn: "গ্যারান্টির শর্ত", en: "Guarantee Terms" }, href: "/about#guarantee" },
+    { label: { bn: "অ্যাডমিন", en: "Admin" }, href: "/admin" },
+  ];
+
+  const linkClass =
+    "text-[17px] leading-[28px] text-white transition-colors hover:text-orange-500";
+
   return (
     <>
-      <footer className="relative overflow-hidden border-t border-[var(--border-color)] bg-[#090D1C] text-slate-200">
-        {/* Background Photo + High-Contrast Dark Overlay */}
-        <Image
-          src="/images/service-electrical-plumbing.jpg"
-          alt=""
-          fill
-          sizes="100vw"
-          className="pointer-events-none object-cover opacity-20"
-          aria-hidden="true"
-        />
-        <div
-          className="pointer-events-none absolute inset-0 bg-linear-to-b from-[#090D1C]/88 via-[#0B1024]/92 to-[#070A16]/96"
-          aria-hidden="true"
-        />
-
-        <div className="relative z-10 mx-auto max-w-7xl px-4 pt-12 pb-24 sm:px-6 md:pb-12 lg:px-8">
-          <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            {/* Brand + Social Icons */}
-            <div className="space-y-4">
-              <div className="flex items-center gap-2.5">
+      <footer className="bg-zinc-900 text-stone-300">
+        <div className="mx-auto w-full max-w-[1180px] px-4 pt-[70px] pb-10 sm:px-6">
+          <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+            {/* Brand */}
+            <div>
+              <div className="flex items-center gap-3">
                 <Image
                   src="/images/logo-icon.jpeg"
                   alt="Rabbit Service"
-                  width={40}
-                  height={40}
-                  className="h-10 w-10 rounded-xl object-cover"
+                  width={48}
+                  height={48}
+                  className="logo-brand-o h-12 w-12 rounded-[10px] object-cover"
                 />
-                <div>
-                  <span className="font-display block text-lg font-bold text-white">Rabbit</span>
-                  <span className="block text-[10px] font-semibold tracking-[0.2em] text-slate-300 uppercase">
-                    SERVICE
+                <div className="leading-tight">
+                  <span className="font-display block text-[21px] leading-[23px] font-bold text-stone-300">
+                    Rabbit Service
+                  </span>
+                  <span className="block text-xs text-gray-600">
+                    {pick({ bn: "ঢাকার দ্রুত হোম সার্ভিস", en: "Fast Home Service in Dhaka" })}
                   </span>
                 </div>
               </div>
-              <p className="text-sm leading-relaxed text-slate-300">
+              <p className="mt-5 max-w-[340px] text-[17px] leading-[28px] text-stone-300">
                 {pick({
-                  bn: "বাসা, অফিস ও নতুন নির্মিত প্রপার্টির মেরামত, রক্ষণাবেক্ষণ, ইন্সটলেশন ও সম্পূর্ণ প্রপার্টি সলিউশন।",
-                  en: "Complete home maintenance, repairs, installations, and property solutions for residential, commercial, and new construction properties.",
+                  bn: "খরগোশের মতো দ্রুত, কাজে দায়িত্বশীল। ঢাকায় যাচাইকৃত মিস্ত্রির নির্ভরযোগ্য হোম সার্ভিস।",
+                  en: "Fast as a rabbit, responsible at work. Dhaka's trusted home service with verified technicians.",
                 })}
               </p>
-              <div className="flex items-center gap-2.5 pt-1">
-                <a
-                  href="https://facebook.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Rabbit Service Facebook"
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-slate-200 transition-colors hover:border-[#5B14E6] hover:bg-[#5B14E6] hover:text-white"
-                >
-                  <Facebook className="h-4 w-4" aria-hidden="true" />
-                </a>
-                <a
-                  href="https://instagram.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Rabbit Service Instagram"
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-slate-200 transition-colors hover:border-[#5B14E6] hover:bg-[#5B14E6] hover:text-white"
-                >
-                  <Instagram className="h-4 w-4" aria-hidden="true" />
-                </a>
-              </div>
             </div>
 
             {/* Services */}
             <div>
-              <h3 className="font-display mb-3 text-sm font-semibold text-white">
-                {t.footer.servicesHeading}
+              <h3 className="font-display mb-4 text-[22px] leading-6 font-bold text-white">
+                {pick({ bn: "সার্ভিস", en: "Services" })}
               </h3>
-              <ul className="space-y-2 text-sm text-slate-300">
-                {SERVICE_CATEGORIES.map((cat) => (
-                  <li key={cat.id}>
-                    <Link
-                      href={`/services?category=${cat.id}`}
-                      className="transition-colors hover:text-violet-300"
-                    >
-                      {pick(cat.title)}
-                    </Link>
-                  </li>
-                ))}
-                {featuredServices.map((srv) => (
-                  <li key={srv.slug}>
-                    <Link
-                      href={`/services/${srv.slug}`}
-                      className="transition-colors hover:text-violet-300"
-                    >
-                      {pick(srv.title)}
+              <ul className="space-y-2">
+                {serviceLinks.map((link) => (
+                  <li key={link.href}>
+                    <Link href={link.href} className={linkClass}>
+                      {pick(link.label)}
                     </Link>
                   </li>
                 ))}
@@ -142,114 +126,72 @@ export function Footer() {
 
             {/* Quick Links */}
             <div>
-              <h3 className="font-display mb-3 text-sm font-semibold text-white">
-                {t.footer.quickLinksHeading}
+              <h3 className="font-display mb-4 text-[22px] leading-6 font-bold text-white">
+                {pick({ bn: "দ্রুত লিঙ্ক", en: "Quick Links" })}
               </h3>
-              <ul className="space-y-2 text-sm text-slate-300">
-                <li>
-                  <Link href="/services" className="transition-colors hover:text-violet-300">
-                    {t.nav.services}
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/team" className="transition-colors hover:text-violet-300">
-                    {t.nav.team}
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/track-booking" className="transition-colors hover:text-violet-300">
-                    {t.nav.trackBooking}
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/about#guarantee" className="transition-colors hover:text-violet-300">
-                    {t.footer.guaranteeTermsLink}
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/about" className="transition-colors hover:text-violet-300">
-                    {t.nav.about}
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/technician/apply" className="transition-colors hover:text-violet-300">
-                    {pick({ bn: "Become a Technician", en: "Become a Technician" })}
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/technician" className="transition-colors hover:text-violet-300">
-                    {pick({ bn: "টেকনিশিয়ান পোর্টাল", en: "Technician Portal" })}
-                  </Link>
-                </li>
+              <ul className="space-y-2">
+                {quickLinks.map((link) => (
+                  <li key={link.href}>
+                    <Link href={link.href} className={linkClass}>
+                      {pick(link.label)}
+                    </Link>
+                  </li>
+                ))}
               </ul>
             </div>
 
             {/* Contact */}
             <div>
-              <h3 className="font-display mb-3 text-sm font-semibold text-white">
-                {t.footer.contactHeading}
+              <h3 className="font-display mb-4 text-[22px] leading-6 font-bold text-white">
+                {pick({ bn: "যোগাযোগ", en: "Contact" })}
               </h3>
-              <ul className="space-y-2.5 text-sm text-slate-300">
-                <li className="flex items-center gap-2.5">
-                  <Phone className="h-4 w-4 shrink-0 text-violet-400" aria-hidden="true" />
-                  <a href={SITE_CONFIG.contact.phoneHref} className="hover:text-violet-300">
+              <ul className="space-y-2 text-[17px] leading-[28px] text-white">
+                <li>
+                  <a href={SITE_CONFIG.contact.phoneHref} className="transition-colors hover:text-orange-500">
                     {SITE_CONFIG.contact.phoneDisplay}
                   </a>
                 </li>
-                <li className="flex items-center gap-2.5">
-                  <Mail className="h-4 w-4 shrink-0 text-violet-400" aria-hidden="true" />
-                  <a href={`mailto:${SITE_CONFIG.contact.email}`} className="hover:text-violet-300">
+                <li>
+                  <a href={`mailto:${SITE_CONFIG.contact.email}`} className="transition-colors hover:text-orange-500">
                     {SITE_CONFIG.contact.email}
                   </a>
                 </li>
-                <li className="flex items-start gap-2.5">
-                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-violet-400" aria-hidden="true" />
-                  <span>{pick(SITE_CONFIG.contact.address)}</span>
+                <li className="text-stone-300">
+                  {pick({ bn: "রামপুরা, ঢাকা–১২১৯", en: "Rampura, Dhaka-1219" })}
                 </li>
-                <li className="flex items-center gap-2.5">
-                  <Clock className="h-4 w-4 shrink-0 text-violet-400" aria-hidden="true" />
-                  <span>{pick(SITE_CONFIG.contact.hours)}</span>
-                </li>
+                <li className="text-stone-300">{pick(SITE_CONFIG.contact.hours)}</li>
               </ul>
             </div>
           </div>
-
-          <div className="mt-10 border-t border-white/10 pt-6 text-center text-xs text-slate-400">
-            <p>{t.footer.copyright}</p>
-          </div>
         </div>
+
+        <div className="border-t border-gray-800 px-4 py-[18px]">
+          <p className="text-center text-sm leading-[23px] text-stone-300">
+            © {fmtNum("2026")} Rabbit Service ·{" "}
+            {pick({ bn: "ডিজাইন ও ডেভেলপমেন্ট:", en: "Design & Development:" })}{" "}
+            <span className="font-semibold text-orange-500">Biswas IT Firm</span>
+          </p>
+        </div>
+
+        {/* Spacer so the mobile sticky bar never covers footer content */}
+        {!hideMobileStickyBar && <div className="h-16 md:hidden" aria-hidden="true" />}
       </footer>
 
-      {/* Two Sticky Floating Action Buttons (Desktop/Tablet md+ only) */}
-      <div className="fixed right-5 bottom-5 z-40 hidden flex-col items-center gap-3 md:flex">
-        <a
-          href={SITE_CONFIG.contact.phoneHref}
-          aria-label={SITE_CONFIG.isDemo ? "Call Rabbit Service (Demo)" : "Call Rabbit Service"}
-          className="group inline-flex h-12 w-12 items-center justify-center rounded-full border border-white/25 bg-[#5B14E6] bg-linear-to-b from-[#7C3AED] to-[#5B14E6] text-white shadow-[0_0_0_4px_rgba(91,20,230,0.16),0_10px_24px_-4px_rgba(91,20,230,0.55)] transition-transform duration-300 hover:-translate-y-1"
-        >
-          <Phone
-            className="h-5 w-5 transition-transform duration-300 group-hover:rotate-12 group-hover:scale-110"
-            aria-hidden="true"
-          />
-        </a>
-        <a
-          href={SITE_CONFIG.contact.whatsappHref}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={SITE_CONFIG.isDemo ? "WhatsApp Support (Demo)" : "WhatsApp Support"}
-          className="group inline-flex h-12 w-12 items-center justify-center rounded-full border border-white/25 bg-emerald-600 bg-linear-to-b from-emerald-500 to-emerald-600 text-white shadow-[0_0_0_4px_rgba(16,185,129,0.16),0_10px_24px_-4px_rgba(5,150,105,0.5)] transition-transform duration-300 hover:-translate-y-1"
-        >
-          <MessageCircle
-            className="h-6 w-6 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:scale-110"
-            aria-hidden="true"
-          />
-        </a>
-      </div>
+      {/* Floating WhatsApp button (reference: green circle, bottom-right) */}
+      <a
+        href={SITE_CONFIG.contact.whatsappHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={pick({ bn: "হোয়াটসঅ্যাপে যোগাযোগ করুন", en: "Chat on WhatsApp" })}
+        className="fixed right-5 bottom-5 z-40 inline-flex h-[58px] w-[58px] items-center justify-center rounded-full bg-green-800 text-white shadow-[0_12px_30px_rgba(17,96,58,0.30)] transition-transform duration-300 hover:-translate-y-1 md:right-6 md:bottom-6"
+      >
+        <MessageCircle className="h-6 w-6" aria-hidden="true" />
+      </a>
 
-      {/* Mobile Sticky Bottom 2-Button Bar: Call | Book (hidden on /booking & /track-booking) */}
+      {/* Mobile Sticky Bottom Bar: Call | Book (hidden on /booking & /track-booking) */}
       {!hideMobileStickyBar && (
         <div
-          className={`fixed right-0 bottom-0 left-0 z-40 border-t border-[var(--border-color)] bg-[var(--bg-surface)]/95 px-3 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] backdrop-blur-md transition-all duration-300 ease-out motion-reduce:transition-none md:hidden ${
+          className={`fixed right-0 bottom-0 left-0 z-40 border-t border-stone-200 bg-white/95 px-3 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] backdrop-blur-md transition-all duration-300 ease-out motion-reduce:transition-none md:hidden ${
             showMobileBar
               ? "translate-y-0 opacity-100"
               : "pointer-events-none translate-y-full opacity-0"
@@ -258,16 +200,16 @@ export function Footer() {
           <div className="mx-auto flex max-w-md items-center gap-2.5">
             <a
               href={SITE_CONFIG.contact.phoneHref}
-              className="rabbit-btn-outline min-h-[48px] flex-1 whitespace-nowrap !rounded-xl !px-3 !py-2.5 text-sm"
+              className="inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-cyan-900 px-3 py-2.5 text-sm font-semibold text-cyan-900"
             >
-              <Phone className="rabbit-btn-icon h-4 w-4 shrink-0 text-[#5B14E6] dark:text-violet-400" aria-hidden="true" />
+              <Phone className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>{pick({ bn: "কল করুন", en: "Call Now" })}</span>
             </a>
             <Link
               href="/booking"
-              className="rabbit-btn min-h-[48px] flex-[1.2] whitespace-nowrap !rounded-xl !px-3 !py-2.5 text-sm"
+              className="inline-flex min-h-[48px] flex-[1.2] items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-orange-500 px-3 py-2.5 text-sm font-semibold text-white"
             >
-              <CalendarCheck className="rabbit-btn-icon h-4 w-4 shrink-0" aria-hidden="true" />
+              <CalendarCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>{t.nav.bookNow}</span>
             </Link>
           </div>

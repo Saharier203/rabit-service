@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Hind_Siliguri, Poppins } from "next/font/google";
+import { Baloo_Da_2, Bricolage_Grotesque, Hind_Siliguri, Poppins } from "next/font/google";
 import { I18nProvider } from "@/lib/i18n/context";
 import { ThemeProvider } from "@/lib/theme/context";
 import "./globals.css";
@@ -15,6 +15,13 @@ const poppins = Poppins({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   variable: "--font-poppins",
+  display: "swap",
+});
+
+const balooDa2 = Baloo_Da_2({
+  subsets: ["bengali", "latin"],
+  weight: ["500", "600", "700", "800"],
+  variable: "--font-baloo-da",
   display: "swap",
 });
 
@@ -57,9 +64,9 @@ export default function RootLayout({
     <html
       lang="bn"
       suppressHydrationWarning
-      className={`${hindSiliguri.variable} ${poppins.variable} ${bricolage.variable}`}
+      className={`${hindSiliguri.variable} ${poppins.variable} ${bricolage.variable} ${balooDa2.variable}`}
     >
-      <body className="min-h-screen antialiased selection:bg-[#5B14E6] selection:text-white">
+      <body className="min-h-screen antialiased selection:bg-[#FF5A1F] selection:text-white">
         <ThemeProvider>
           <I18nProvider>{children}</I18nProvider>
         </ThemeProvider>

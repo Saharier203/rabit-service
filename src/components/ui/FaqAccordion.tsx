@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { ChevronDown } from "lucide-react";
 import type { LocalizedText } from "@/types/booking";
 import { useI18n } from "@/lib/i18n/context";
 
@@ -14,35 +15,38 @@ export function FaqAccordion({ items }: { items: FaqItem[] }) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <div className="faq-prm mx-auto w-full max-w-4xl">
+    <div className="w-full">
       {items.map((item, idx) => {
         const isOpen = openIndex === idx;
         return (
-          <div key={idx} className={`faq-prm-item ${isOpen ? "is-open" : ""}`}>
+          <div key={idx} className="border-b border-stone-200">
             <h3 className="m-0 p-0">
               <button
                 type="button"
-                className="faq-prm-q"
+                className="flex min-h-[62px] w-full items-center justify-between gap-4 py-[17px] text-left"
                 id={`faq-q-${idx}`}
                 aria-expanded={isOpen}
                 aria-controls={`faq-a-${idx}`}
                 onClick={() => setOpenIndex(isOpen ? null : idx)}
               >
-                <span className="faq-prm-num" aria-hidden="true" />
-                <span className="faq-prm-text">{pick(item.q)}</span>
-                <span className="faq-prm-icon" aria-hidden="true" />
+                <span className="text-[17px] leading-[28px] font-semibold text-zinc-900">
+                  {pick(item.q)}
+                </span>
+                <ChevronDown
+                  aria-hidden="true"
+                  className={`h-6 w-6 shrink-0 transition-transform duration-300 ${
+                    isOpen ? "rotate-180 text-orange-500" : "text-zinc-900"
+                  }`}
+                />
               </button>
             </h3>
-            <div
-              className="faq-prm-a"
-              id={`faq-a-${idx}`}
-              role="region"
-              aria-labelledby={`faq-q-${idx}`}
-            >
-              <div className="faq-prm-a-clip">
-                <div className="faq-prm-a-inner">{pick(item.a)}</div>
+            {isOpen && (
+              <div id={`faq-a-${idx}`} role="region" aria-labelledby={`faq-q-${idx}`}>
+                <p className="pr-10 pb-[38px] text-[17px] leading-[28px] text-gray-600">
+                  {pick(item.a)}
+                </p>
               </div>
-            </div>
+            )}
           </div>
         );
       })}
