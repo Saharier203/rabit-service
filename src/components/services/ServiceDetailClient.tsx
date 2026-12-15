@@ -55,11 +55,11 @@ export function ServiceDetailClient({ service }: { service: ServiceItem }) {
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
       {/* Breadcrumb */}
       <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-2 text-xs text-[var(--text-muted)]">
-        <Link href="/" className="hover:text-[#5B14E6]">
+        <Link href="/" className="hover:text-orange-500">
           {t.nav.home}
         </Link>
         <span>/</span>
-        <Link href="/services" className="hover:text-[#5B14E6]">
+        <Link href="/services" className="hover:text-orange-500">
           {t.nav.services}
         </Link>
         {category && (
@@ -78,7 +78,7 @@ export function ServiceDetailClient({ service }: { service: ServiceItem }) {
           <div className="max-w-3xl">
             <div className="mb-3 flex flex-wrap items-center gap-2">
               {category && (
-                <span className="rounded-full bg-[#5B14E6] px-3 py-1 text-xs font-semibold text-white">
+                <span className="rounded-full bg-orange-500 px-3 py-1 text-xs font-semibold text-white">
                   {pick(category.title)}
                 </span>
               )}
@@ -100,7 +100,7 @@ export function ServiceDetailClient({ service }: { service: ServiceItem }) {
             </p>
 
             <div className="mt-5 flex flex-wrap items-center gap-5 text-sm">
-              <span className="font-bold text-[#5B14E6] dark:text-violet-300">
+              <span className="font-bold text-orange-500 dark:text-sky-200">
                 {t.common.startingFrom} {service.demoStartingPriceBdt}{" "}
                 {SITE_CONFIG.isDemo ? t.common.demoLabel : ""}
               </span>
@@ -116,13 +116,13 @@ export function ServiceDetailClient({ service }: { service: ServiceItem }) {
                 <ArrowRight className="rabbit-btn-icon h-4 w-4" aria-hidden="true" />
               </Link>
               <a href={SITE_CONFIG.contact.phoneHref} className="rabbit-btn-outline text-sm">
-                <Phone className="rabbit-btn-icon h-4 w-4 text-[#5B14E6]" aria-hidden="true" />
+                <Phone className="rabbit-btn-icon h-4 w-4 text-orange-500" aria-hidden="true" />
                 <span>{t.common.callNow}</span>
               </a>
             </div>
           </div>
 
-          <div className="order-first flex h-20 w-20 shrink-0 items-center justify-center rounded-3xl bg-[#5B14E6] text-white shadow-lg sm:h-24 sm:w-24 lg:order-last">
+          <div className="order-first flex h-20 w-20 shrink-0 items-center justify-center rounded-3xl bg-orange-500 text-white shadow-lg sm:h-24 sm:w-24 lg:order-last">
             <ServiceIcon name={service.iconName} className="h-10 w-10 sm:h-12 sm:w-12" />
           </div>
         </div>
@@ -140,7 +140,7 @@ export function ServiceDetailClient({ service }: { service: ServiceItem }) {
                 key={idx}
                 className="flex items-center gap-3 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-surface)] p-4"
               >
-                <CheckCircle2 className="h-5 w-5 shrink-0 text-[#5B14E6] dark:text-violet-400" aria-hidden="true" />
+                <CheckCircle2 className="h-5 w-5 shrink-0 text-orange-500 dark:text-sky-200" aria-hidden="true" />
                 <span className="text-sm font-medium text-[var(--text-primary)]">{pick(task)}</span>
               </div>
             ))}
@@ -181,7 +181,7 @@ export function ServiceDetailClient({ service }: { service: ServiceItem }) {
           </div>
 
           <div className="rounded-2xl bg-[#0E1428] p-6 text-white">
-            <div className="flex items-center gap-2.5 text-violet-300">
+            <div className="flex items-center gap-2.5 text-sky-200">
               <ShieldCheck className="h-5 w-5" aria-hidden="true" />
               <h3 className="font-display text-lg font-bold">
                 {pick(SITE_CONFIG.guarantee.title)}
@@ -210,7 +210,7 @@ export function ServiceDetailClient({ service }: { service: ServiceItem }) {
               key={step.num}
               className="rounded-2xl border border-[var(--border-color)] bg-[var(--bg-surface)] p-5"
             >
-              <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--bg-subtle)] text-xs font-bold text-[#5B14E6] dark:text-violet-300">
+              <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--bg-subtle)] text-xs font-bold text-orange-500 dark:text-sky-200">
                 {step.num}
               </span>
               <h3 className="font-display mt-3 text-base font-bold text-[var(--text-primary)]">
@@ -241,7 +241,7 @@ export function ServiceDetailClient({ service }: { service: ServiceItem }) {
       <div className="mt-10">
         <Link
           href="/services"
-          className="inline-flex items-center gap-2 text-sm font-semibold text-[#5B14E6] hover:underline dark:text-violet-300"
+          className="inline-flex items-center gap-2 text-sm font-semibold text-orange-500 hover:underline dark:text-sky-200"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           <span>{t.common.backToServices}</span>

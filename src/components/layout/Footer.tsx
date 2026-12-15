@@ -95,7 +95,7 @@ export function Footer() {
                   <span className="font-display block text-[21px] leading-[23px] font-bold text-stone-300">
                     Rabbit Service
                   </span>
-                  <span className="block text-xs text-gray-600">
+                  <span className="block text-xs text-gray-600 dark:text-zinc-400">
                     {pick({ bn: "ঢাকার দ্রুত হোম সার্ভিস", en: "Fast Home Service in Dhaka" })}
                   </span>
                 </div>
@@ -191,7 +191,7 @@ export function Footer() {
       {/* Mobile Sticky Bottom Bar: Call | Book (hidden on /booking & /track-booking) */}
       {!hideMobileStickyBar && (
         <div
-          className={`fixed right-0 bottom-0 left-0 z-40 border-t border-stone-200 bg-white/95 px-3 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] backdrop-blur-md transition-all duration-300 ease-out motion-reduce:transition-none md:hidden ${
+          className={`fixed right-0 bottom-0 left-0 z-40 border-t border-stone-200 dark:border-white/10 bg-white/95 dark:bg-zinc-950/90 px-3 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] backdrop-blur-md transition-all duration-300 ease-out motion-reduce:transition-none md:hidden ${
             showMobileBar
               ? "translate-y-0 opacity-100"
               : "pointer-events-none translate-y-full opacity-0"
@@ -200,7 +200,7 @@ export function Footer() {
           <div className="mx-auto flex max-w-md items-center gap-2.5">
             <a
               href={SITE_CONFIG.contact.phoneHref}
-              className="inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-cyan-900 px-3 py-2.5 text-sm font-semibold text-cyan-900"
+              className="inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-cyan-900 dark:border-sky-100/40 px-3 py-2.5 text-sm font-semibold text-cyan-900 dark:text-sky-100"
             >
               <Phone className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>{pick({ bn: "কল করুন", en: "Call Now" })}</span>

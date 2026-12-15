@@ -73,7 +73,7 @@ export function AdminShell({
   };
 
   return (
-    <div className="min-h-screen bg-[#EEF0FA] p-2 sm:p-4 dark:bg-[#070709]">
+    <div className="min-h-screen bg-sky-100 p-2 sm:p-4 dark:bg-[#070709]">
       {/* Outer Pillio-inspired App Frame */}
       <div className="mx-auto flex min-h-[calc(100vh-2rem)] max-w-[1440px] overflow-hidden rounded-3xl border border-[var(--border-color)] bg-[var(--bg-page)] shadow-xl">
         {/* Desktop Sidebar */}
@@ -82,7 +82,7 @@ export function AdminShell({
             {/* Brand */}
             <Link href="/admin" className="flex items-center gap-2.5 px-2 py-1">
               <Image
-                src="/images/logo-icon.jpeg"
+                src="/images/logo-icon-orange.png"
                 alt="Rabbit Service"
                 width={36}
                 height={36}
@@ -113,7 +113,7 @@ export function AdminShell({
                     href={item.href}
                     className={`flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors ${
                       active
-                        ? "bg-[var(--bg-subtle)] font-semibold text-[#5B14E6] dark:text-violet-300"
+                        ? "bg-[var(--bg-subtle)] font-semibold text-orange-500 dark:text-sky-200"
                         : "text-[var(--text-muted)] hover:bg-[var(--bg-page)] hover:text-[var(--text-primary)]"
                     }`}
                   >
@@ -190,7 +190,7 @@ export function AdminShell({
 
               {/* Admin Profile Chip */}
               <div className="hidden items-center gap-2.5 rounded-full border border-[var(--border-color)] bg-[var(--bg-page)] py-1 pr-3.5 pl-1.5 md:flex">
-                <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#5B14E6] text-white">
+                <div className="flex h-8 w-8 items-center justify-center rounded-full bg-orange-500 text-white">
                   <UserRound className="h-4 w-4" aria-hidden="true" />
                 </div>
                 <div className="leading-tight">

@@ -73,6 +73,22 @@ body {
   font-family: var(--font-baloo-da), var(--font-hind-siliguri), var(--font-poppins), system-ui, sans-serif;
 }
 
+/* Homepage hero background (light peach tint / dark warm tint) */
+.hero-bg {
+  background: linear-gradient(
+    115deg,
+    var(--color-white) 55%,
+    color-mix(in srgb, var(--color-orange-50) 80%, var(--color-white)) 55%
+  );
+}
+.dark .hero-bg {
+  background: linear-gradient(
+    115deg,
+    #09090b 55%,
+    color-mix(in srgb, var(--color-orange-500) 14%, #09090b) 55%
+  );
+}
+
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }

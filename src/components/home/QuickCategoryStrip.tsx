@@ -81,7 +81,7 @@ export function QuickCategoryStrip() {
             >
               <ServiceIcon
                 name={service.iconName}
-                className="h-[18px] w-[18px] shrink-0 text-[#5B14E6] dark:text-violet-300"
+                className="h-[18px] w-[18px] shrink-0 text-orange-500 dark:text-sky-200"
               />
               <span className="whitespace-nowrap">
                 {pick(service.chipLabel ?? service.title)}
@@ -90,7 +90,7 @@ export function QuickCategoryStrip() {
           ))}
           <Link
             href="/services"
-            className="inline-flex min-h-[44px] shrink-0 snap-start items-center gap-1.5 rounded-full bg-[#5B14E6] px-4 text-sm font-semibold text-white shadow-xs"
+            className="inline-flex min-h-[44px] shrink-0 snap-start items-center gap-1.5 rounded-full bg-orange-500 px-4 text-sm font-semibold text-white shadow-xs"
           >
             <span className="whitespace-nowrap">
               {pick({ bn: "সব সার্ভিস", en: "All services" })}
@@ -115,10 +115,10 @@ export function QuickCategoryStrip() {
               href={item.href}
               className="group flex flex-col items-center justify-center gap-2 rounded-xl px-2 py-3 text-center transition-all duration-300 hover:-translate-y-1 hover:bg-[var(--bg-subtle)]"
             >
-              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--bg-subtle)] text-[#5B14E6] transition-all duration-300 group-hover:scale-110 group-hover:bg-[#5B14E6] group-hover:text-white group-hover:shadow-md dark:text-violet-300">
+              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--bg-subtle)] text-orange-500 transition-all duration-300 group-hover:scale-110 group-hover:bg-orange-500 group-hover:text-white group-hover:shadow-md dark:text-sky-200">
                 <Icon className="h-5 w-5" aria-hidden="true" />
               </span>
-              <span className="text-xs font-semibold text-[var(--text-primary)] group-hover:text-[#5B14E6] dark:group-hover:text-violet-300">
+              <span className="text-xs font-semibold text-[var(--text-primary)] group-hover:text-orange-500 dark:group-hover:text-sky-200">
                 {pick(item.label)}
               </span>
             </Link>

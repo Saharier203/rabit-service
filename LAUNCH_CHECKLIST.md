@@ -13,7 +13,7 @@ Before deploying to production, replace every placeholder/demo item listed below
 - [ ] Confirm final wording of `guarantee` (5-Day Free Service Guarantee & Terms).
 
 ## 3. Brand Assets (`Public/images/`)
-- [ ] Replace `Public/images/logo-icon.jpeg`, `logo-lockup.jpeg`, and `logo-mark.jpeg` with the client's final selected logo in SVG or transparent PNG format.
+- [ ] Replace `Public/images/logo-icon-orange.png` with the client's final selected logo in SVG or transparent PNG format.
 - [ ] Replace generated editorial photos (`hero-ac-service.jpg`, `service-electrical-plumbing.jpg`, `service-interior-renovation.jpg`, `solutions-commercial.jpg`) with real client-approved photography if desired.
 
 ## 4. Service Catalogue & Pricing (`src/config/services.ts`)

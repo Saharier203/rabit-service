@@ -68,7 +68,7 @@ export function Header() {
         </p>
       </div>
 
-      <header className="sticky top-0 z-40 border-b border-stone-200 bg-white/95 backdrop-blur-[12px]">
+      <header className="sticky top-0 z-40 border-b border-stone-200 dark:border-white/10 bg-white/95 dark:bg-zinc-950/90 backdrop-blur-[12px]">
         <div className="mx-auto flex h-[78px] w-full max-w-[1180px] items-center justify-between gap-4 px-4 sm:px-6">
           {/* Brand Logo */}
           <Link
@@ -83,10 +83,10 @@ export function Header() {
               className="h-12 w-12 rounded-[10px] object-cover"
             />
             <div className="leading-tight">
-              <span className="font-display block text-[21px] leading-[23px] font-bold text-zinc-900">
+              <span className="font-display block text-[21px] leading-[23px] font-bold text-zinc-900 dark:text-zinc-50">
                 Rabbit Service
               </span>
-              <span className="block text-xs font-normal text-gray-600">
+              <span className="block text-xs font-normal text-gray-600 dark:text-zinc-400">
                 {pick({ bn: "ঢাকার দ্রুত হোম সার্ভিস", en: "Fast Home Service in Dhaka" })}
               </span>
             </div>
@@ -103,7 +103,7 @@ export function Header() {
                   className={`relative py-1 text-base font-semibold transition-colors ${
                     active
                       ? "text-orange-500"
-                      : "text-zinc-900 hover:text-orange-500"
+                      : "text-zinc-900 dark:text-zinc-50 hover:text-orange-500"
                   }`}
                 >
                   {item.label}
@@ -139,7 +139,7 @@ export function Header() {
               onClick={() => setDrawerOpen((prev) => !prev)}
               aria-expanded={drawerOpen}
               aria-label={drawerOpen ? t.nav.closeMenu : t.nav.openMenu}
-              className="relative inline-flex h-10 w-10 items-center justify-center rounded-xl border border-stone-200 bg-white text-zinc-900 shadow-xs transition-colors hover:bg-orange-50 lg:hidden"
+              className="relative inline-flex h-10 w-10 items-center justify-center rounded-xl border border-stone-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-50 shadow-xs transition-colors hover:bg-orange-50 dark:hover:bg-white/10 lg:hidden"
             >
               <span className="flex w-5 flex-col items-end gap-[5px]" aria-hidden="true">
                 <span
@@ -181,11 +181,11 @@ export function Header() {
         />
 
         <aside
-          className={`fixed top-0 right-0 bottom-0 flex w-80 max-w-[85vw] flex-col border-l border-stone-200 bg-white p-5 shadow-2xl transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          className={`fixed top-0 right-0 bottom-0 flex w-80 max-w-[85vw] flex-col border-l border-stone-200 dark:border-white/10 bg-white dark:bg-zinc-900 p-5 shadow-2xl transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
             drawerOpen ? "translate-x-0" : "translate-x-full"
           }`}
         >
-          <div className="flex items-center justify-between border-b border-stone-200 pb-4">
+          <div className="flex items-center justify-between border-b border-stone-200 dark:border-white/10 pb-4">
             <div className="flex items-center gap-2.5">
               <Image
                 src="/images/logo-icon-orange.png"
@@ -194,7 +194,7 @@ export function Header() {
                 height={36}
                 className="h-9 w-9 rounded-lg object-cover"
               />
-              <span className="font-display text-base font-bold text-zinc-900">
+              <span className="font-display text-base font-bold text-zinc-900 dark:text-zinc-50">
                 Rabbit Service
               </span>
             </div>
@@ -202,7 +202,7 @@ export function Header() {
               type="button"
               onClick={() => setDrawerOpen(false)}
               aria-label={t.nav.closeMenu}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-stone-200 text-zinc-900 transition-transform duration-300 hover:rotate-90"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-stone-200 dark:border-white/10 text-zinc-900 dark:text-zinc-50 transition-transform duration-300 hover:rotate-90"
             >
               <span className="relative h-4 w-4" aria-hidden="true">
                 <span className="absolute top-1/2 left-0 h-0.5 w-4 -translate-y-1/2 rotate-45 rounded-full bg-current" />
@@ -225,7 +225,7 @@ export function Header() {
                   } ${
                     active
                       ? "bg-orange-500 text-white shadow-sm"
-                      : "text-zinc-900 hover:bg-orange-50"
+                      : "text-zinc-900 dark:text-zinc-50 hover:bg-orange-50 dark:hover:bg-white/10"
                   }`}
                 >
                   <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -235,9 +235,9 @@ export function Header() {
             })}
           </nav>
 
-          <div className="mt-4 space-y-3 border-t border-stone-200 pt-4">
-            <div className="flex items-center justify-between rounded-xl border border-stone-200 bg-white px-3.5 py-2.5">
-              <span className="text-xs font-semibold text-zinc-900">Theme</span>
+          <div className="mt-4 space-y-3 border-t border-stone-200 dark:border-white/10 pt-4">
+            <div className="flex items-center justify-between rounded-xl border border-stone-200 dark:border-white/10 bg-white dark:bg-zinc-900 px-3.5 py-2.5">
+              <span className="text-xs font-semibold text-zinc-900 dark:text-zinc-50">Theme</span>
               <AppearanceToggle />
             </div>
             <RabbitButtonLink href="/booking" icon={CalendarCheck} className="w-full">

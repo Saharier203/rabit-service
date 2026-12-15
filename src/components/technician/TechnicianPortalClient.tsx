@@ -191,14 +191,14 @@ export function TechnicianPortalClient({
   ];
 
   return (
-    <div className="min-h-screen bg-[#EEF0FA] p-2 sm:p-4 dark:bg-[#070709]">
+    <div className="min-h-screen bg-sky-100 p-2 sm:p-4 dark:bg-[#070709]">
       <div className="mx-auto flex min-h-[calc(100vh-2rem)] max-w-[1440px] flex-col overflow-hidden rounded-3xl border border-[var(--border-color)] bg-[var(--bg-page)] shadow-xl lg:flex-row">
         {/* Sidebar */}
         <aside className="flex shrink-0 flex-col justify-between border-b border-[var(--border-color)] bg-[var(--bg-surface)] p-4 lg:w-64 lg:border-r lg:border-b-0 lg:p-5">
           <div>
             <Link href="/technician" className="flex items-center gap-2.5 px-2 py-1">
               <Image
-                src="/images/logo-icon.jpeg"
+                src="/images/logo-icon-orange.png"
                 alt="Rabbit Service"
                 width={36}
                 height={36}
@@ -225,7 +225,7 @@ export function TechnicianPortalClient({
                     onClick={() => setActiveTab(item.id)}
                     className={`flex shrink-0 items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-xs font-semibold transition-colors lg:w-full ${
                       active
-                        ? "bg-[#5B14E6] text-white shadow-xs"
+                        ? "bg-orange-500 text-white shadow-xs"
                         : "text-[var(--text-muted)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
                     }`}
                   >
@@ -265,7 +265,7 @@ export function TechnicianPortalClient({
                 <h1 className="font-display text-lg font-bold text-[var(--text-primary)]">
                   {tech.name}
                 </h1>
-                <span className="rounded-full bg-[#5B14E6]/10 px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#5B14E6] dark:bg-violet-500/20 dark:text-violet-300">
+                <span className="rounded-full bg-orange-500/10 px-2.5 py-0.5 font-mono text-[11px] font-bold text-orange-500 dark:bg-sky-400/20 dark:text-sky-200">
                   {tech.id}
                 </span>
                 <span
@@ -380,7 +380,7 @@ export function TechnicianPortalClient({
                           <span className="text-xs font-medium text-[var(--text-muted)]">
                             {pick(kpi.label)}
                           </span>
-                          <Icon className="h-4 w-4 text-[#5B14E6] dark:text-violet-300" aria-hidden="true" />
+                          <Icon className="h-4 w-4 text-orange-500 dark:text-sky-200" aria-hidden="true" />
                         </div>
                         <p className="font-display mt-2 text-2xl font-bold text-[var(--text-primary)]">
                           {kpi.val}
@@ -399,7 +399,7 @@ export function TechnicianPortalClient({
                     <button
                       type="button"
                       onClick={() => setActiveTab("jobs")}
-                      className="text-xs font-semibold text-[#5B14E6] hover:underline dark:text-violet-300"
+                      className="text-xs font-semibold text-orange-500 hover:underline dark:text-sky-200"
                     >
                       {pick({ bn: "সব কাজ দেখুন →", en: "View All Jobs →" })}
                     </button>
@@ -425,7 +425,7 @@ export function TechnicianPortalClient({
                         >
                           <div>
                             <div className="flex items-center gap-2">
-                              <span className="font-mono text-xs font-bold text-[#5B14E6] dark:text-violet-300">
+                              <span className="font-mono text-xs font-bold text-orange-500 dark:text-sky-200">
                                 {job.booking_id}
                               </span>
                               <StatusBadge status={job.status} />
@@ -496,7 +496,7 @@ export function TechnicianPortalClient({
                         >
                           <div>
                             <div className="flex flex-wrap items-center justify-between gap-2">
-                              <span className="font-mono text-xs font-bold text-[#5B14E6] dark:text-violet-300">
+                              <span className="font-mono text-xs font-bold text-orange-500 dark:text-sky-200">
                                 {job.booking_id}
                               </span>
                               <StatusBadge status={job.status} />
@@ -517,7 +517,7 @@ export function TechnicianPortalClient({
                                 <span>•</span>
                                 <a
                                   href={`tel:${job.phone}`}
-                                  className="inline-flex items-center gap-1 text-[#5B14E6] hover:underline dark:text-violet-300"
+                                  className="inline-flex items-center gap-1 text-orange-500 hover:underline dark:text-sky-200"
                                 >
                                   <Phone className="h-3 w-3" aria-hidden="true" />
                                   {job.phone}
@@ -641,7 +641,7 @@ export function TechnicianPortalClient({
                           onClick={() => toggleArr(workingDays, setWorkingDays, day)}
                           className={`rounded-xl border px-3.5 py-2 text-xs font-semibold ${
                             active
-                              ? "border-[#5B14E6] bg-[#5B14E6] text-white"
+                              ? "border-orange-500 bg-orange-500 text-white"
                               : "border-[var(--border-color)] bg-[var(--bg-page)] text-[var(--text-muted)]"
                           }`}
                         >
@@ -678,7 +678,7 @@ export function TechnicianPortalClient({
                           onClick={() => toggleArr(areas, setAreas, area.en)}
                           className={`rounded-full border px-3 py-1.5 text-xs font-medium ${
                             active
-                              ? "border-[#5B14E6] bg-[#5B14E6] text-white"
+                              ? "border-orange-500 bg-orange-500 text-white"
                               : "border-[var(--border-color)] bg-[var(--bg-page)] text-[var(--text-muted)]"
                           }`}
                         >
@@ -781,7 +781,7 @@ export function TechnicianPortalClient({
                           onClick={() => toggleArr(skills, setSkills, s.slug)}
                           className={`rounded-full border px-3 py-1.5 text-xs font-medium ${
                             active
-                              ? "border-[#5B14E6] bg-[#5B14E6] text-white"
+                              ? "border-orange-500 bg-orange-500 text-white"
                               : "border-[var(--border-color)] bg-[var(--bg-page)] text-[var(--text-muted)]"
                           }`}
                         >

@@ -14,7 +14,7 @@ export default function AboutPage() {
       {/* Intro Hero */}
       <section className="grid grid-cols-1 items-center gap-8 rounded-3xl border border-[var(--border-color)] bg-linear-to-br from-[var(--bg-subtle)] to-[var(--bg-surface)] p-6 sm:p-10 lg:grid-cols-12">
         <div className="lg:col-span-7">
-          <p className="text-xs font-bold tracking-wider text-[#5B14E6] uppercase dark:text-violet-300">
+          <p className="text-xs font-bold tracking-wider text-orange-500 uppercase dark:text-sky-200">
             {t.nav.about} • RABBIT SERVICE
           </p>
           <h1 className="font-display mt-2 text-3xl font-bold text-[var(--text-primary)] sm:text-4xl">
@@ -26,7 +26,7 @@ export default function AboutPage() {
               en: "Rabbit Service is a professional Home Maintenance & Property Solutions company serving residential, commercial and newly constructed properties. We provide new installations, construction-related technical works, renovation, interior solutions, cleaning, shifting, repairs and routine maintenance—all under one roof.",
             })}
           </p>
-          <p className="mt-3 text-sm font-bold text-[#5B14E6] dark:text-violet-300">
+          <p className="mt-3 text-sm font-bold text-orange-500 dark:text-sky-200">
             One Call. Complete Property Solutions.
           </p>
         </div>
@@ -44,10 +44,10 @@ export default function AboutPage() {
       {/* Mission, Vision, Commitment */}
       <section className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
         <div className="rounded-2xl border border-[var(--border-color)] bg-[var(--bg-surface)] p-6">
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--bg-subtle)] text-[#5B14E6] dark:text-violet-300">
+          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--bg-subtle)] text-orange-500 dark:text-sky-200">
             <Target className="h-5 w-5" aria-hidden="true" />
           </div>
-          <p className="mt-4 text-xs font-bold tracking-wider text-[#5B14E6] uppercase dark:text-violet-300">
+          <p className="mt-4 text-xs font-bold tracking-wider text-orange-500 uppercase dark:text-sky-200">
             OUR MISSION • OUR PURPOSE
           </p>
           <h2 className="font-display mt-1 text-xl font-bold text-[var(--text-primary)]">
@@ -62,10 +62,10 @@ export default function AboutPage() {
         </div>
 
         <div className="rounded-2xl border border-[var(--border-color)] bg-[var(--bg-surface)] p-6">
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--bg-subtle)] text-[#5B14E6] dark:text-violet-300">
+          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--bg-subtle)] text-orange-500 dark:text-sky-200">
             <Eye className="h-5 w-5" aria-hidden="true" />
           </div>
-          <p className="mt-4 text-xs font-bold tracking-wider text-[#5B14E6] uppercase dark:text-violet-300">
+          <p className="mt-4 text-xs font-bold tracking-wider text-orange-500 uppercase dark:text-sky-200">
             OUR VISION • OUR FUTURE
           </p>
           <h2 className="font-display mt-1 text-xl font-bold text-[var(--text-primary)]">
@@ -80,10 +80,10 @@ export default function AboutPage() {
         </div>
 
         <div className="rounded-2xl border border-[var(--border-color)] bg-[var(--bg-surface)] p-6">
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--bg-subtle)] text-[#5B14E6] dark:text-violet-300">
+          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--bg-subtle)] text-orange-500 dark:text-sky-200">
             <HeartHandshake className="h-5 w-5" aria-hidden="true" />
           </div>
-          <p className="mt-4 text-xs font-bold tracking-wider text-[#5B14E6] uppercase dark:text-violet-300">
+          <p className="mt-4 text-xs font-bold tracking-wider text-orange-500 uppercase dark:text-sky-200">
             OUR COMMITMENT • OUR PROMISE
           </p>
           <h2 className="font-display mt-1 text-xl font-bold text-[var(--text-primary)]">
@@ -105,7 +105,7 @@ export default function AboutPage() {
       >
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <div className="inline-flex items-center gap-2 rounded-full bg-violet-500/20 px-3.5 py-1 text-xs font-semibold text-violet-300">
+            <div className="inline-flex items-center gap-2 rounded-full bg-sky-400/20 px-3.5 py-1 text-xs font-semibold text-sky-200">
               <ShieldCheck className="h-4 w-4" aria-hidden="true" />
               <span>5-DAY FREE SERVICE GUARANTEE</span>
             </div>
@@ -118,7 +118,7 @@ export default function AboutPage() {
             <ul className="mt-5 space-y-2.5 text-sm text-slate-200">
               {SITE_CONFIG.guarantee.terms.map((term, i) => (
                 <li key={i} className="flex items-start gap-2.5">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-violet-400" aria-hidden="true" />
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-sky-200" aria-hidden="true" />
                   <span>{pick(term)}</span>
                 </li>
               ))}

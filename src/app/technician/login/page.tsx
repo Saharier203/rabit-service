@@ -62,7 +62,7 @@ export default function TechnicianLoginPage() {
       <div className="w-full max-w-md rounded-3xl border border-[var(--border-color)] bg-[var(--bg-surface)] p-7 shadow-xl sm:p-9">
         <div className="flex items-center justify-center gap-2.5">
           <Image
-            src="/images/logo-icon.jpeg"
+            src="/images/logo-icon-orange.png"
             alt="Rabbit Service"
             width={40}
             height={40}
@@ -91,10 +91,10 @@ export default function TechnicianLoginPage() {
         </div>
 
         {SITE_CONFIG.isDemo && (
-          <div className="mt-4 rounded-2xl border border-[#5B14E6]/25 bg-[var(--bg-subtle)] p-3.5 text-xs">
+          <div className="mt-4 rounded-2xl border border-orange-500/25 bg-[var(--bg-subtle)] p-3.5 text-xs">
             <div className="flex items-center justify-between gap-2">
               <div>
-                <p className="font-bold text-[#5B14E6] dark:text-violet-300">
+                <p className="font-bold text-orange-500 dark:text-sky-200">
                   {pick({ bn: "ডেমো টেকনিশিয়ান অ্যাকাউন্ট", en: "Demo Technician Account" })}
                 </p>
                 <p className="mt-0.5 text-[var(--text-muted)]">
@@ -104,7 +104,7 @@ export default function TechnicianLoginPage() {
               <button
                 type="button"
                 onClick={fillDemoCredentials}
-                className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-[#5B14E6] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#490ec2]"
+                className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-orange-500 px-3 py-1.5 text-xs font-semibold text-white hover:bg-orange-600"
               >
                 <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>{pick({ bn: "অটো ফিল", en: "Auto-Fill" })}</span>
@@ -182,14 +182,14 @@ export default function TechnicianLoginPage() {
         <div className="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-color)] pt-4 text-xs">
           <Link
             href="/"
-            className="inline-flex items-center gap-1 text-[var(--text-muted)] hover:text-[#5B14E6]"
+            className="inline-flex items-center gap-1 text-[var(--text-muted)] hover:text-orange-500"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
             <span>{pick({ bn: "হোম পেজ", en: "Home" })}</span>
           </Link>
           <Link
             href="/technician/apply"
-            className="font-semibold text-[#5B14E6] hover:underline dark:text-violet-300"
+            className="font-semibold text-orange-500 hover:underline dark:text-sky-200"
           >
             {pick({ bn: "নতুন টেকনিশিয়ান? আবেদন করুন", en: "Become a Technician →" })}
           </Link>

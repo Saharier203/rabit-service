@@ -60,7 +60,7 @@ function Eyebrow({ text }: { text: string }) {
 
 function SectionTitle({ text }: { text: string }) {
   return (
-    <h2 className="font-display mt-1 text-[32px] leading-[38px] font-extrabold text-zinc-900 sm:text-[40px] sm:leading-[45px]">
+    <h2 className="font-display mt-1 text-[32px] leading-[38px] font-extrabold text-zinc-900 dark:text-zinc-50 sm:text-[40px] sm:leading-[45px]">
       {text}
     </h2>
   );
@@ -267,22 +267,15 @@ export default function HomePage() {
   ];
 
   return (
-    <div className="bg-white">
+    <div className="bg-white dark:bg-zinc-900">
       {/* ============ HERO ============ */}
-      <section
-        id="home-hero"
-        className="relative"
-        style={{
-          background:
-            "linear-gradient(115deg, var(--color-white) 55%, color-mix(in srgb, var(--color-orange-50) 80%, var(--color-white)) 55%)",
-        }}
-      >
+      <section id="home-hero" className="hero-bg relative">
         <div className={`${containerClass} grid gap-8 pt-16 pb-14 sm:gap-10 lg:grid-cols-2 lg:items-center lg:pb-[190px]`}>
           <div>
             <p className="text-base leading-7 font-bold tracking-wide text-orange-500">
               {pick({ bn: "ঢাকায় বিশ্বস্ত হোম সার্ভিস", en: "Trusted Home Service in Dhaka" })}
             </p>
-            <h1 className="font-display mt-3 max-w-[570px] text-4xl leading-[44px] font-extrabold text-zinc-900 sm:leading-[58.24px] md:text-5xl">
+            <h1 className="font-display mt-3 max-w-[570px] text-4xl leading-[44px] font-extrabold text-zinc-900 dark:text-zinc-50 sm:leading-[58.24px] md:text-5xl">
               {locale === "bn" ? (
                 <>
                   মাত্র <span className="text-orange-500">২ ঘণ্টায়</span> আপনার দরজায় দক্ষ মিস্ত্রি
@@ -294,7 +287,7 @@ export default function HomePage() {
                 </>
               )}
             </h1>
-            <p className="mt-4 max-w-[620px] text-base leading-7 text-gray-600 sm:text-lg sm:leading-8">
+            <p className="mt-4 max-w-[620px] text-base leading-7 text-gray-600 dark:text-zinc-400 sm:text-lg sm:leading-8">
               {pick({
                 bn: "ইলেকট্রিক্যাল থেকে এসি, প্লাম্বিং থেকে ইনস্টলেশন—যাচাইকৃত মিস্ত্রি, স্বচ্ছ দাম ও ৭ দিনের নিশ্চয়তা।",
                 en: "From electrical to AC, plumbing to installation—verified technicians, transparent pricing, and a 7-day guarantee.",
@@ -318,7 +311,7 @@ export default function HomePage() {
               </Link>
             </div>
 
-            <div className="mt-7 flex flex-wrap items-center gap-2 text-base leading-6 font-semibold text-cyan-900">
+            <div className="mt-7 flex flex-wrap items-center gap-2 text-base leading-6 font-semibold text-cyan-900 dark:text-sky-100">
               <span className="inline-flex items-center gap-2">
                 <ShieldCheck className="h-6 w-6" aria-hidden="true" />
                 {pick({ bn: "NID যাচাইকৃত মিস্ত্রি", en: "NID-Verified Technicians" })}
@@ -356,7 +349,7 @@ export default function HomePage() {
                 value={quickService}
                 onChange={(e) => setQuickService(e.target.value)}
                 aria-label={pick({ bn: "সার্ভিস বেছে নিন", en: "Select a service" })}
-                className="h-14 w-full appearance-none rounded-xl border border-stone-200 bg-white px-[18px] pr-10 text-[17px] text-zinc-900 outline-none focus:border-orange-500"
+                className="h-14 w-full appearance-none rounded-xl border border-stone-200 dark:border-white/10 bg-white dark:bg-zinc-900 px-[18px] pr-10 text-[17px] text-zinc-900 dark:text-zinc-50 outline-none focus:border-orange-500"
               >
                 <option value="">
                   {pick({ bn: "সার্ভিস বেছে নিন", en: "Select a service" })}
@@ -368,7 +361,7 @@ export default function HomePage() {
                 ))}
               </select>
               <ChevronDown
-                className="pointer-events-none absolute top-1/2 right-3.5 h-5 w-5 -translate-y-1/2 text-zinc-900"
+                className="pointer-events-none absolute top-1/2 right-3.5 h-5 w-5 -translate-y-1/2 text-zinc-900 dark:text-zinc-50"
                 aria-hidden="true"
               />
             </div>
@@ -378,7 +371,7 @@ export default function HomePage() {
                 value={quickArea}
                 onChange={(e) => setQuickArea(e.target.value)}
                 aria-label={pick({ bn: "এলাকা বেছে নিন", en: "Select an area" })}
-                className="h-14 w-full appearance-none rounded-xl border border-stone-200 bg-white px-[18px] pr-10 text-[17px] text-zinc-900 outline-none focus:border-orange-500"
+                className="h-14 w-full appearance-none rounded-xl border border-stone-200 dark:border-white/10 bg-white dark:bg-zinc-900 px-[18px] pr-10 text-[17px] text-zinc-900 dark:text-zinc-50 outline-none focus:border-orange-500"
               >
                 <option value="">
                   {pick({ bn: "এলাকা বেছে নিন", en: "Select an area" })}
@@ -390,7 +383,7 @@ export default function HomePage() {
                 ))}
               </select>
               <ChevronDown
-                className="pointer-events-none absolute top-1/2 right-3.5 h-5 w-5 -translate-y-1/2 text-zinc-900"
+                className="pointer-events-none absolute top-1/2 right-3.5 h-5 w-5 -translate-y-1/2 text-zinc-900 dark:text-zinc-50"
                 aria-hidden="true"
               />
             </div>
@@ -407,7 +400,7 @@ export default function HomePage() {
       </section>
 
       {/* ============ STATS ============ */}
-      <section className="bg-white pt-12 pb-[38px] lg:pt-[150px]">
+      <section className="bg-white dark:bg-zinc-900 pt-12 pb-[38px] lg:pt-[150px]">
         <div className={containerClass}>
           <div className="grid grid-cols-2 lg:grid-cols-4">
             {stats.map((stat, i) => {
@@ -416,14 +409,14 @@ export default function HomePage() {
                 <div
                   key={i}
                   className={`px-4 py-[5px] sm:px-6 ${
-                    i < stats.length - 1 ? "border-r border-stone-200" : ""
-                  } ${i === 1 ? "border-r-0 lg:border-r" : ""} ${i === 2 ? "border-r border-stone-200" : ""}`}
+                    i < stats.length - 1 ? "border-r border-stone-200 dark:border-white/10" : ""
+                  } ${i === 1 ? "border-r-0 lg:border-r" : ""} ${i === 2 ? "border-r border-stone-200 dark:border-white/10" : ""}`}
                 >
                   <Icon className="h-6 w-6 text-orange-500" aria-hidden="true" />
-                  <p className="font-display mt-2 text-2xl leading-6 font-bold text-zinc-900">
+                  <p className="font-display mt-2 text-2xl leading-6 font-bold text-zinc-900 dark:text-zinc-50">
                     {pick(stat.value)}
                   </p>
-                  <p className="mt-1 text-sm leading-[23px] text-gray-600">{pick(stat.label)}</p>
+                  <p className="mt-1 text-sm leading-[23px] text-gray-600 dark:text-zinc-400">{pick(stat.label)}</p>
                 </div>
               );
             })}
@@ -432,11 +425,11 @@ export default function HomePage() {
       </section>
 
       {/* ============ SERVICES ============ */}
-      <section className="bg-white py-16 lg:py-20">
+      <section className="bg-white dark:bg-zinc-900 py-16 lg:py-20">
         <div className={containerClass}>
           <Eyebrow text={pick({ bn: "আমাদের সার্ভিস", en: "Our Services" })} />
           <SectionTitle text={pick({ bn: "ঘরের সব কাজ, এক ঠিকানায়", en: "All Home Work, One Address" })} />
-          <p className="mt-4 max-w-[680px] text-lg leading-[30px] text-gray-600">
+          <p className="mt-4 max-w-[680px] text-lg leading-[30px] text-gray-600 dark:text-zinc-400">
             {pick({
               bn: "প্রতিটি কাজে অভিজ্ঞ ও পরিচয় যাচাইকৃত মিস্ত্রি পাঠানো হয়।",
               en: "Experienced, identity-verified technicians are sent for every job.",
@@ -449,15 +442,15 @@ export default function HomePage() {
               return (
                 <article
                   key={card.href + card.priceBdt}
-                  className="flex flex-col rounded-[18px] border border-stone-200 bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_rgba(15,76,92,0.10)]"
+                  className="flex flex-col rounded-[18px] border border-stone-200 dark:border-white/10 bg-white dark:bg-zinc-900 p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_rgba(15,76,92,0.10)]"
                 >
-                  <div className="flex h-[50px] w-[50px] items-center justify-center rounded-[14px] bg-red-100/80">
+                  <div className="flex h-[50px] w-[50px] items-center justify-center rounded-[14px] bg-red-100/80 dark:bg-orange-500/15">
                     <Icon className="h-6 w-6 text-orange-500" aria-hidden="true" />
                   </div>
-                  <h3 className="font-display mt-4 text-[22px] leading-[25px] font-bold text-zinc-900">
+                  <h3 className="font-display mt-4 text-[22px] leading-[25px] font-bold text-zinc-900 dark:text-zinc-50">
                     {pick(card.title)}
                   </h3>
-                  <p className="mt-2 flex-1 text-[17px] leading-[28px] text-gray-600">
+                  <p className="mt-2 flex-1 text-[17px] leading-[28px] text-gray-600 dark:text-zinc-400">
                     {pick(card.description)}
                   </p>
                   <p className="mt-4 text-[17px] leading-[28px] font-bold text-orange-500">
@@ -480,7 +473,7 @@ export default function HomePage() {
       </section>
 
       {/* ============ HOW IT WORKS ============ */}
-      <section className="bg-orange-50/80 py-16 lg:py-20">
+      <section className="bg-orange-50/80 dark:bg-white/5 py-16 lg:py-20">
         <div className={containerClass}>
           <Eyebrow text={pick({ bn: "কীভাবে কাজ হয়", en: "How It Works" })} />
           <SectionTitle text={pick({ bn: "চার ধাপে নিশ্চিন্ত সমাধান", en: "Peace of Mind in Four Steps" })} />
@@ -496,10 +489,10 @@ export default function HomePage() {
                   <div className="font-display relative z-10 flex h-14 w-14 items-center justify-center rounded-full bg-orange-500 text-lg font-bold text-white">
                     {pick(step.num)}
                   </div>
-                  <h3 className="font-display mt-[22px] text-[22px] leading-[25px] font-bold text-zinc-900">
+                  <h3 className="font-display mt-[22px] text-[22px] leading-[25px] font-bold text-zinc-900 dark:text-zinc-50">
                     {pick(step.title)}
                   </h3>
-                  <p className="mt-2 text-[17px] leading-[28px] text-gray-600">
+                  <p className="mt-2 text-[17px] leading-[28px] text-gray-600 dark:text-zinc-400">
                     {pick(step.description)}
                   </p>
                 </div>
@@ -529,7 +522,7 @@ export default function HomePage() {
           </p>
           <Link
             href="/about#guarantee"
-            className="mt-7 inline-flex min-h-[46px] items-center justify-center rounded-xl bg-white px-5 py-2.5 text-[17px] font-semibold text-cyan-900 transition-colors hover:bg-orange-50/80"
+            className="mt-7 inline-flex min-h-[46px] items-center justify-center rounded-xl bg-white dark:bg-zinc-900 px-5 py-2.5 text-[17px] font-semibold text-cyan-900 dark:text-sky-100 transition-colors hover:bg-orange-50/80 dark:hover:bg-white/10"
           >
             {pick({ bn: "পূর্ণ শর্ত দেখুন", en: "View Full Terms" })}
           </Link>
@@ -537,7 +530,7 @@ export default function HomePage() {
       </section>
 
       {/* ============ PRICE ESTIMATOR ============ */}
-      <section className="bg-white py-16 lg:py-20">
+      <section className="bg-white dark:bg-zinc-900 py-16 lg:py-20">
         <div className={containerClass}>
           <PriceEstimator />
         </div>
@@ -550,7 +543,7 @@ export default function HomePage() {
       <CoverageMapSection />
 
       {/* ============ REVIEWS (placeholder per reference) ============ */}
-      <section className="bg-orange-50/80 py-16 lg:py-20">
+      <section className="bg-orange-50/80 dark:bg-white/5 py-16 lg:py-20">
         <div className={containerClass}>
           <Eyebrow text={pick({ bn: "গ্রাহকের কথা", en: "Customer Words" })} />
           <SectionTitle
@@ -559,7 +552,7 @@ export default function HomePage() {
               en: "Real customer reviews coming soon",
             })}
           />
-          <p className="mt-4 max-w-[980px] text-[17px] leading-[28px] text-gray-600">
+          <p className="mt-4 max-w-[980px] text-[17px] leading-[28px] text-gray-600 dark:text-zinc-400">
             {pick({
               bn: "আমরা কোনো ভুয়া রিভিউ প্রকাশ করি না। সেবা নিয়ে থাকলে আপনার সত্য অভিজ্ঞতা আমাদের জানান।",
               en: "We don't publish fake reviews. If you've taken our service, share your real experience with us.",
@@ -575,7 +568,7 @@ export default function HomePage() {
       </section>
 
       {/* ============ FAQ ============ */}
-      <section className="bg-white py-16 lg:py-20">
+      <section className="bg-white dark:bg-zinc-900 py-16 lg:py-20">
         <div className={containerClass}>
           <Eyebrow text={t.home.faqEyebrow} />
           <SectionTitle text={t.home.faqTitle} />
@@ -605,7 +598,7 @@ export default function HomePage() {
           <div className="flex flex-wrap items-center gap-3.5">
             <a
               href={SITE_CONFIG.contact.phoneHref}
-              className="inline-flex min-h-[46px] items-center justify-center gap-[9px] rounded-xl bg-white px-5 py-2.5 text-[17px] font-semibold text-cyan-900 transition-colors hover:bg-orange-50/80"
+              className="inline-flex min-h-[46px] items-center justify-center gap-[9px] rounded-xl bg-white dark:bg-zinc-900 px-5 py-2.5 text-[17px] font-semibold text-cyan-900 dark:text-sky-100 transition-colors hover:bg-orange-50/80 dark:hover:bg-white/10"
             >
               <Phone className="h-5 w-5" aria-hidden="true" />
               {pick({ bn: "কল করুন", en: "Call Now" })}

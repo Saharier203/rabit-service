@@ -49,11 +49,11 @@ export function CoverageMapSection() {
   }, []);
 
   return (
-    <section ref={sectionRef} className="bg-white py-16 lg:py-20">
+    <section ref={sectionRef} className="bg-white dark:bg-zinc-900 py-16 lg:py-20">
       <div className="mx-auto grid w-full max-w-[1180px] grid-cols-1 items-start gap-10 px-4 sm:px-6 lg:grid-cols-2">
         {/* Left: Map card (peach frame, white location bar) */}
-        <div className="rounded-3xl bg-orange-50/80 p-6">
-          <div className="relative h-[300px] overflow-hidden rounded-2xl bg-sky-100 sm:h-[340px]">
+        <div className="rounded-3xl bg-orange-50/80 dark:bg-white/5 p-6">
+          <div className="relative h-[300px] overflow-hidden rounded-2xl bg-sky-100 dark:bg-zinc-800 sm:h-[340px]">
             <AnimatePresence mode="wait">
               <motion.iframe
                 key={selectedArea.en}
@@ -93,12 +93,12 @@ export function CoverageMapSection() {
             )}
           </div>
 
-          <div className="mt-4 flex items-center justify-between gap-3 rounded-[14px] bg-white px-[18px] py-[13px] shadow-[0_16px_40px_rgba(15,76,92,0.10)]">
-            <span className="inline-flex items-center gap-[9px] text-[17px] font-bold text-zinc-900">
+          <div className="mt-4 flex items-center justify-between gap-3 rounded-[14px] bg-white dark:bg-zinc-900 px-[18px] py-[13px] shadow-[0_16px_40px_rgba(15,76,92,0.10)]">
+            <span className="inline-flex items-center gap-[9px] text-[17px] font-bold text-zinc-900 dark:text-zinc-50">
               <MapPin className="h-[18px] w-[18px] text-orange-500" aria-hidden="true" />
               {pick(selectedArea)}
             </span>
-            <span className="text-right text-sm text-gray-600">
+            <span className="text-right text-sm text-gray-600 dark:text-zinc-400">
               {pick({
                 bn: "এই এলাকায় ২ ঘণ্টায় পৌঁছাই",
                 en: "We reach this area in 2 hours",
@@ -112,10 +112,10 @@ export function CoverageMapSection() {
           <p className="text-[17px] font-bold tracking-[0.04em] text-orange-500">
             {pick({ bn: "সেবা এলাকা", en: "Service Area" })}
           </p>
-          <h2 className="font-display mt-1 text-[32px] leading-[38px] font-extrabold text-zinc-900 sm:text-[40px] sm:leading-[45px]">
+          <h2 className="font-display mt-1 text-[32px] leading-[38px] font-extrabold text-zinc-900 dark:text-zinc-50 sm:text-[40px] sm:leading-[45px]">
             {pick({ bn: "ঢাকার কাছেই আছি", en: "Close to You in Dhaka" })}
           </h2>
-          <p className="mt-4 text-lg leading-[30px] text-gray-600">
+          <p className="mt-4 text-lg leading-[30px] text-gray-600 dark:text-zinc-400">
             {pick({ bn: "আপনার এলাকা বেছে দেখুন।", en: "Select your area to see it on the map." })}
           </p>
 
@@ -131,7 +131,7 @@ export function CoverageMapSection() {
                   className={`inline-flex min-h-[46px] items-center justify-center rounded-xl px-5 py-2.5 text-[17px] font-semibold transition-colors ${
                     active
                       ? "bg-orange-500 text-white"
-                      : "border border-stone-200 bg-white text-cyan-900 hover:bg-orange-50/80"
+                      : "border border-stone-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-cyan-900 dark:text-sky-100 hover:bg-orange-50/80 dark:hover:bg-white/10"
                   }`}
                 >
                   {pick(area)}

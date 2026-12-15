@@ -1,12 +1,12 @@
-/* Rabbit Service – Hero Background Scene (brand #5b14e6)
+/* Rabbit Service – Hero Background Scene (brand #FF6900)
    হিরো সেকশনের ব্যাকগ্রাউন্ডের অংশ: ফ্রেম/কার্ড নেই, রাতের আকাশের সাথে মিশে থাকে। */
 
 /* হিরো সেকশনে এই ক্লাস দিন (ব্যাকগ্রাউন্ড ছবি ও ওভারলে সরিয়ে) */
 .hcb-hero{
   position:relative; overflow:hidden; isolation:isolate;
   background:
-    radial-gradient(70% 60% at 80% 70%, rgba(91,20,230,.38) 0%, rgba(91,20,230,0) 70%),
-    radial-gradient(120% 90% at 50% 0%, #3a0fa3 0%, #1b0750 55%, #0e0330 100%);
+    radial-gradient(70% 60% at 80% 70%, rgba(249,115,22,.38) 0%, rgba(91,20,230,0) 70%),
+    radial-gradient(120% 90% at 50% 0%, #0F4C5C 0%, #164A58 55%, #083344 100%);
 }
 /* হিরোর বাকি কনটেন্ট এই ক্লাসে রাখুন যাতে অ্যানিমেশনের ওপরে থাকে */
 .hcb-content{position:relative; z-index:2}
@@ -21,7 +21,7 @@
   .hcb-root{position:absolute; inset:0; aspect-ratio:auto}
   .hcb-box{inset:auto 0 var(--hcb-bottom,96px) 0; height:min(var(--hcb-h,68%),25vw)}
 }
-/* Rabbit Service – Hero scene (brand #5b14e6). গাড়ি ঢোকে → ঘরের সামনে থামে → স্থির থাকে */
+/* Rabbit Service – Hero scene (brand #FF6900). গাড়ি ঢোকে → ঘরের সামনে থামে → স্থির থাকে */
 @keyframes hcb-in{from{opacity:0}to{opacity:1}}
 
 .hcb-star{animation:hcb-tw 2.4s ease-in-out infinite}
@@ -62,7 +62,7 @@
 .hcb-hand-s{transform-origin:758px 190px; animation:hcb-hand 12s linear infinite}
 @keyframes hcb-hand{to{transform:rotate(360deg)}}
 .hcb-window{animation:hcb-glow var(--hcb-t) ease-out forwards}
-@keyframes hcb-glow{0%,78%{fill:#2a1670}100%{fill:#ffd88a}}
+@keyframes hcb-glow{0%,78%{fill:#164A58}100%{fill:#ffd88a}}
 .hcb-badge{opacity:0; transform:scale(.4); transform-box:fill-box; transform-origin:center; animation:hcb-badge .5s calc(var(--hcb-t) - .1s) cubic-bezier(.2,1.6,.4,1) forwards}
 @keyframes hcb-badge{to{opacity:1; transform:scale(1)}}
 .hcb-check{stroke-dasharray:60; stroke-dashoffset:60; animation:hcb-draw .5s calc(var(--hcb-t) + .1s) ease-out forwards}

@@ -56,7 +56,7 @@ export default function AdminLoginPage() {
         {/* Brand */}
         <div className="flex items-center justify-center gap-2.5">
           <Image
-            src="/images/logo-icon.jpeg"
+            src="/images/logo-icon-orange.png"
             alt="Rabbit Service"
             width={40}
             height={40}
@@ -150,7 +150,7 @@ export default function AdminLoginPage() {
         </form>
 
         <div className="mt-6 text-center">
-          <Link href="/" className="text-xs font-medium text-[var(--text-muted)] hover:text-[#5B14E6]">
+          <Link href="/" className="text-xs font-medium text-[var(--text-muted)] hover:text-orange-500">
             ← {t.nav.home}
           </Link>
         </div>

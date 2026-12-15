@@ -59,7 +59,7 @@ src/
     env.ts, validation/booking.ts (zod schemas, CSV escape), security/booking-security.ts (tracking hash, rate limit)
     auth/ (next-auth + scrypt password), technician/ (store/session), google-sheets/repository.ts (bookings persistence)
   types/      booking.ts (PropertyType, BookingStatus, ServiceItem…), technician.ts
-public/images/  logo-icon.jpeg (purple logo — see .logo-brand-o), service photos, solutions-*.jpg
+public/images/  logo-icon-orange.png (brand orange logo), service photos, solutions-*.jpg
 ```
 
 Path alias: `@/` → `src/` (see `tsconfig.json` / `vite`-style config in `next.config.ts`).
@@ -141,11 +141,11 @@ The homepage was rebuilt to match a Figma reference exactly (orange/teal, Bengal
 
 ## Design tokens (reference)
 
-- Colors (exact Tailwind palette from Figma export): `orange-500` (hover `orange-600`), `cyan-900` (hover `cyan-950`), peach bg `orange-50/80` (80% tint), light teal `sky-100`, border `stone-200`, ink `zinc-900`, muted `gray-600`, peach chip `red-100/80`, verified `green-800`/`green-100`. Homepage logo is `public/images/logo-icon-orange.png` (pixel-recolored to exact `orange-500` #FF6900; header/footer only — admin/technician keep purple `logo-icon.jpeg`). Quick-booking card is absolute-overlap on lg with hero `lg:pb-[190px]` so it never covers the hero buttons.
+- Colors (exact Tailwind palette from Figma export): `orange-500` (hover `orange-600`), `cyan-900` (hover `cyan-950`), peach bg `orange-50/80` (80% tint), light teal `sky-100`, border `stone-200`, ink `zinc-900`, muted `gray-600`, peach chip `red-100/80`, verified `green-800`/`green-100`. Brand accents are orange; supporting dark/light surfaces are cyan/sky. The logo is `public/images/logo-icon-orange.png` (`#FF6900`) across the whole app. Quick-booking card is absolute-overlap on lg with hero `lg:pb-[190px]` so it never covers the hero buttons.
 - Fonts: headings `Baloo Da 2` via `.font-display` (var `--font-baloo-da`), body `Hind Siliguri` (default body font). Loaded in `src/app/layout.tsx`.
 - Layout: container `max-w-[1180px] px-4 sm:px-6`; section padding typically `py-[88px]`; eyebrow = 17px bold orange `tracking-[0.04em]`; H2 = Baloo 40px/45px extrabold ink.
-- Logo asset is purple-on-white → class `.logo-brand-o` hue-rotates it orange (in `globals.css`); apply to logo `<Image>`s.
-- CSS vars mirror tokens: `--brand-primary: #ff5a1f; --border-color: #ece6e0; --text-primary: #15181e; --text-muted: #5a6470` etc. Note: many older inner pages still use purple `#5B14E6` literals — homepage/header/footer use explicit ref hexes.
+- Logo asset is orange-on-white; apply `public/images/logo-icon-orange.png` directly to logo `<Image>` elements.
+- CSS vars mirror tokens: `--brand-primary: #ff5a1f; --border-color: #ece6e0; --text-primary: #15181e; --text-muted: #5a6470` etc. UI accents use orange, with cyan/sky for secondary surfaces.
 
 ## Conventions & gotchas
 

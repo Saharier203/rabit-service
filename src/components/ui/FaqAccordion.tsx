@@ -19,7 +19,7 @@ export function FaqAccordion({ items }: { items: FaqItem[] }) {
       {items.map((item, idx) => {
         const isOpen = openIndex === idx;
         return (
-          <div key={idx} className="border-b border-stone-200">
+          <div key={idx} className="border-b border-stone-200 dark:border-white/10">
             <h3 className="m-0 p-0">
               <button
                 type="button"
@@ -29,20 +29,20 @@ export function FaqAccordion({ items }: { items: FaqItem[] }) {
                 aria-controls={`faq-a-${idx}`}
                 onClick={() => setOpenIndex(isOpen ? null : idx)}
               >
-                <span className="text-[17px] leading-[28px] font-semibold text-zinc-900">
+                <span className="text-[17px] leading-[28px] font-semibold text-zinc-900 dark:text-zinc-50">
                   {pick(item.q)}
                 </span>
                 <ChevronDown
                   aria-hidden="true"
                   className={`h-6 w-6 shrink-0 transition-transform duration-300 ${
-                    isOpen ? "rotate-180 text-orange-500" : "text-zinc-900"
+                    isOpen ? "rotate-180 text-orange-500" : "text-zinc-900 dark:text-zinc-50"
                   }`}
                 />
               </button>
             </h3>
             {isOpen && (
               <div id={`faq-a-${idx}`} role="region" aria-labelledby={`faq-q-${idx}`}>
-                <p className="pr-10 pb-[38px] text-[17px] leading-[28px] text-gray-600">
+                <p className="pr-10 pb-[38px] text-[17px] leading-[28px] text-gray-600 dark:text-zinc-400">
                   {pick(item.a)}
                 </p>
               </div>

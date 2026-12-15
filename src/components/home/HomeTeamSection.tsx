@@ -40,14 +40,14 @@ export function HomeTeamSection() {
   const featured = DEMO_TEAM_MEMBERS.slice(0, 4);
 
   return (
-    <section className="bg-orange-50/80 py-16 lg:py-20">
+    <section className="bg-orange-50/80 dark:bg-white/5 py-16 lg:py-20">
       <div className="mx-auto w-full max-w-[1180px] px-4 sm:px-6">
         <div className="mb-[42px] flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="text-[17px] font-bold tracking-[0.04em] text-orange-500">
               {pick({ bn: "বিশেষজ্ঞ টিম", en: "Expert Team" })}
             </p>
-            <h2 className="font-display mt-1 text-[32px] leading-[38px] font-extrabold text-zinc-900 sm:text-[40px] sm:leading-[45px]">
+            <h2 className="font-display mt-1 text-[32px] leading-[38px] font-extrabold text-zinc-900 dark:text-zinc-50 sm:text-[40px] sm:leading-[45px]">
               {pick({ bn: "যাঁদের হাতে আপনার ঘর", en: "In Whose Hands Your Home Is" })}
             </h2>
           </div>
@@ -74,7 +74,7 @@ export function HomeTeamSection() {
             return (
               <article
                 key={member.id}
-                className="overflow-hidden rounded-[18px] border border-stone-200 bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_rgba(15,76,92,0.10)]"
+                className="overflow-hidden rounded-[18px] border border-stone-200 dark:border-white/10 bg-white dark:bg-zinc-900 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_rgba(15,76,92,0.10)]"
               >
                 {/* Teal header */}
                 <div className="flex items-center gap-[13px] bg-cyan-900 px-6 py-5 text-white">
@@ -91,7 +91,7 @@ export function HomeTeamSection() {
 
                 <div className="p-6">
                   {/* Verified pill */}
-                  <span className="inline-flex items-center gap-[5px] rounded-full bg-green-100 px-2.5 py-1 text-sm font-semibold text-green-800">
+                  <span className="inline-flex items-center gap-[5px] rounded-full bg-green-100 dark:bg-green-500/15 px-2.5 py-1 text-sm font-semibold text-green-800 dark:text-green-400">
                     <BadgeCheck className="h-4 w-4" aria-hidden="true" />
                     {pick({ bn: "যাচাইকৃত", en: "Verified" })}
                   </span>
@@ -101,14 +101,14 @@ export function HomeTeamSection() {
                     {skills.map((skill, sIdx) => (
                       <span
                         key={sIdx}
-                        className="rounded-full bg-red-100/80 px-[9px] py-1 text-[13px] leading-[21px] font-medium text-orange-600"
+                        className="rounded-full bg-red-100/80 dark:bg-orange-500/15 px-[9px] py-1 text-[13px] leading-[21px] font-medium text-orange-600 dark:text-orange-400"
                       >
                         {pick(skill)}
                       </span>
                     ))}
                   </div>
 
-                  <p className="mt-4 text-[15px] leading-[25px] text-gray-600">
+                  <p className="mt-4 text-[15px] leading-[25px] text-gray-600 dark:text-zinc-400">
                     {locale === "bn"
                       ? `${fmtNum(experience)} বছরের অভিজ্ঞতা · ${firstTwoAreas}`
                       : `${fmtNum(experience)} years of experience · ${firstTwoAreas}`}
@@ -118,7 +118,7 @@ export function HomeTeamSection() {
                   <div className="mt-5 flex items-center gap-2">
                     <Link
                       href={`/team/${member.id}`}
-                      className="inline-flex min-h-[42px] flex-1 items-center justify-center rounded-xl border border-stone-200 bg-white px-2 py-2 text-[13px] font-semibold text-cyan-900 transition-colors hover:bg-orange-50/80"
+                      className="inline-flex min-h-[42px] flex-1 items-center justify-center rounded-xl border border-stone-200 dark:border-white/10 bg-white dark:bg-zinc-900 px-2 py-2 text-[13px] font-semibold text-cyan-900 dark:text-sky-100 transition-colors hover:bg-orange-50/80 dark:hover:bg-white/10"
                     >
                       {pick({ bn: "প্রোফাইল দেখুন", en: "View Profile" })}
                     </Link>

@@ -42,10 +42,10 @@ export function QuickFilterBar() {
     <section className="relative z-30 mx-auto -mt-4 max-w-6xl px-4 sm:-mt-8 sm:px-6 lg:px-8">
       <form
         onSubmit={handleSubmit}
-        className="flex flex-col gap-2.5 rounded-2xl border border-[#5B14E6]/35 bg-[#0E1428] bg-linear-to-r from-[#0E1428] via-[#1B143D] to-[#2B1768] p-3.5 shadow-2xl sm:gap-3 sm:p-5 lg:flex-row lg:items-center"
+        className="flex flex-col gap-2.5 rounded-2xl border border-orange-500/35 bg-cyan-900 bg-linear-to-r from-cyan-900 via-[#0F4C5C] to-[#164A58] p-3.5 shadow-2xl sm:gap-3 sm:p-5 lg:flex-row lg:items-center"
       >
         <div className="shrink-0 pr-2 text-white">
-          <p className="text-xs font-semibold tracking-wider text-violet-300 uppercase">
+          <p className="text-xs font-semibold tracking-wider text-sky-200 uppercase">
             {pick({ bn: "দ্রুত বুকিং", en: "Quick Booking" })}
           </p>
           <p className="font-display text-base font-bold sm:text-lg">
