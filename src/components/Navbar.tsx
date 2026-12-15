@@ -22,9 +22,8 @@ import { AppearanceToggle, LanguageToggle } from "@/components/ui/Toggles";
 
 /**
  * Glassmorphism sticky navbar (72px).
- * Over the dark hero (home, top): deep-violet glass.
- * After scrolling past the hero: white glass with a subtle shadow.
- * On inner pages / in dark mode it uses the light (or dark) glass variant.
+ * The hero is light (white), so the bar uses white glass with a subtle
+ * shadow everywhere — and the dark-glass variant in dark mode.
  */
 export function Navbar() {
   const pathname = usePathname();
@@ -32,39 +31,14 @@ export function Navbar() {
   const { theme } = useTheme();
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
-  const [pastHero, setPastHero] = useState(false);
 
-  const isHome = pathname === "/";
-  const onDarkHero = isHome && !pastHero;
-  const lightSurface = onDarkHero || theme === "dark";
+  const onDarkHero = false;
+  const lightSurface = theme === "dark";
 
   useEffect(() => {
     setDrawerOpen(false);
     setServicesOpen(false);
   }, [pathname]);
-
-  // Switch glass variant once the hero has scrolled out of view
-  useEffect(() => {
-    if (!isHome) {
-      setPastHero(true);
-      return;
-    }
-    const check = () => {
-      const hero = document.getElementById("home-hero");
-      if (hero) {
-        setPastHero(hero.getBoundingClientRect().bottom <= 80);
-      } else {
-        setPastHero(window.scrollY > 520);
-      }
-    };
-    check();
-    window.addEventListener("scroll", check, { passive: true });
-    window.addEventListener("resize", check);
-    return () => {
-      window.removeEventListener("scroll", check);
-      window.removeEventListener("resize", check);
-    };
-  }, [isHome, pathname]);
 
   // Escape key & background scroll lock for the mobile drawer
   useEffect(() => {
@@ -116,7 +90,7 @@ export function Navbar() {
       </div>
 
       <header
-        className="sticky top-0 z-40 h-[72px] transition-[background-color,border-color,box-shadow] duration-500"
+        className="sticky top-0 z-40 h-[72px] transition-[background-color,border-color,box-shadow,backdrop-filter] duration-500"
         style={
           onDarkHero
             ? {
@@ -127,18 +101,18 @@ export function Navbar() {
               }
             : theme === "dark"
               ? {
-                  background: "rgba(20, 16, 31, 0.82)",
-                  backdropFilter: "blur(16px)",
-                  WebkitBackdropFilter: "blur(16px)",
-                  borderBottom: "1px solid rgba(255, 255, 255, 0.08)",
-                  boxShadow: "0 8px 24px rgba(0, 0, 0, 0.25)",
+                  background: "linear-gradient(135deg, rgba(28, 22, 46, 0.62), rgba(20, 16, 31, 0.55))",
+                  backdropFilter: "blur(20px) saturate(160%)",
+                  WebkitBackdropFilter: "blur(20px) saturate(160%)",
+                  borderBottom: "1px solid rgba(255, 255, 255, 0.10)",
+                  boxShadow: "inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 8px 32px rgba(0, 0, 0, 0.28)",
                 }
               : {
-                  background: "rgba(255, 255, 255, 0.82)",
-                  backdropFilter: "blur(16px)",
-                  WebkitBackdropFilter: "blur(16px)",
-                  borderBottom: "1px solid var(--border-light)",
-                  boxShadow: "0 8px 24px rgba(15, 23, 42, 0.06)",
+                  background: "linear-gradient(135deg, rgba(255, 255, 255, 0.68), rgba(244, 243, 255, 0.52))",
+                  backdropFilter: "blur(20px) saturate(180%)",
+                  WebkitBackdropFilter: "blur(20px) saturate(180%)",
+                  borderBottom: "1px solid rgba(91, 52, 229, 0.10)",
+                  boxShadow: "inset 0 1px 0 rgba(255, 255, 255, 0.75), 0 8px 32px rgba(36, 20, 94, 0.08)",
                 }
         }
       >

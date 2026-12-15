@@ -100,3 +100,15 @@
 
   --color-red-100: #ede9fe;
 }
+
+/**
+ * Cliqsan-inspired landing page (`/landing`) tokens — scoped utilities only
+ * (bg-electric, text-coal, bg-mist, …); they don't affect existing pages.
+ */
+@theme {
+  --color-electric: #7c00ff;
+  --color-electric-hover: #6500d1;
+  --color-electric-soft: #f4ebff;
+  --color-coal: #111111;
+  --color-mist: #f8f9fa;
+}

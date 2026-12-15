@@ -12,16 +12,29 @@ export function RabbitServiceHeroGraphic({
       className={`relative aspect-[420/275] w-full max-w-[420px] select-none overflow-visible ${className}`}
     >
       <style>{`
-        @keyframes rabbitTruckDrive {
-          0%, 100% {
-            transform: translateX(0px);
+        /* Entrance only: on every page load the truck rolls in from the
+           left toward the house, settles with a tiny overshoot, then parks. */
+        @keyframes rabbitTruckArrive {
+          0% {
+            transform: translateX(-64px);
+            opacity: 0;
           }
-          50% {
-            transform: translateX(50px);
+          12% {
+            opacity: 1;
+          }
+          70% {
+            transform: translateX(3px);
+          }
+          85% {
+            transform: translateX(-1px);
+          }
+          100% {
+            transform: translateX(0px);
+            opacity: 1;
           }
         }
         .rabbit-truck-animate {
-          animation: rabbitTruckDrive 4s ease-in-out infinite;
+          animation: rabbitTruckArrive 1.8s cubic-bezier(0.22, 1, 0.36, 1) 0.25s backwards;
           transform-box: fill-box;
         }
         @media (prefers-reduced-motion: reduce) {
