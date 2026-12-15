@@ -85,11 +85,11 @@ export function Footer() {
             <div>
               <div className="flex items-center gap-3">
                 <Image
-                  src="/images/logo-icon.jpeg"
+                  src="/images/logo-icon-orange.png"
                   alt="Rabbit Service"
                   width={48}
                   height={48}
-                  className="logo-brand-o h-12 w-12 rounded-[10px] object-cover"
+                  className="h-12 w-12 rounded-[10px] object-cover"
                 />
                 <div className="leading-tight">
                   <span className="font-display block text-[21px] leading-[23px] font-bold text-stone-300">

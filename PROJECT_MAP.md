@@ -141,7 +141,7 @@ The homepage was rebuilt to match a Figma reference exactly (orange/teal, Bengal
 
 ## Design tokens (reference)
 
-- Colors (exact Tailwind palette from Figma export): `orange-500` (hover `orange-600`), `cyan-900` (hover `cyan-950`), peach bg `orange-50/80` (80% tint), light teal `sky-100`, border `stone-200`, ink `zinc-900`, muted `gray-600`, peach chip `red-100/80`, verified `green-800`/`green-100`. Logo uses `.logo-brand-o` hue-rotate to match `orange-500`. Quick-booking card is absolute-overlap on lg with hero `lg:pb-[190px]` so it never covers the hero buttons.
+- Colors (exact Tailwind palette from Figma export): `orange-500` (hover `orange-600`), `cyan-900` (hover `cyan-950`), peach bg `orange-50/80` (80% tint), light teal `sky-100`, border `stone-200`, ink `zinc-900`, muted `gray-600`, peach chip `red-100/80`, verified `green-800`/`green-100`. Homepage logo is `public/images/logo-icon-orange.png` (pixel-recolored to exact `orange-500` #FF6900; header/footer only — admin/technician keep purple `logo-icon.jpeg`). Quick-booking card is absolute-overlap on lg with hero `lg:pb-[190px]` so it never covers the hero buttons.
 - Fonts: headings `Baloo Da 2` via `.font-display` (var `--font-baloo-da`), body `Hind Siliguri` (default body font). Loaded in `src/app/layout.tsx`.
 - Layout: container `max-w-[1180px] px-4 sm:px-6`; section padding typically `py-[88px]`; eyebrow = 17px bold orange `tracking-[0.04em]`; H2 = Baloo 40px/45px extrabold ink.
 - Logo asset is purple-on-white → class `.logo-brand-o` hue-rotates it orange (in `globals.css`); apply to logo `<Image>`s.

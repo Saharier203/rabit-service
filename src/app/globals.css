@@ -73,11 +73,6 @@ body {
   font-family: var(--font-baloo-da), var(--font-hind-siliguri), var(--font-poppins), system-ui, sans-serif;
 }
 
-/* Brand logo asset is purple-on-white; hue-rotate to homepage orange-500 */
-.logo-brand-o {
-  filter: hue-rotate(125deg) saturate(1.2) brightness(1.06);
-}
-
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
