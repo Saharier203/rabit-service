@@ -90,7 +90,7 @@ The homepage was rebuilt to match a Figma reference exactly (orange/teal, Bengal
 | 0 | Demo bar `ডেমো: নাম, নম্বর ও দাম নমুনা` | `Header.tsx` (above sticky header, teal `#0F4C5C`) | Hardcoded ref text in `Header.tsx` via `pick()` (homepage scope only; global `demoNotice` unchanged) |
 | 0b | Sticky header | `components/layout/Header.tsx` | Logo, nav (হোম/সার্ভিস/আমাদের টিম/আমাদের সম্পর্কে/যোগাযোগ/বুকিং ট্র্যাক), Language+Appearance toggles, orange `কল করুন` tel button, mobile drawer |
 | 1 | Hero `মাত্র ২ ঘণ্টায়…` + truck graphic + trust row | `page.tsx` + `components/home/RabbitServiceHeroGraphic.tsx` | Orange phone CTA → `SITE_CONFIG.contact.phoneHref`; teal CTA → `/booking`; gradient white 55% → orange-50 55% |
-| 1b | Quick booking card `দ্রুত বুকিং / কী কাজ দরকার?` | `page.tsx` (form, `useRouter`) | Service `<select>` from `SERVICES` (chipLabel), area from local `REF_AREAS` in `page.tsx` → pushes `/booking?service=&area=` |
+| 1b | Quick booking bar `দ্রুত বুকিং / কী কাজ দরকার?` (horizontal) | `page.tsx` (form, `useRouter`) | Row on lg: title + service select + area select + search button spanning container width; stacks on mobile. Service from `SERVICES` (chipLabel), area from local `REF_AREAS` → pushes `/booking?service=&area=` |
 | 2 | Stats strip (২ ঘণ্টা / ৭ দিন / ১০০% / আগেই) | `page.tsx` `stats[]` | Icons: Clock, ShieldCheck, BadgeCheck, Tag |
 | 3 | Services grid (6 cards) | `page.tsx` `serviceCards[]` | Fixed ref titles/descriptions/prices; each links to a real `/services/<slug>` (ইনস্টলেশন card → `/services?category=new-construction-installation`) |
 | 4 | How it works (4 steps, peach bg) | `page.tsx` `steps[]` | Number circles ০১–০৪, orange→peach gradient connector |

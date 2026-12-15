@@ -304,7 +304,7 @@ export default function HomePage() {
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <a
                 href={SITE_CONFIG.contact.phoneHref}
-                className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-orange-50/800 px-5 py-2.5 text-base leading-7 font-semibold text-white transition-colors hover:bg-orange-600 sm:w-auto"
+                className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-orange-500 px-5 py-2.5 text-base leading-7 font-semibold text-white transition-colors hover:bg-orange-600 sm:w-auto"
               >
                 <Phone className="size-6" aria-hidden="true" />
                 {pick({ bn: "এখনই কল করুন", en: "Call Now" })}
@@ -337,19 +337,21 @@ export default function HomePage() {
         </div>
 
         {/* Quick booking card — overlaps hero bottom on desktop */}
-        <div className="relative z-10 mx-auto w-full max-w-[1180px] px-4 pb-14 sm:px-6 lg:absolute lg:inset-x-0 lg:bottom-[-96px] lg:pb-0">
+        <div className="relative z-10 mx-auto w-full max-w-[1180px] px-4 pb-14 sm:px-6 lg:absolute lg:inset-x-0 lg:bottom-[-64px] lg:pb-0">
           <form
             onSubmit={handleQuickSearch}
-            className="w-full max-w-[368px] rounded-2xl bg-cyan-900 px-6 py-5 shadow-[0_16px_40px_rgba(15,76,92,0.08)]"
+            className="flex w-full flex-col gap-4 rounded-2xl bg-cyan-900 px-6 py-5 shadow-[0_16px_40px_rgba(15,76,92,0.08)] lg:flex-row lg:items-center"
           >
-            <p className="text-xs leading-5 text-sky-100">
-              {pick({ bn: "দ্রুত বুকিং", en: "Quick Booking" })}
-            </p>
-            <p className="text-base leading-7 font-bold text-white">
-              {pick({ bn: "কী কাজ দরকার?", en: "What work do you need?" })}
-            </p>
+            <div className="shrink-0">
+              <p className="text-xs leading-5 text-sky-100">
+                {pick({ bn: "দ্রুত বুকিং", en: "Quick Booking" })}
+              </p>
+              <p className="text-base leading-7 font-bold whitespace-nowrap text-white">
+                {pick({ bn: "কী কাজ দরকার?", en: "What work do you need?" })}
+              </p>
+            </div>
 
-            <div className="relative mt-4">
+            <div className="relative flex-1">
               <select
                 value={quickService}
                 onChange={(e) => setQuickService(e.target.value)}
@@ -371,7 +373,7 @@ export default function HomePage() {
               />
             </div>
 
-            <div className="relative mt-3">
+            <div className="relative flex-1">
               <select
                 value={quickArea}
                 onChange={(e) => setQuickArea(e.target.value)}
@@ -395,7 +397,7 @@ export default function HomePage() {
 
             <button
               type="submit"
-              className="mt-3 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-orange-50/800 px-5 py-2.5 text-base leading-7 font-semibold text-white transition-colors hover:bg-orange-600"
+              className="inline-flex min-h-11 w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-orange-500 px-6 py-2.5 text-base leading-7 font-semibold text-white transition-colors hover:bg-orange-600 lg:min-h-14 lg:w-auto"
             >
               <Search className="h-[18px] w-[18px]" aria-hidden="true" />
               {pick({ bn: "মিস্ত্রি খুঁজুন", en: "Find a Technician" })}
@@ -405,7 +407,7 @@ export default function HomePage() {
       </section>
 
       {/* ============ STATS ============ */}
-      <section className="bg-white pt-12 pb-[38px] lg:pt-[190px]">
+      <section className="bg-white pt-12 pb-[38px] lg:pt-[150px]">
         <div className={containerClass}>
           <div className="grid grid-cols-2 lg:grid-cols-4">
             {stats.map((stat, i) => {
@@ -491,7 +493,7 @@ export default function HomePage() {
             <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
               {steps.map((step) => (
                 <div key={pick(step.num)}>
-                  <div className="font-display relative z-10 flex h-14 w-14 items-center justify-center rounded-full bg-orange-50/800 text-lg font-bold text-white">
+                  <div className="font-display relative z-10 flex h-14 w-14 items-center justify-center rounded-full bg-orange-500 text-lg font-bold text-white">
                     {pick(step.num)}
                   </div>
                   <h3 className="font-display mt-[22px] text-[22px] leading-[25px] font-bold text-zinc-900">
@@ -584,7 +586,7 @@ export default function HomePage() {
       </section>
 
       {/* ============ BOTTOM CTA ============ */}
-      <section className="bg-orange-50/800 py-12">
+      <section className="bg-orange-500 py-12">
         <div className={`${containerClass} flex flex-col gap-6 lg:flex-row lg:items-center`}>
           <div className="flex-1">
             <h2 className="font-display text-[32px] leading-[38px] font-extrabold text-white sm:text-[40px] sm:leading-[45px]">

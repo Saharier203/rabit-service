@@ -78,7 +78,7 @@ export function HomeTeamSection() {
               >
                 {/* Teal header */}
                 <div className="flex items-center gap-[13px] bg-cyan-900 px-6 py-5 text-white">
-                  <div className="font-display flex h-[54px] w-[54px] shrink-0 items-center justify-center rounded-full bg-orange-50/800 text-[17px] font-bold text-white">
+                  <div className="font-display flex h-[54px] w-[54px] shrink-0 items-center justify-center rounded-full bg-orange-500 text-[17px] font-bold text-white">
                     {getInitials(pick(member.name))}
                   </div>
                   <div className="min-w-0">

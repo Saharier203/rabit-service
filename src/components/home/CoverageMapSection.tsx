@@ -130,7 +130,7 @@ export function CoverageMapSection() {
                   aria-pressed={active}
                   className={`inline-flex min-h-[46px] items-center justify-center rounded-xl px-5 py-2.5 text-[17px] font-semibold transition-colors ${
                     active
-                      ? "bg-orange-50/800 text-white"
+                      ? "bg-orange-500 text-white"
                       : "border border-stone-200 bg-white text-cyan-900 hover:bg-orange-50/80"
                   }`}
                 >
